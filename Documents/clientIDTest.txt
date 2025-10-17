@@ -1,0 +1,39 @@
+TEST CREDENTIALS
+ClientId: IKIA9614B82064D632E9B6418DF358A6A4AEA84D7218
+
+Secret: XCTiBtLy1G9chAnyg0z3BcaFK4cVpwDg/GTw2EmjTZ8=
+
+Authorization: InterswitchAuth SUtJQTk2MTRCODIwNjRENjMyRTlCNjQxOERGMzU4QTZBNEFFQTg0RDcyMTg=    
+(you are to calculate this yourself. Ensure it is the same as above)
+ 
+TerminalId: 3DMO0001
+
+Request Reference/Transfer Code Prefix: 1453
+
+Initiating Entity Code: DMO
+
+
+
+TEST DETAILS
+Name Enquiry/Transfer/Query
+Account no: 0014261063 Bank code: 058  GTB
+Account no: 9999999999 bank code: 033  UBA
+
+BILL PAYMENT (Non PIN Based)
+DSTV Valid customerId: 0000000001, AMOUNT- 1460000, paymentCode: 10401
+DSTV Billerid: 104, category: 2
+
+Bill PAYMENT (PIN Based)
+paymentCode: 90501
+Valid customerId (meter number): 0434556574
+PHCN billerid: 905, Category:1
+
+RECHARGE (Airtime)
+paymentCode: 90101
+customerId/customerMobile: 234805673157
+billerid: 901, Category: 4
+
+
+Please be informed to @ whoever you want a response from on the Teams chat so that we can get your chat notifications
+
+

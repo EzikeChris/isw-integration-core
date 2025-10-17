@@ -1,0 +1,77 @@
+Initiate Purchase Request
+Endpoint: https://api.interswitchng.com/api/v3/purchases
+Request:
+json
+{
+    "customerId": "ade@gmail.com",
+    "amount": "100",
+    "transactionRef": "{{$randomBankAccountIban}}",
+    "currency": "NGN",
+    "authData": "kiRa5Crh9tBIlOMpwIfOVMCYzxj4dJhNAm+DA+rQ==",
+    "deviceInformation": {
+        "httpBrowserLanguage": "en-US",
+        "httpBrowserJavaEnabled": true,
+        "httpBrowserJavaScriptEnabled": true,
+        "httpBrowserColorDepth": 24,
+        "httpBrowserScreenHeight": 1203,
+        "httpBrowserScreenWidth": 2138,
+        "httpBrowserTimeDifference": "",
+        "userAgentBrowserValue": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/105.0.0.0 Safari/537.36"
+    },
+    "callbackUrl": "https://webhook.site/51db6bef-2c95-47ba-9612-fe9df449de46"
+}
+Response:
+json
+{
+    "transactionRef": "SE0235130017004006627299",
+    "paymentId": "1652143665",
+    "bankCode": "044",
+    "amount": "100.00",
+    "responseCode": "S0",
+    "transactionId": "1652143665",
+    "jwt": "<JWT Token>",
+    "MD": "1652143665",
+    "ACSUrl": "https://webpay.interswitchng.com/collections/wibmosecure",
+    "TermUrl": "https://webhook.site/51db6bef-2c95-47ba-9612-fe9df449de46",
+    "eciFlag": "07"
+}
+3D Secure Authentication
+Use the response fields (ACSUrl, JWT, MD) to generate a form submission for 3D Secure authentication.
+HTML Form:
+html
+<form id="form1" action="<ACSUrl>" method="post">
+    <input name="JWT" value="<JWT Token>" />
+    <input name="MD" value="<MD>" />
+    <button type="submit">Submit</button>
+</form>
+OTP Input and Callback URL
+The user is prompted to input an OTP on the 3D Secure page.
+After authentication, the user is redirected to the specified callbackUrl with the transactionId included in the request body.
+
+OTP Validation Request (VISA)
+After the callback, complete the transaction using the endpoint:
+Endpoint: https://api.interswitchng.com/api/v3/purchases/otps/auths
+Request:
+json
+{
+    "paymentId": "1652143665",
+    "transactionId": "1652143665",
+    "eciFlag": "07"
+}
+Response:
+json
+{
+    "transactionRef": "SE0235130017004006627299",
+    "bankCode": "044",
+    "message": "Approved by Financial Institution",
+    "token": "5123452907828762",
+    "tokenExpiryDate": "2503",
+    "panLast4Digits": "3120",
+    "transactionIdentifier": "ABP|API|MX1065|04-12-2024|1652143665|710787",
+    "amount": "100.00",
+    "responseCode": "00",
+    "cardType": "Visa",
+    "retrievalReferenceNumber": "123071573436",
+    "stan": "573436",
+    "terminalId": "3IPG0001"
+}

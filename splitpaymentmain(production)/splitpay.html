@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interswitch Split Payment Demo</title>
+
+  <!-- Include the Interswitch Webpay JavaScript SDK -->
+  <script src="https://newwebpay.interswitchng.com/inline-checkout.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      height: 100vh;
+      justify-content: center;
+      align-items: center;
+      background-color: #f5f5f5;
+    }
+
+    .payment-container {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 350px;
+    }
+
+    button {
+      background-color: #0072ce;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #005fa3;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="payment-container">
+    <h2>Split Payment Demo</h2>
+    <p>Click the button below to initiate a split payment.</p>
+    <button id="payButton">Pay ₦30,000</button>
+  </div>
+
+  <!-- Include external script -->
+  <script src="script.js"></script>
+</body>
+</html>

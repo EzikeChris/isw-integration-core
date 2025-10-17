@@ -1,0 +1,417 @@
+{
+	"info": {
+		"_postman_id": "7e19fa59-e674-4804-a42f-0624fb5116dc",
+		"name": "Sample Reference Paydirect Integration",
+		"description": "Customer Validation and Payment Notification",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "17578510",
+		"_collection_link": "https://red-comet-565220.postman.co/workspace/Team-Workspace~313153a2-009f-4574-8c92-b337aefc2c81/collection/17578510-7e19fa59-e674-4804-a42f-0624fb5116dc?action=share&source=collection_link&creator=17578510"
+	},
+	"item": [
+		{
+			"name": "Customer Validation",
+			"item": [
+				{
+					"name": "Success",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<CustomerInformationRequest>\n    <MerchantReference>{{MerchantReference}}</MerchantReference>\n   <CustReference>{{CustReference}}</CustReference>\n   <PaymentItemCode>{{PaymentItemCode}}</PaymentItemCode>\n   <ServiceUsername>{{ServiceUsername}}</ServiceUsername>\n   <ServicePassword>{{ServicePassword}}</ServicePassword>\n   <ThirdPartyCode>{{ThirdPartyCode}}</ThirdPartyCode>\n  </CustomerInformationRequest>"
+						},
+						"url": "{{ServiceUrl}}"
+					},
+					"response": []
+				},
+				{
+					"name": "NameSpace validation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<CustomerInformationRequest xmlns:ns2=\"http://techquest.interswitchng.com/\" xmlns:ns3=\"http://www.w3.org/2003/05/soap-envelope\">\n    <MerchantReference>{{MerchantReference}}</MerchantReference>\n   <CustReference>{{CustReference}}</CustReference>\n   <PaymentItemCode>{{PaymentItemCode}}</PaymentItemCode>\n   <ServiceUsername>{{ServiceUsername}}</ServiceUsername>\n   <ServicePassword>{{ServicePassword}}</ServicePassword>\n   <ThirdPartyCode>{{ThirdPartyCode}}</ThirdPartyCode>\n  </CustomerInformationRequest>"
+						},
+						"url": "{{ServiceUrl}}"
+					},
+					"response": []
+				},
+				{
+					"name": "Empty Customer Reference",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<CustomerInformationRequest>\n    <MerchantReference>{{MerchantReference}}</MerchantReference>\n   <CustReference></CustReference>\n   <PaymentItemCode>{{PaymentItemCode}}</PaymentItemCode>\n   <ServiceUsername>{{ServiceUsername}}</ServiceUsername>\n   <ServicePassword>{{ServicePassword}}</ServicePassword>\n   <ThirdPartyCode>{{ThirdPartyCode}}</ThirdPartyCode>\n   <FtpUsername/>\n   <FtpPassword/>\n</CustomerInformationRequest>"
+						},
+						"url": "{{ServiceUrl}}"
+					},
+					"response": []
+				},
+				{
+					"name": "Wrong Merchant Reference",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<CustomerInformationRequest>\r\n    <MerchantReference>727213</MerchantReference>\r\n   <CustReference>{{CustReference}}</CustReference>\r\n   <PaymentItemCode>{{PaymentItemCode}}</PaymentItemCode>\r\n   <ServiceUsername>{{ServiceUsername}}</ServiceUsername>\r\n   <ServicePassword>{{ServicePassword}}</ServicePassword>\r\n   <ThirdPartyCode>{{ThirdPartyCode}}</ThirdPartyCode>\r\n</CustomerInformationRequest>"
+						},
+						"url": "{{ServiceUrl}}"
+					},
+					"response": []
+				},
+				{
+					"name": "Rejected",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<CustomerInformationRequest>\r\n    <MerchantReference>{{MerchantReference}}</MerchantReference>\r\n   <CustReference>{{InvalidCustReference}}</CustReference>\r\n   <PaymentItemCode>{{PaymentItemCode}}</PaymentItemCode>\r\n   <ServiceUsername>{{ServiceUsername}}</ServiceUsername>\r\n   <ServicePassword>{{ServicePassword}}</ServicePassword>\r\n   <ThirdPartyCode>{{ThirdPartyCode}}</ThirdPartyCode>\r\n</CustomerInformationRequest>"
+						},
+						"url": "{{ServiceUrl}}"
+					},
+					"response": []
+				},
+				{
+					"name": "Expired",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<CustomerInformationRequest>\r\n    <MerchantReference>{{MerchantReference}}</MerchantReference>\r\n   <CustReference>{{ExpiredCustReference}}</CustReference>\r\n   <PaymentItemCode>{{PaymentItemCode}}</PaymentItemCode>\r\n   <ServiceUsername>{{ServiceUsername}}</ServiceUsername>\r\n   <ServicePassword>{{ServicePassword}}</ServicePassword>\r\n   <ThirdPartyCode>{{ThirdPartyCode}}</ThirdPartyCode>\r\n</CustomerInformationRequest>"
+						},
+						"url": "{{ServiceUrl}}"
+					},
+					"response": []
+				},
+				{
+					"name": "Extra Tag",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<CustomerInformationRequest>\n    <MerchantReference>{{MerchantReference}}</MerchantReference>\n   <CustReference>{{CustReference}}</CustReference>\n   <PaymentItemCode>{{PaymentItemCode}}</PaymentItemCode>\n   <ServiceUsername>{{ServiceUsername}}</ServiceUsername>\n   <ServicePassword>{{ServicePassword}}</ServicePassword>\n   <ThirdPartyCode>{{ThirdPartyCode}}</ThirdPartyCode>\n   <Extratag1/>\n   <Extratag2>34</Extratag2>\n</CustomerInformationRequest>"
+						},
+						"url": "{{ServiceUrl}}"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Payment Notification",
+			"item": [
+				{
+					"name": "Invalid Amount",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<PaymentNotificationRequest xmlns:ns2=\"http://techquest.interswitchng.com/\" xmlns:ns3=\"http://www.w3.org/2003/05/soap-envelope\">\r\n<ServiceUrl>{{ServiceUrl}}</ServiceUrl>\r\n<ServiceUsername>{{ServiceUsername}}</ServiceUsername>\r\n<ServicePassword>{{ServicePassword}}</ServicePassword>\r\n<FtpUrl></FtpUrl>\r\n<FtpUsername>\r\n</FtpUsername>\r\n<FtpPassword>\r\n</FtpPassword>\r\n<Payments>\r\n<Payment>\r\n<PaymentLogId>{{PaymentLogId}}</PaymentLogId>\r\n<CustReference>{{CustReference}}</CustReference>\r\n<AlternateCustReference>{{AlternateCustReference}}</AlternateCustReference>\r\n<Amount>0.00</Amount>\r\n<PaymentMethod>{{PaymentMethod}}</PaymentMethod>\r\n<PaymentReference>{{PaymentReference}}</PaymentReference>\r\n<TerminalId>\r\n</TerminalId>\r\n<ChannelName>{{ChannelName}}</ChannelName>\r\n<Location>\r\n</Location>\r\n<PaymentDate>{{PaymentDate}}</PaymentDate>\r\n<InstitutionId>{{InstitutionCode}}</InstitutionId>\r\n<InstitutionName>{{InstitutionName}}</InstitutionName>\r\n<BranchName>{{BranchName}}</BranchName>\r\n<BankName>{{BankName}}</BankName>\r\n<CustomerName>{{CustomerName}}</CustomerName>\r\n<OtherCustomerInfo>{{OtherCustomerInfo}}</OtherCustomerInfo>\r\n<ReceiptNo>{{ReceiptNo}}</ReceiptNo>\r\n<CollectionsAccount>{{CollectionsAccount}}</CollectionsAccount>\r\n<BankCode>{{BankCode}}</BankCode>\r\n<CustomerAddress></CustomerAddress>\r\n<CustomerPhoneNumber>{{CustomerPhoneNumber}}</CustomerPhoneNumber>\r\n<DepositorName>${CustomerName}</DepositorName>\r\n<DepositSlipNumber>${DepositSlipNo}</DepositSlipNumber>\r\n<PaymentCurrency>{{PaymentCurrency}}</PaymentCurrency>\r\n<PaymentItems>\r\n<PaymentItem>\r\n<ItemName>{{InstitutionName}}</ItemName>\r\n<ItemCode>${ItemCode}</ItemCode>\r\n<ItemAmount>0.00</ItemAmount>\r\n <LeadBankCode>{{LeadBankCode}}</LeadBankCode>\r\n <LeadBankCbnCode>{{LeadBankCbnCode}}</LeadBankCbnCode>\r\n <LeadBankName>{{LeadBankName}}</LeadBankName>\r\n <CategoryCode>{{CategoryCode}}</CategoryCode>\r\n <CategoryName>{{CategoryName}}</CategoryName>\r\n</PaymentItem>\r\n</PaymentItems>\r\n<ProductGroupCode>{{ProductGroupCode}}</ProductGroupCode>\r\n<PaymentStatus>0</PaymentStatus>\r\n<IsReversal>False</IsReversal>\r\n<SettlementDate>{{SettlementDate}}</SettlementDate>\r\n<FeeName>\r\n</FeeName>\r\n<ThirdPartyCode>{{ThirdPartyCode}}</ThirdPartyCode>\r\n<OriginalPaymentLogId></OriginalPaymentLogId>\r\n<OriginalPaymentReference></OriginalPaymentReference>\r\n<Teller>{{Teller}}</Teller>\r\n</Payment>\r\n</Payments>\r\n</PaymentNotificationRequest>"
+						},
+						"url": "{{ServiceUrl}}"
+					},
+					"response": []
+				},
+				{
+					"name": "Invalid Customer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<PaymentNotificationRequest xmlns:ns2=\"http://techquest.interswitchng.com/\" xmlns:ns3=\"http://www.w3.org/2003/05/soap-envelope\">\r\n<ServiceUrl>{{ServiceUrl}}</ServiceUrl>\r\n<ServiceUsername>{{ServiceUsername}}</ServiceUsername>\r\n<ServicePassword>{{ServicePassword}}</ServicePassword>\r\n<FtpUrl></FtpUrl>\r\n<FtpUsername>\r\n</FtpUsername>\r\n<FtpPassword>\r\n</FtpPassword>\r\n<Payments>\r\n<Payment>\r\n<PaymentLogId>{{PaymentLogId}}</PaymentLogId>\r\n<CustReference>{{InvalidCustReference}}</CustReference>\r\n<AlternateCustReference>{{AlternateCustReference}}</AlternateCustReference>\r\n<Amount>{{Amount}}</Amount>\r\n<PaymentMethod>{{PaymentMethod}}</PaymentMethod>\r\n<PaymentReference>{{PaymentReference}}2</PaymentReference>\r\n<TerminalId>\r\n</TerminalId>\r\n<ChannelName>{{ChannelName}}</ChannelName>\r\n<Location>\r\n</Location>\r\n<PaymentDate>{{PaymentDate}}</PaymentDate>\r\n<InstitutionId>{{InstitutionCode}}</InstitutionId>\r\n<InstitutionName>{{InstitutionName}}</InstitutionName>\r\n<BranchName>{{BranchName}}</BranchName>\r\n<BankName>{{BankName}}</BankName>\r\n<CustomerName>{{CustomerName}}</CustomerName>\r\n<OtherCustomerInfo>{{OtherCustomerInfo}}</OtherCustomerInfo>\r\n<ReceiptNo>{{ReceiptNo}}</ReceiptNo>\r\n<CollectionsAccount>{{CollectionsAccount}}</CollectionsAccount>\r\n<BankCode>{{BankCode}}</BankCode>\r\n<CustomerAddress></CustomerAddress>\r\n<CustomerPhoneNumber>{{CustomerPhoneNumber}}</CustomerPhoneNumber>\r\n<DepositorName>${CustomerName}</DepositorName>\r\n<DepositSlipNumber>${DepositSlipNo}</DepositSlipNumber>\r\n<PaymentCurrency>{{PaymentCurrency}}</PaymentCurrency>\r\n<PaymentItems>\r\n<PaymentItem>\r\n<ItemName>{{InstitutionName}}</ItemName>\r\n<ItemCode>{{ItemCode}}</ItemCode>\r\n<ItemAmount>{{ItemAmount}}</ItemAmount>\r\n <LeadBankCode>{{LeadBankCode}}</LeadBankCode>\r\n <LeadBankCbnCode>{{LeadBankCbnCode}}</LeadBankCbnCode>\r\n <LeadBankName>{{LeadBankName}}</LeadBankName>\r\n <CategoryCode>{{CategoryCode}}</CategoryCode>\r\n <CategoryName>{{CategoryName}}</CategoryName>\r\n</PaymentItem>\r\n</PaymentItems>\r\n<ProductGroupCode>{{ProductGroupCode}}</ProductGroupCode>\r\n<PaymentStatus>0</PaymentStatus>\r\n<IsReversal>False</IsReversal>\r\n<SettlementDate>{{SettlementDate}}</SettlementDate>\r\n<FeeName>\r\n</FeeName>\r\n<ThirdPartyCode>{{ThirdPartyCode}}</ThirdPartyCode>\r\n<OriginalPaymentLogId></OriginalPaymentLogId>\r\n<OriginalPaymentReference></OriginalPaymentReference>\r\n<Teller>{{Teller}}</Teller>\r\n</Payment>\r\n</Payments>\r\n</PaymentNotificationRequest>"
+						},
+						"url": "{{ServiceUrl}}"
+					},
+					"response": []
+				},
+				{
+					"name": "Name Space Validation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<PaymentNotificationRequest>\r\n<ServiceUrl>{{ServiceUrl}}</ServiceUrl>\r\n<ServiceUsername>{{ServiceUsername}}</ServiceUsername>\r\n<ServicePassword>{{ServicePassword}}</ServicePassword>\r\n<FtpUrl></FtpUrl>\r\n<FtpUsername>\r\n</FtpUsername>\r\n<FtpPassword>\r\n</FtpPassword>\r\n<Payments>\r\n<Payment>\r\n<PaymentLogId>{{PaymentLogId}}</PaymentLogId>\r\n<CustReference>{{CustReference}}</CustReference>\r\n<AlternateCustReference>{{AlternateCustReference}}</AlternateCustReference>\r\n<Amount>{{Amount}}</Amount>\r\n<PaymentMethod>{{PaymentMethod}}</PaymentMethod>\r\n<PaymentReference>{{PaymentReference}}</PaymentReference>\r\n<TerminalId>\r\n</TerminalId>\r\n<ChannelName>{{ChannelName}}</ChannelName>\r\n<Location>\r\n</Location>\r\n<PaymentDate>{{PaymentDate}}</PaymentDate>\r\n<InstitutionId>{{InstitutionCode}}</InstitutionId>\r\n<InstitutionName>{{InstitutionName}}</InstitutionName>\r\n<BranchName>{{BranchName}}</BranchName>\r\n<BankName>{{BankName}}</BankName>\r\n<CustomerName>{{CustomerName}}</CustomerName>\r\n<OtherCustomerInfo>{{OtherCustomerInfo}}</OtherCustomerInfo>\r\n<ReceiptNo>{{ReceiptNo}}</ReceiptNo>\r\n<CollectionsAccount>{{CollectionsAccount}}</CollectionsAccount>\r\n<BankCode>{{BankCode}}</BankCode>\r\n<CustomerAddress></CustomerAddress>\r\n<CustomerPhoneNumber>{{CustomerPhoneNumber}}</CustomerPhoneNumber>\r\n<DepositorName>${CustomerName}</DepositorName>\r\n<DepositSlipNumber>${DepositSlipNo}</DepositSlipNumber>\r\n<PaymentCurrency>{{PaymentCurrency}}</PaymentCurrency>\r\n<PaymentItems>\r\n<PaymentItem>\r\n<ItemName>{{InstitutionName}}</ItemName>\r\n<ItemCode>{{ItemCode}}</ItemCode>\r\n<ItemAmount>{{ItemAmount}}</ItemAmount>\r\n <LeadBankCode>{{LeadBankCode}}</LeadBankCode>\r\n <LeadBankCbnCode>{{LeadBankCbnCode}}</LeadBankCbnCode>\r\n <LeadBankName>{{LeadBankName}}</LeadBankName>\r\n <CategoryCode>{{CategoryCode}}</CategoryCode>\r\n <CategoryName>{{CategoryName}}</CategoryName>\r\n</PaymentItem>\r\n</PaymentItems>\r\n<ProductGroupCode>{{ProductGroupCode}}</ProductGroupCode>\r\n<PaymentStatus>0</PaymentStatus>\r\n<IsReversal>False</IsReversal>\r\n<SettlementDate>{{SettlementDate}}</SettlementDate>\r\n<FeeName>\r\n</FeeName>\r\n<ThirdPartyCode>{{ThirdPartyCode}}</ThirdPartyCode>\r\n<OriginalPaymentLogId></OriginalPaymentLogId>\r\n<OriginalPaymentReference></OriginalPaymentReference>\r\n<Teller>{{Teller}}</Teller>\r\n</Payment>\r\n</Payments>\r\n</PaymentNotificationRequest>"
+						},
+						"url": "{{ServiceUrl}}"
+					},
+					"response": []
+				},
+				{
+					"name": "Success",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<PaymentNotificationRequest xmlns:ns2=\"http://techquest.interswitchng.com/\" xmlns:ns3=\"http://www.w3.org/2003/05/soap-envelope\">\r\n<ServiceUrl>{{ServiceUrl}}</ServiceUrl>\r\n<ServiceUsername>{{ServiceUsername}}</ServiceUsername>\r\n<ServicePassword>{{ServicePassword}}</ServicePassword>\r\n<FtpUrl></FtpUrl>\r\n<FtpUsername>\r\n</FtpUsername>\r\n<FtpPassword>\r\n</FtpPassword>\r\n<Payments>\r\n<Payment>\r\n<PaymentLogId>{{PaymentLogId}}</PaymentLogId>\r\n<CustReference>{{CustReference}}</CustReference>\r\n<AlternateCustReference>{{AlternateCustReference}}</AlternateCustReference>\r\n<Amount>{{Amount}}</Amount>\r\n<PaymentMethod>{{PaymentMethod}}</PaymentMethod>\r\n<PaymentReference>{{PaymentReference}}3</PaymentReference>\r\n<TerminalId>\r\n</TerminalId>\r\n<ChannelName>{{ChannelName}}</ChannelName>\r\n<Location>\r\n</Location>\r\n<PaymentDate>{{PaymentDate}}</PaymentDate>\r\n<InstitutionId>{{InstitutionCode}}</InstitutionId>\r\n<InstitutionName>{{InstitutionName}}</InstitutionName>\r\n<BranchName>{{BranchName}}</BranchName>\r\n<BankName>{{BankName}}</BankName>\r\n<CustomerName>{{CustomerName}}</CustomerName>\r\n<OtherCustomerInfo>{{OtherCustomerInfo}}</OtherCustomerInfo>\r\n<ReceiptNo>{{ReceiptNo}}</ReceiptNo>\r\n<CollectionsAccount>{{CollectionsAccount}}</CollectionsAccount>\r\n<BankCode>{{BankCode}}</BankCode>\r\n<CustomerAddress></CustomerAddress>\r\n<CustomerPhoneNumber>{{CustomerPhoneNumber}}</CustomerPhoneNumber>\r\n<DepositorName>${CustomerName}</DepositorName>\r\n<DepositSlipNumber>${DepositSlipNo}</DepositSlipNumber>\r\n<PaymentCurrency>{{PaymentCurrency}}</PaymentCurrency>\r\n<PaymentItems>\r\n<PaymentItem>\r\n<ItemName>{{InstitutionName}}</ItemName>\r\n<ItemCode>{{ItemCode}}</ItemCode>\r\n<ItemAmount>{{ItemAmount}}</ItemAmount>\r\n <LeadBankCode>{{LeadBankCode}}</LeadBankCode>\r\n <LeadBankCbnCode>{{LeadBankCbnCode}}</LeadBankCbnCode>\r\n <LeadBankName>{{LeadBankName}}</LeadBankName>\r\n <CategoryCode>{{CategoryCode}}</CategoryCode>\r\n <CategoryName>{{CategoryName}}</CategoryName>\r\n</PaymentItem>\r\n</PaymentItems>\r\n<ProductGroupCode>{{ProductGroupCode}}</ProductGroupCode>\r\n<PaymentStatus>0</PaymentStatus>\r\n<IsReversal>False</IsReversal>\r\n<SettlementDate>{{SettlementDate}}</SettlementDate>\r\n<FeeName>\r\n</FeeName>\r\n<ThirdPartyCode>{{ThirdPartyCode}}</ThirdPartyCode>\r\n<OriginalPaymentLogId></OriginalPaymentLogId>\r\n<OriginalPaymentReference></OriginalPaymentReference>\r\n<Teller>{{Teller}}</Teller>\r\n</Payment>\r\n</Payments>\r\n</PaymentNotificationRequest>"
+						},
+						"url": "{{ServiceUrl}}"
+					},
+					"response": []
+				},
+				{
+					"name": "Success Duplicate",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<PaymentNotificationRequest xmlns:ns2=\"http://techquest.interswitchng.com/\" xmlns:ns3=\"http://www.w3.org/2003/05/soap-envelope\">\r\n<ServiceUrl>{{ServiceUrl}}</ServiceUrl>\r\n<ServiceUsername>{{ServiceUsername}}</ServiceUsername>\r\n<ServicePassword>{{ServicePassword}}</ServicePassword>\r\n<FtpUrl></FtpUrl>\r\n<FtpUsername>\r\n</FtpUsername>\r\n<FtpPassword>\r\n</FtpPassword>\r\n<Payments>\r\n<Payment>\r\n<PaymentLogId>{{PaymentLogId}}</PaymentLogId>\r\n<CustReference>{{CustReference}}</CustReference>\r\n<AlternateCustReference>{{AlternateCustReference}}</AlternateCustReference>\r\n<Amount>{{Amount}}</Amount>\r\n<PaymentMethod>{{PaymentMethod}}</PaymentMethod>\r\n<PaymentReference>{{PaymentReference}}3</PaymentReference>\r\n<TerminalId>\r\n</TerminalId>\r\n<ChannelName>{{ChannelName}}</ChannelName>\r\n<Location>\r\n</Location>\r\n<PaymentDate>{{PaymentDate}}</PaymentDate>\r\n<InstitutionId>{{InstitutionCode}}</InstitutionId>\r\n<InstitutionName>{{InstitutionName}}</InstitutionName>\r\n<BranchName>{{BranchName}}</BranchName>\r\n<BankName>{{BankName}}</BankName>\r\n<CustomerName>{{CustomerName}}</CustomerName>\r\n<OtherCustomerInfo>{{OtherCustomerInfo}}</OtherCustomerInfo>\r\n<ReceiptNo>{{ReceiptNo}}</ReceiptNo>\r\n<CollectionsAccount>{{CollectionsAccount}}</CollectionsAccount>\r\n<BankCode>{{BankCode}}</BankCode>\r\n<CustomerAddress></CustomerAddress>\r\n<CustomerPhoneNumber>{{CustomerPhoneNumber}}</CustomerPhoneNumber>\r\n<DepositorName>${CustomerName}</DepositorName>\r\n<DepositSlipNumber>${DepositSlipNo}</DepositSlipNumber>\r\n<PaymentCurrency>{{PaymentCurrency}}</PaymentCurrency>\r\n<PaymentItems>\r\n<PaymentItem>\r\n<ItemName>{{InstitutionName}}</ItemName>\r\n<ItemCode>{{ItemCode}}</ItemCode>\r\n<ItemAmount>{{ItemAmount}}</ItemAmount>\r\n <LeadBankCode>{{LeadBankCode}}</LeadBankCode>\r\n <LeadBankCbnCode>{{LeadBankCbnCode}}</LeadBankCbnCode>\r\n <LeadBankName>{{LeadBankName}}</LeadBankName>\r\n <CategoryCode>{{CategoryCode}}</CategoryCode>\r\n <CategoryName>{{CategoryName}}</CategoryName>\r\n</PaymentItem>\r\n</PaymentItems>\r\n<ProductGroupCode>{{ProductGroupCode}}</ProductGroupCode>\r\n<PaymentStatus>0</PaymentStatus>\r\n<IsReversal>False</IsReversal>\r\n<SettlementDate>{{SettlementDate}}</SettlementDate>\r\n<FeeName>\r\n</FeeName>\r\n<ThirdPartyCode>{{ThirdPartyCode}}</ThirdPartyCode>\r\n<OriginalPaymentLogId></OriginalPaymentLogId>\r\n<OriginalPaymentReference></OriginalPaymentReference>\r\n<Teller>{{Teller}}</Teller>\r\n</Payment>\r\n</Payments>\r\n</PaymentNotificationRequest>"
+						},
+						"url": "{{ServiceUrl}}"
+					},
+					"response": []
+				},
+				{
+					"name": "Reversal",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<PaymentNotificationRequest xmlns:ns2=\"http://techquest.interswitchng.com/\" xmlns:ns3=\"http://www.w3.org/2003/05/soap-envelope\">\r\n<ServiceUrl>{{ServiceUrl}}</ServiceUrl>\r\n<ServiceUsername>{{ServiceUsername}}</ServiceUsername>\r\n<ServicePassword>{{ServicePassword}}</ServicePassword>\r\n<FtpUrl></FtpUrl>\r\n<FtpUsername>\r\n</FtpUsername>\r\n<FtpPassword>\r\n</FtpPassword>\r\n<Payments>\r\n<Payment>\r\n<PaymentLogId>{{PaymentLogId}}</PaymentLogId>\r\n<CustReference>{{CustReference}}</CustReference>\r\n<AlternateCustReference>{{AlternateCustReference}}</AlternateCustReference>\r\n<Amount>{{Amount}}</Amount>\r\n<PaymentMethod>{{PaymentMethod}}</PaymentMethod>\r\n<PaymentReference>{{PaymentReference}}5</PaymentReference>\r\n<TerminalId>\r\n</TerminalId>\r\n<ChannelName>{{ChannelName}}</ChannelName>\r\n<Location>\r\n</Location>\r\n<PaymentDate>{{PaymentDate}}</PaymentDate>\r\n<InstitutionId>{{InstitutionCode}}</InstitutionId>\r\n<InstitutionName>{{InstitutionName}}</InstitutionName>\r\n<BranchName>{{BranchName}}</BranchName>\r\n<BankName>{{BankName}}</BankName>\r\n<CustomerName>{{CustomerName}}</CustomerName>\r\n<OtherCustomerInfo>{{OtherCustomerInfo}}</OtherCustomerInfo>\r\n<ReceiptNo>{{ReceiptNo}}</ReceiptNo>\r\n<CollectionsAccount>{{CollectionsAccount}}</CollectionsAccount>\r\n<BankCode>{{BankCode}}</BankCode>\r\n<CustomerAddress></CustomerAddress>\r\n<CustomerPhoneNumber>{{CustomerPhoneNumber}}</CustomerPhoneNumber>\r\n<DepositorName>${CustomerName}</DepositorName>\r\n<DepositSlipNumber>${DepositSlipNo}</DepositSlipNumber>\r\n<PaymentCurrency>{{PaymentCurrency}}</PaymentCurrency>\r\n<PaymentItems>\r\n<PaymentItem>\r\n<ItemName>{{InstitutionName}}</ItemName>\r\n<ItemCode>{{ItemCode}}</ItemCode>\r\n<ItemAmount>{{ItemAmount}}</ItemAmount>\r\n <LeadBankCode>{{LeadBankCode}}</LeadBankCode>\r\n <LeadBankCbnCode>{{LeadBankCbnCode}}</LeadBankCbnCode>\r\n <LeadBankName>{{LeadBankName}}</LeadBankName>\r\n <CategoryCode>{{CategoryCode}}</CategoryCode>\r\n <CategoryName>{{CategoryName}}</CategoryName>\r\n</PaymentItem>\r\n</PaymentItems>\r\n<ProductGroupCode>{{ProductGroupCode}}</ProductGroupCode>\r\n<PaymentStatus>0</PaymentStatus>\r\n<IsReversal>True</IsReversal>\r\n<SettlementDate>{{SettlementDate}}</SettlementDate>\r\n<FeeName>\r\n</FeeName>\r\n<ThirdPartyCode>{{ThirdPartyCode}}</ThirdPartyCode>\r\n<OriginalPaymentLogId></OriginalPaymentLogId>\r\n<OriginalPaymentReference>{{PaymentReference}}3</OriginalPaymentReference>\r\n<Teller>{{Teller}}</Teller>\r\n</Payment>\r\n</Payments>\r\n</PaymentNotificationRequest>"
+						},
+						"url": "{{ServiceUrl}}"
+					},
+					"response": []
+				},
+				{
+					"name": "Reversal Duplicate",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<PaymentNotificationRequest xmlns:ns2=\"http://techquest.interswitchng.com/\" xmlns:ns3=\"http://www.w3.org/2003/05/soap-envelope\">\r\n<ServiceUrl>{{ServiceUrl}}</ServiceUrl>\r\n<ServiceUsername>{{ServiceUsername}}</ServiceUsername>\r\n<ServicePassword>{{ServicePassword}}</ServicePassword>\r\n<FtpUrl></FtpUrl>\r\n<FtpUsername>\r\n</FtpUsername>\r\n<FtpPassword>\r\n</FtpPassword>\r\n<Payments>\r\n<Payment>\r\n<PaymentLogId>{{PaymentLogId}}</PaymentLogId>\r\n<CustReference>{{CustReference}}</CustReference>\r\n<AlternateCustReference>{{AlternateCustReference}}</AlternateCustReference>\r\n<Amount>{{Amount}}</Amount>\r\n<PaymentMethod>{{PaymentMethod}}</PaymentMethod>\r\n<PaymentReference>{{PaymentReference}}5</PaymentReference>\r\n<TerminalId>\r\n</TerminalId>\r\n<ChannelName>{{ChannelName}}</ChannelName>\r\n<Location>\r\n</Location>\r\n<PaymentDate>{{PaymentDate}}</PaymentDate>\r\n<InstitutionId>{{InstitutionCode}}</InstitutionId>\r\n<InstitutionName>{{InstitutionName}}</InstitutionName>\r\n<BranchName>{{BranchName}}</BranchName>\r\n<BankName>{{BankName}}</BankName>\r\n<CustomerName>{{CustomerName}}</CustomerName>\r\n<OtherCustomerInfo>{{OtherCustomerInfo}}</OtherCustomerInfo>\r\n<ReceiptNo>{{ReceiptNo}}</ReceiptNo>\r\n<CollectionsAccount>{{CollectionsAccount}}</CollectionsAccount>\r\n<BankCode>{{BankCode}}</BankCode>\r\n<CustomerAddress></CustomerAddress>\r\n<CustomerPhoneNumber>{{CustomerPhoneNumber}}</CustomerPhoneNumber>\r\n<DepositorName>${CustomerName}</DepositorName>\r\n<DepositSlipNumber>${DepositSlipNo}</DepositSlipNumber>\r\n<PaymentCurrency>{{PaymentCurrency}}</PaymentCurrency>\r\n<PaymentItems>\r\n<PaymentItem>\r\n<ItemName>{{InstitutionName}}</ItemName>\r\n<ItemCode>{{ItemCode}}</ItemCode>\r\n<ItemAmount>{{ItemAmount}}</ItemAmount>\r\n <LeadBankCode>{{LeadBankCode}}</LeadBankCode>\r\n <LeadBankCbnCode>{{LeadBankCbnCode}}</LeadBankCbnCode>\r\n <LeadBankName>{{LeadBankName}}</LeadBankName>\r\n <CategoryCode>{{CategoryCode}}</CategoryCode>\r\n <CategoryName>{{CategoryName}}</CategoryName>\r\n</PaymentItem>\r\n</PaymentItems>\r\n<ProductGroupCode>{{ProductGroupCode}}</ProductGroupCode>\r\n<PaymentStatus>0</PaymentStatus>\r\n<IsReversal>True</IsReversal>\r\n<SettlementDate>{{SettlementDate}}</SettlementDate>\r\n<FeeName>\r\n</FeeName>\r\n<ThirdPartyCode>{{ThirdPartyCode}}</ThirdPartyCode>\r\n<OriginalPaymentLogId></OriginalPaymentLogId>\r\n<OriginalPaymentReference>{{PaymentReference}}3</OriginalPaymentReference>\r\n<Teller>{{Teller}}</Teller>\r\n</Payment>\r\n</Payments>\r\n</PaymentNotificationRequest>"
+						},
+						"url": "{{ServiceUrl}}"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "BookOnHold",
+			"item": [
+				{
+					"name": "CreateBooking",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:book=\"http://interswitchng.com/bookonhold\">\r\n   <soapenv:Header/>\r\n   <soapenv:Body>\r\n      <book:CreateBooking>\r\n         <!--Optional:-->\r\n         <book:ReservationRequest>\r\n            <!--Optional:-->\r\n            <book:MerchantId>6033</book:MerchantId>\r\n            <!--Optional:-->\r\n            <book:Bookings>\r\n               <!--Zero or more repetitions:-->\r\n               <book:Booking>\r\n                  <!--Optional:-->\r\n                  <book:ReferenceNumber>60336543239</book:ReferenceNumber>\r\n                  <!--Optional:-->\r\n                  <book:ResponseCode></book:ResponseCode>\r\n                  <!--Optional:-->\r\n                  <book:ResponseDescription></book:ResponseDescription>\r\n                  <!--Optional:-->\r\n                  <book:ServiceNumber></book:ServiceNumber>\r\n                  <!--Optional:-->\r\n                  <book:Description>Booking Description</book:Description>\r\n                  <!--Optional:-->\r\n                  <book:Amount>100</book:Amount>\r\n                  <!--Optional:-->\r\n                  <book:DateBooked>2018-11-10</book:DateBooked>\r\n                  <!--Optional:-->\r\n                  <book:DateExpired>2018-11-30</book:DateExpired>\r\n                  <!--Optional:-->\r\n                  <book:FirstName>John</book:FirstName>\r\n                  <!--Optional:-->\r\n                  <book:LastName>Doe</book:LastName>\r\n                  <!--Optional:-->\r\n                  <book:Status></book:Status>\r\n                  <!--Optional:-->\r\n                  <book:PaymentStatus></book:PaymentStatus>\r\n                  <!--Optional:-->\r\n                  <book:PaymentReference></book:PaymentReference>\r\n                  <!--Optional:-->\r\n                  <book:ChannelName></book:ChannelName>\r\n                  <!--Optional:-->\r\n                  <book:TerminalId></book:TerminalId>\r\n                  <!--Optional:-->\r\n                  <book:Location></book:Location>\r\n                  <!--Optional:-->\r\n                  <book:PaymentDate></book:PaymentDate>\r\n                  <!--Optional:-->\r\n                  <book:PaymentMethod></book:PaymentMethod>\r\n                  <!--Optional:-->\r\n                  <book:Email>johndoe@test.com</book:Email>\r\n                  <!--Optional:-->\r\n                  <book:ItemCode>01</book:ItemCode>\r\n               </book:Booking>\r\n            </book:Bookings>\r\n         </book:ReservationRequest>\r\n      </book:CreateBooking>\r\n   </soapenv:Body>\r\n</soapenv:Envelope>"
+						},
+						"url": {
+							"raw": "https://sandbox.interswitchng.com/bookonhold/bookonhold.asmx?wsdl",
+							"protocol": "https",
+							"host": [
+								"sandbox",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"bookonhold",
+								"bookonhold.asmx"
+							],
+							"query": [
+								{
+									"key": "wsdl",
+									"value": null
+								}
+							]
+						},
+						"description": "Customer Data Upload does not require Product ID prefix and can be of Zero Amount"
+					},
+					"response": []
+				},
+				{
+					"name": "CustomerDataUpload",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<soap:Envelope xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\r\n  <soap:Body>\r\n    <CustomerDataUpload xmlns=\"http://interswitchng.com/bookonhold\">\r\n      <CustomerInformation>\r\n        <MerchantReference>6033</MerchantReference>\r\n        <Customers>\r\n          <Customer>\r\n            <Status></Status>\r\n            <CustReference>20191</CustReference>\r\n            <CustomerReferenceAlternate>string</CustomerReferenceAlternate>\r\n            <CustomerReferenceDescription>string</CustomerReferenceDescription>\r\n            <FirstName>John</FirstName>\r\n            <LastName>Abisoye </LastName>\r\n            <OtherName>Adebola</OtherName>\r\n            <Email>abisoye.jolaoso@interswitchgroup.com</Email>\r\n            <Phone>08026855344</Phone>\r\n            <ThirdPartyCode></ThirdPartyCode>\r\n            <Amount>0</Amount>\r\n            <ResponseCode></ResponseCode>\r\n            <ResponseDescription></ResponseDescription>\r\n          </Customer>\r\n        </Customers>\r\n      </CustomerInformation>\r\n    </CustomerDataUpload>\r\n  </soap:Body>\r\n</soap:Envelope>"
+						},
+						"url": "https://sandbox.interswitchng.com/bookonhold/bookonhold.asmx",
+						"description": "Customer Data Upload does not require Product ID prefix and can be of Zero Amount"
+					},
+					"response": []
+				},
+				{
+					"name": "UploadThirdPartyInformation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<soap:Envelope xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\r\n  <soap:Body>\r\n    <UploadThirdPartyInformation xmlns=\"http://interswitchng.com/bookonhold\">\r\n      <ThirdPartyInformation>\r\n        <MerchantReference>6033</MerchantReference>\r\n        <ThirdParties>\r\n          <ThirdParty>\r\n            <Code>TU-01</Code>\r\n            <Name>Test Upload 01</Name>\r\n            <Location>Agege Region</Location>\r\n            <ResponseCode></ResponseCode>\r\n            <ResponseDescription></ResponseDescription>\r\n          </ThirdParty>\r\n        </ThirdParties>\r\n      </ThirdPartyInformation>\r\n    </UploadThirdPartyInformation>\r\n  </soap:Body>\r\n</soap:Envelope>"
+						},
+						"url": "https://sandbox.interswitchng.com/bookonhold/bookonhold.asmx",
+						"description": "Customer Data Upload does not require Product ID prefix and can be of Zero Amount"
+					},
+					"response": []
+				},
+				{
+					"name": "FetchBookingDetails",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:book=\"http://interswitchng.com/bookonhold\">\r\n   <soapenv:Header/>\r\n   <soapenv:Body>\r\n      <book:FetchBookingDetails>\r\n         <book:ReservationDetailsRequest>\r\n            <book:MerchantId>6033</book:MerchantId>\r\n            <book:Bookings>\r\n               <book:Booking>\r\n                  <book:ReferenceNumber>20191</book:ReferenceNumber>\r\n                  <book:ResponseCode></book:ResponseCode>\r\n                  <book:ResponseDescription></book:ResponseDescription>\r\n                  <book:ServiceNumber></book:ServiceNumber>\r\n                  <book:Description></book:Description>\r\n                  <book:Amount></book:Amount>\r\n                  <book:DateBooked></book:DateBooked>\r\n                  <book:DateExpired></book:DateExpired>\r\n                  <book:FirstName></book:FirstName>\r\n                  <book:LastName></book:LastName>\r\n                  <book:Status></book:Status>\r\n                  <book:PaymentStatus></book:PaymentStatus>\r\n                  <book:PaymentReference></book:PaymentReference>\r\n                  <book:ChannelName></book:ChannelName>\r\n                  <book:TerminalId></book:TerminalId>\r\n                  <book:Location></book:Location>\r\n                  <book:PaymentDate></book:PaymentDate>\r\n                  <book:PaymentMethod></book:PaymentMethod>\r\n                  <book:Email></book:Email>\r\n                  <book:ItemCode></book:ItemCode>\r\n               </book:Booking>\r\n            </book:Bookings>\r\n         </book:ReservationDetailsRequest>\r\n      </book:FetchBookingDetails>\r\n   </soapenv:Body>\r\n</soapenv:Envelope>"
+						},
+						"url": "https://sandbox.interswitchng.com/bookonhold/bookonhold.asmx",
+						"description": "Customer Data Upload does not require Product ID prefix and can be of Zero Amount"
+					},
+					"response": []
+				},
+				{
+					"name": "FetchPaymentNotifications",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:book=\"http://interswitchng.com/bookonhold\">\r\n   <soapenv:Header/>\r\n   <soapenv:Body>\r\n      <book:FetchPaymentNotifications>\r\n         <book:paymentNotificationEnquiryRequest>\r\n            <book:MerchantId>6033</book:MerchantId>\r\n           <book:LastNotificationDate>2019-01-10</book:LastNotificationDate>\r\n         </book:paymentNotificationEnquiryRequest>\r\n      </book:FetchPaymentNotifications>\r\n   </soapenv:Body>\r\n</soapenv:Envelope>"
+						},
+						"url": "https://sandbox.interswitchng.com/bookonhold/bookonhold.asmx",
+						"description": "Customer Data Upload does not require Product ID prefix and can be of Zero Amount"
+					},
+					"response": []
+				},
+				{
+					"name": "UpdateBooking",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:book=\"http://interswitchng.com/bookonhold\">\r\n   <soapenv:Header/>\r\n   <soapenv:Body>\r\n      <book:UpdateBooking>\r\n         <book:ReservationRequest>\r\n            <book:MerchantId>6033</book:MerchantId>\r\n            <book:Bookings>\r\n               <book:Booking>\r\n                  <book:ReferenceNumber>60336543239</book:ReferenceNumber>\r\n                  <book:ServiceNumber>string</book:ServiceNumber>\r\n                  <book:Description>Update Booking</book:Description>\r\n                  <book:Amount>1004</book:Amount>\r\n                  <book:DateBooked></book:DateBooked>\r\n                  <book:DateExpired></book:DateExpired>\r\n                  <book:FirstName>John</book:FirstName>\r\n                  <book:LastName>Bose</book:LastName>\r\n                  <book:Status>string</book:Status>\r\n                  <book:PaymentStatus>string</book:PaymentStatus>\r\n                  <book:PaymentReference>string</book:PaymentReference>\r\n                  <book:ChannelName>string</book:ChannelName>\r\n                  <book:TerminalId>string</book:TerminalId>\r\n                  <book:Location>string</book:Location>\r\n                  <book:PaymentDate>string</book:PaymentDate>\r\n                  <book:PaymentMethod>string</book:PaymentMethod>\r\n                  <book:Email>johnBose@test.com</book:Email>\r\n                  <book:ItemCode></book:ItemCode>\r\n               </book:Booking>\r\n            </book:Bookings>\r\n         </book:ReservationRequest>\r\n      </book:UpdateBooking>\r\n   </soapenv:Body>\r\n</soapenv:Envelope>"
+						},
+						"url": "https://sandbox.interswitchng.com/bookonhold/bookonhold.asmx",
+						"description": "Customer Data Upload does not require Product ID prefix and can be of Zero Amount"
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

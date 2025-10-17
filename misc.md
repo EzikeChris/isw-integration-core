@@ -1,0 +1,44 @@
+VISA 3DS
+curl --location 'https://qa.interswitchng.com/api/v3/purchases' \
+--header 'Authorization: Bearer eyJhbGciOiJSUzI1NiJ9.eyJhdWQiOlsiYXBpLWdhdGV3YXkiLCJhcmJpdGVyIiwiY2Flc2FyIiwiaGltcy1wb3J0bGV0IiwiaXN3LWNvbGxlY3Rpb25zIiwiaXN3LWNvcmUiLCJpc3ctaW5zdGl0dXRpb24iLCJpc3ctbGVuZGluZy1zZXJ2aWNlIiwiaXN3LXBhcGUiLCJpc3ctcGFwcnMiLCJpc3ctcGFwc3MiLCJpc3ctcGF5bWVudGdhdGV3YXkiLCJpc3ctcG9zdC1vZmZpY2UiLCJreWMtc2VydmljZSIsInBhc3Nwb3J0IiwicG9zdGlsaW9uLWFwaSIsInByb2plY3QteC1jb25zdW1lciIsInByb2plY3QteC1tZXJjaGFudCIsInF0LXNlcnZpY2UiLCJxdWlja3RlbGxlci1ldGxyLXJlcXVlcnkiLCJyZWN1cnJlbnQtYmlsbGluZy1hcGkiLCJ0cmFuc2Zlci1zZXJ2aWNlLWFkbWluIiwidHJhbnNmZXItc2VydmljZS1jb3JlIiwidmF1bHQiLCJ2b3VjaGVyLWFwaSIsIndhbGxldCIsIndlYnBheS1wb3J0bGV0Il0sIm1lcmNoYW50X2NvZGUiOiJNWDIxNjk2Iiwic2NvcGUiOlsiY2xpZW50cyIsInByb2ZpbGUiXSwiZXhwIjoxNjg5NjM2MjQzLCJjbGllbnRfbmFtZSI6IjFsbEpBV3NManNGOXZWR00wV21oODVnNiszMktEZnJaR0h0bVBlQ1g3bDg9X01YMjE2OTYiLCJqdGkiOiI5ZGMwNDQxMC0yMTg1LTQ5YzctODc4Zi1iMWNmYjNjZGQyMGMiLCJwYXlhYmxlX2lkIjoiMzg0MDMiLCJjbGllbnRfaWQiOiJJS0lBM0I4Mjc5NTFFQTNFQzJFMTkzQzUxREExRDIyOTg4RjA1NUZEMjdERSJ9.bWMKd4QTCB046MdzwW7F2rxDQaYfxIp_DFTNG9p8g7z7ptRfBPU_D8_kQRhZ8ZB6FJFR7Emw_Wc_BlrrLHGGPdq1cMWl2OvCeVWuNGpd_3hsSYShd1kOOucd7WbhrIi8ScGkrC_tCHtdyS4GBiEVQgPkmj9Ir1zZ8aSOFL36i7Hwkd_old80yuLMeYyjkF7CQoCOATnCUVl7sYZaDHJl1cWMTMLJ-CFyPcLDUmTEyG2r-PpS-naoXcFUJhRdszLQ6INx5-J2d1dBI2kpL5KPeel9g1K9SpOT35qT220BZw1TGBii3PjGdb6kEuAvtf6GLiqBb2i8np35qKPqUvS47Q' \
+--header 'Content-Type: application/json' \
+--header 'Cookie: TS01824437=011087ef4c0d8a4ed2aafe5573f440352be7a1e9f6aac520b263ddfbe6e5299d9738064cf1e736df799afc4f0958d4ecb92cd91b17' \
+--data-raw '{
+    "customerId": "ibro007@gmail.com",
+    "amount": "30.50",
+    "transactionRef": "ava128t31h",
+    "currency": "NGN",
+    "authData": "CHAd30bRaSTJwKsY+v+KCgqKI1VcH2g73ZpafCRan4VbLmc8VtywAtUeljk29Uyru7adZHt6mxddHKBxXCYkYnkINml2Nv4t46IkvaoFPZ0DwzI66h3X9TWn5a4Ang7sDrWXZ/vuNbRXqlD8/RAdsFN9fOkz4BJMdJJrBYXkoLe+cMVkscnSeNETVolc7pdwY4vUmXPUZFKjnKPVH6OTc9YacVbULu1LhTIloZT92BofN9bOpT0ldDowUW7Ejddyl49mS1wvkyma4yOpYVY1nOzmPKHrUH/YBFUAx3y4umCBHbjRyQAVTskXUec7Nc5eV+Ob5d+tXFThRjI2HhSaCw==",
+    "callbackUrl": "https://qa.interswitchng.com/collections/api/v1/pay/cardinalCallBack",
+    "deviceInformation": {
+        "httpBrowserLanguage": "en-US",
+        "httpBrowserJavaEnabled": true,
+        "httpBrowserJavaScriptEnabled": true,
+        "httpBrowserColorDepth": 24,
+        "httpBrowserScreenHeight": 1203,
+        "httpBrowserScreenWidth": 2138,
+        "httpBrowserTimeDifference": "",
+         "userAgentBrowserValue": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/105.0.0.0 Safari/537.36"
+    }
+}'
+
+
+# STRING MODULE AND PUBLIC EXPONENT
+
+String modulus = "9c7b3ba621a26c4b02f48cfc07ef6ee0aed8e12b4bd11c5cc0abf80d5206be69e1891e60fc88e2d565e2fabe4d0cf630e318a6c721c3ded718d0c530cdf050387ad0a30a336899bbda877d0ec7c7c3ffe693988bfae0ffbab71b25468c7814924f022cb5fda36e0d2c30a7161fa1c6fb5fbd7d05adbef7e68d48f8b6c5f511827c4b1c5ed15b6f20555affc4d0857ef7ab2b5c18ba22bea5d3a79bd1834badb5878d8c7a4b19da20c1f62340b1f7fbf01d2f2e97c9714a9df376ac0ea58072b2b77aeb7872b54a89667519de44d0fc73540beeaec4cb778a45eebfbefe2d817a8a8319b2bc6d9fa714f5289ec7c0dbc43496d71cf2a642cb679b0fc4072fd2cf";
+String publicExponent = "010001";
+
+
+
+curl --location 'https://qa.interswitchng.com/api/v3/purchases' \
+--header 'Authorization: Bearer eyJhbGciOiJSUzI1NiJ9.eyJhdWQiOlsiYXBpLWdhdGV3YXkiLCJhcmJpdGVyIiwiY2Flc2FyIiwiaGltcy1wb3J0bGV0IiwiaXN3LWNvbGxlY3Rpb25zIiwiaXN3LWNvcmUiLCJpc3ctaW5zdGl0dXRpb24iLCJpc3ctbGVuZGluZy1zZXJ2aWNlIiwiaXN3LXBhcGUiLCJpc3ctcGFwcnMiLCJpc3ctcGFwc3MiLCJpc3ctcGF5bWVudGdhdGV3YXkiLCJpc3ctcG9zdC1vZmZpY2UiLCJreWMtc2VydmljZSIsInBhc3Nwb3J0IiwicG9zdGlsaW9uLWFwaSIsInByb2plY3QteC1jb25zdW1lciIsInByb2plY3QteC1tZXJjaGFudCIsInF0LXNlcnZpY2UiLCJxdWlja3RlbGxlci1ldGxyLXJlcXVlcnkiLCJyZWN1cnJlbnQtYmlsbGluZy1hcGkiLCJ0cmFuc2Zlci1zZXJ2aWNlLWFkbWluIiwidHJhbnNmZXItc2VydmljZS1jb3JlIiwidmF1bHQiLCJ2b3VjaGVyLWFwaSIsIndhbGxldCIsIndlYnBheS1wb3J0bGV0Il0sIm1lcmNoYW50X2NvZGUiOiJNWDIxNjk2Iiwic2NvcGUiOlsiY2xpZW50cyIsInByb2ZpbGUiXSwiZXhwIjoxNjg4NTA0NTI5LCJjbGllbnRfbmFtZSI6IjFsbEpBV3NManNGOXZWR00wV21oODVnNiszMktEZnJaR0h0bVBlQ1g3bDg9X01YMjE2OTYiLCJqdGkiOiI0OTBkNDUzZC1kZjczLTQ2YzMtOTk2MC03ODc1MTlkYzViZWMiLCJwYXlhYmxlX2lkIjoiMzg0MDMiLCJjbGllbnRfaWQiOiJJS0lBM0I4Mjc5NTFFQTNFQzJFMTkzQzUxREExRDIyOTg4RjA1NUZEMjdERSJ9.f_OWnRGJe0lR9Yf587_hyzfkUffsgP185S2dHiBmxu4TRLcDsyp5lRbAgyncV9Z4g1jhqEVxXBcMQeWcNxenX9GJ_pR4DY9c-lnfW0OkqQgj6ZnLFW8bPvWCHJTovWlzxKgo6iCHK-yFDjmOs6t_ANBzBsxxdh12I6SOs-UuXy8sVX0iH71glQEE4lOdx-uJpVjij-Tq2ahOFsQYHWc7CSEhOLeSpCfIqqLPYK-h9-vgW5pTl1ZIltGFBxIHXl578ZfOxOICLCLfa6Zdz81vWBT5qkd2BSI7WYLhmlLiDul5iaeNyXr7LnpP3EHETAAeujXm8apxo2wqaohpDj0NOw' \
+--header 'Content-Type: application/json' \
+--header 'Cookie: TS01824437=011087ef4c89505f3c142af4f008399c665bc23500948f84cea96a497939023c367b69695c48fa30a1005405e8fc5e1660fb8a4ac9' \
+--data-raw '{
+    "customerId": "ava@avasyn.com",
+    "amount": "30.50",
+    "transactionRef": "AVAh848423ew",
+    "transactionMode": "AUTH_CAPTURE",
+    "currency": "NGN",
+    "authData": "TZWjPI3BXmm55Nvc/IFhrm3IWbTsWpXt+SHg5N4RWXDTH8EJJudvtzoWObkLNNJPkQHma+A2XxKU+yneV8MjytbUmF1p+pCkjZNH8FRykEF9Ijx1zYRvdXNANUyXagMQ5NHDVB6PRnWYqUKgHPPaLC+3eQiOYR93/PHNXvQIT1pMRsKuR0KaACNQ0d2Yez3ihKU/+2J5oJn7h0SUPnYKo/SYRaFhMSQNiV5rFBYSNrHUC4T87wJz/KxxVWDrM/WPmQCpv+o/PcMGz9v7FqJRK2ulEU4Howpn7wHD6bxwMOcuebX1rCaY/jJJyCdyBSSijG7MVT05PHBJfF44V2vWyQ=="
+}'

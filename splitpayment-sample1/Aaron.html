@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Interswitch Split Payment</title>
+</head>
+<body>
+  <form method="POST" action="https://newwebpay.interswitchng.com/collections/w/pay">
+    <!-- Standard fields -->
+    <input type="hidden" name="merchant_code" value="MX104253" />
+    <input type="hidden" name="currency" value="566" />
+    <input type="hidden" name="pay_item_id" value="Default_Payable_MX104253" />
+    <input type="hidden" name="site_redirect_url"
+           value="https://edopoly.waeup.org/applicants/confirm_transaction" />
+    <input type="hidden" name="amount" value="10000" />
+    <input type="hidden" name="txn_ref" id="txn_ref" value="" />
+    <input type="hidden" name="pay_item_name" value="Application Fee" />
+    <input type="hidden" name="cust_id" value="hndft2024_714261" />
+    <input type="hidden" name="cust_name" value="Henrik Demo" />
+    <input type="hidden" name="cust_email" value="henrik@waeup.org" />
+    <!-- Split accounts (will be updated via JS) -->
+    <input type="hidden" id="split_accounts" name="split_account" value="" />
+
+    <!-- Dropdown -->
+    <label for="paymentType">Choose Payment Type:</label>
+    <select id="paymentType" onchange="updateSplit()">
+      <option value="">-- Select --</option>
+      <option value="schoolfee">School Fee</option>
+      <option value="clearance">Clearance</option>
+      <option value="ict_centre">ICT Centre</option>
+    </select>
+    <br /><br />
+    <button type="submit">Proceed to Pay</button>
+  </form>
+
+  <script>
+    // Define as objects (not pre-stringified)
+    const SPLIT_ACCOUNT = {
+      schoolfee: [
+        {
+          alias: "ESPU, USEN SCHOOL FEES ACCOUNT",
+          percentage: "100",
+          isPrimary: "true",
+          description: "Tuition Exams Fee",
+        },
+      ],
+      clearance: [
+        {
+          alias: "ESPU, USEN SCHOOL FEES ACCOUNT",
+          percentage: "85",
+          isPrimary: "true",
+          description: "Acceptance Fee",
+        },
+        {
+          alias: "WEST AFRICA EACADEMY PROJECT LTD",
+          percentage: "15",
+          description: "provider_amt",
+        },
+      ],
+      ict_centre: [
+        {
+          alias: "ESPU, USEN SCHOOL FEES ACCOUNT",
+          percentage: "70",
+          isPrimary: "true",
+          description: "ICT and Entrepreneur Fee",
+        },
+        {
+          alias: "WEST AFRICA EACADEMY PROJECT LTD",
+          percentage: "30",
+          description: "provider_amt",
+        },
+      ],
+    };
+
+    function updateSplit() {
+      const choice = document.getElementById("paymentType").value;
+      const accounts = SPLIT_ACCOUNT[choice] || [];
+
+      if (accounts.length > 0) {
+        // Convert to JSON string
+        document.getElementById("split_accounts").value = JSON.stringify(accounts);
+      } else {
+        document.getElementById("split_accounts").value = "";
+      }
+
+      // Always generate a fresh txn_ref
+      document.getElementById("txn_ref").value = "TXN" + Date.now();
+    }
+  </script>
+</body>
+</html>

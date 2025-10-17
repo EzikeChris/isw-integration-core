@@ -1,0 +1,1365 @@
+{
+	"info": {
+		"_postman_id": "cc6cd77a-be95-4933-89ad-a6d6e4c725af",
+		"name": "Paydirect Integration",
+		"description": "Customer Validation and Payment Notification",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "3356120"
+	},
+	"item": [
+		{
+			"name": "Customer Validation",
+			"item": [
+				{
+					"name": "Success",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<CustomerInformationRequest>\n    <MerchantReference>{{MerchantReference}}</MerchantReference>\n   <CustReference>{{CustReference}}</CustReference>\n   <PaymentItemCode>{{PaymentItemCode}}</PaymentItemCode>\n   <ServiceUsername></ServiceUsername>\n   <ServicePassword></ServicePassword>\n   <ThirdPartyCode>{{ThirdPartyCode}}</ThirdPartyCode>\n  </CustomerInformationRequest>"
+						},
+						"url": {
+							"raw": "{{ServiceUrl}}",
+							"host": [
+								"{{ServiceUrl}}"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "text/xml"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "<CustomerInformationRequest>\n    <MerchantReference>{{MerchantReference}}</MerchantReference>\n   <CustReference>{{CustReference}}</CustReference>\n   <PaymentItemCode>{{PaymentItemCode}}</PaymentItemCode>\n   <ServiceUsername></ServiceUsername>\n   <ServicePassword></ServicePassword>\n   <ThirdPartyCode>{{ThirdPartyCode}}</ThirdPartyCode>\n  </CustomerInformationRequest>"
+								},
+								"url": {
+									"raw": "{{ServiceUrl}}",
+									"host": [
+										"{{ServiceUrl}}"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Server",
+									"value": "nginx"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 21 Aug 2025 09:38:27 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "text/xml; charset=utf-8"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Vary",
+									"value": "Accept-Encoding"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "max-age=0, must-revalidate, private"
+								},
+								{
+									"key": "X-Request-Id",
+									"value": "ba5f7729eb84ea4ff3de84536c1a0646"
+								},
+								{
+									"key": "Expires",
+									"value": "Thu, 21 Aug 2025 09:38:27 GMT"
+								},
+								{
+									"key": "Set-Cookie",
+									"value": "PAY_SESSION=ab34018e9167af03f7849c29415ff798; path=/; secure; httponly; samesite=lax"
+								},
+								{
+									"key": "Set-Cookie",
+									"value": "application_locale=en; expires=Sat, 20 Sep 2025 09:38:27 GMT; Max-Age=2592000; path=/; secure; samesite=lax"
+								},
+								{
+									"key": "X-Time-NG",
+									"value": "0.061"
+								},
+								{
+									"key": "Content-Encoding",
+									"value": "br"
+								},
+								{
+									"key": "Strict-Transport-Security",
+									"value": "max-age=63072000; includeSubDomains; preload"
+								},
+								{
+									"key": "Server-Timing",
+									"value": "wf-uht;dur=0.064"
+								}
+							],
+							"cookie": [],
+							"body": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<CustomerInformationResponse>\n    <MerchantReference>19625</MerchantReference>\n    <Customers>\n        <Customer>\n            <Status>0</Status>\n            <CustReference>777500211</CustReference>\n            <FirstName>777500211</FirstName>\n            <Amount>0</Amount>\n            <ThirdPartyCode/>\n            <PaymentItems>\n                <Item>\n                    <ProductName>Fund Wallet</ProductName>\n                    <ProductCode>01</ProductCode>\n                    <Quantity>1</Quantity>\n                    <Price>0.00</Price>\n                    <Subtotal>0.00</Subtotal>\n                    <Tax>0</Tax>\n                    <Total>0.00</Total>\n                </Item>\n            </PaymentItems>\n        </Customer>\n    </Customers>\n</CustomerInformationResponse>"
+						}
+					]
+				},
+				{
+					"name": "NameSpace validation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<CustomerInformationRequest xmlns:ns2=\"http://techquest.interswitchng.com/\" xmlns:ns3=\"http://www.w3.org/2003/05/soap-envelope\">\n    <MerchantReference>{{MerchantReference}}</MerchantReference>\n   <CustReference>{{CustReference}}</CustReference>\n   <PaymentItemCode>{{PaymentItemCode}}</PaymentItemCode>\n   <ServiceUsername>{{ServiceUsername}}</ServiceUsername>\n   <ServicePassword>{{ServicePassword}}</ServicePassword>\n   <ThirdPartyCode>{{ThirdPartyCode}}</ThirdPartyCode>\n  </CustomerInformationRequest>"
+						},
+						"url": {
+							"raw": "{{ServiceUrl}}",
+							"host": [
+								"{{ServiceUrl}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Empty Customer Reference",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<CustomerInformationRequest>\n    <MerchantReference>{{MerchantReference}}</MerchantReference>\n   <CustReference></CustReference>\n   <PaymentItemCode>{{PaymentItemCode}}</PaymentItemCode>\n   <ServiceUsername></ServiceUsername>\n   <ServicePassword></ServicePassword>\n   <ThirdPartyCode>{{ThirdPartyCode}}</ThirdPartyCode>\n   <FtpUsername/>\n   <FtpPassword/>\n</CustomerInformationRequest>"
+						},
+						"url": {
+							"raw": "{{ServiceUrl}}",
+							"host": [
+								"{{ServiceUrl}}"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Empty Customer Reference",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "text/xml"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "<CustomerInformationRequest>\n    <MerchantReference>{{MerchantReference}}</MerchantReference>\n   <CustReference></CustReference>\n   <PaymentItemCode>{{PaymentItemCode}}</PaymentItemCode>\n   <ServiceUsername></ServiceUsername>\n   <ServicePassword></ServicePassword>\n   <ThirdPartyCode>{{ThirdPartyCode}}</ThirdPartyCode>\n   <FtpUsername/>\n   <FtpPassword/>\n</CustomerInformationRequest>"
+								},
+								"url": {
+									"raw": "{{ServiceUrl}}",
+									"host": [
+										"{{ServiceUrl}}"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Server",
+									"value": "nginx"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 18 Aug 2025 11:31:35 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "text/xml; charset=utf-8"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Vary",
+									"value": "Accept-Encoding"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "max-age=0, must-revalidate, private"
+								},
+								{
+									"key": "X-Request-Id",
+									"value": "1d7e8be63b192fecb78a6da4bc231180"
+								},
+								{
+									"key": "Expires",
+									"value": "Mon, 18 Aug 2025 11:31:35 GMT"
+								},
+								{
+									"key": "Set-Cookie",
+									"value": "PAY_SESSION=ad7c5fa2ba5afd7a17ea30abd699af40; path=/; secure; httponly; samesite=lax"
+								},
+								{
+									"key": "Set-Cookie",
+									"value": "application_locale=en; expires=Wed, 17 Sep 2025 11:31:35 GMT; Max-Age=2592000; path=/; secure; samesite=lax"
+								},
+								{
+									"key": "X-Time-NG",
+									"value": "0.032"
+								},
+								{
+									"key": "Content-Encoding",
+									"value": "br"
+								},
+								{
+									"key": "Strict-Transport-Security",
+									"value": "max-age=63072000; includeSubDomains; preload"
+								},
+								{
+									"key": "Server-Timing",
+									"value": "wf-uht;dur=0.035"
+								}
+							],
+							"cookie": [],
+							"body": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<CustomerInformationResponse>\n    <MerchantReference>19625</MerchantReference>\n    <Customers>\n        <Customer>\n            <Status>1</Status>\n            <CustReference>0</CustReference>\n            <FirstName/>\n            <Amount>0</Amount>\n            <ThirdPartyCode/>\n            <PaymentItems>\n                <Item>\n                    <ProductName>Fund Wallet</ProductName>\n                    <ProductCode>01</ProductCode>\n                    <Quantity>1</Quantity>\n                    <Price>0.00</Price>\n                    <Subtotal>0.00</Subtotal>\n                    <Tax>0</Tax>\n                    <Total>0.00</Total>\n                </Item>\n            </PaymentItems>\n        </Customer>\n    </Customers>\n</CustomerInformationResponse>"
+						}
+					]
+				},
+				{
+					"name": "Wrong Merchant Reference",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<CustomerInformationRequest>\r\n    <MerchantReference>727213</MerchantReference>\r\n   <CustReference>200862301394</CustReference>\r\n   <PaymentItemCode>01</PaymentItemCode>\r\n   <ServiceUsername></ServiceUsername>\r\n   <ServicePassword></ServicePassword>\r\n   <ThirdPartyCode>01</ThirdPartyCode>\r\n</CustomerInformationRequest>"
+						},
+						"url": {
+							"raw": "{{ServiceUrl}}",
+							"host": [
+								"{{ServiceUrl}}"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Wrong Merchant Reference",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "text/xml"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "<CustomerInformationRequest>\r\n    <MerchantReference>727213</MerchantReference>\r\n   <CustReference>200862301394</CustReference>\r\n   <PaymentItemCode>01</PaymentItemCode>\r\n   <ServiceUsername></ServiceUsername>\r\n   <ServicePassword></ServicePassword>\r\n   <ThirdPartyCode>01</ThirdPartyCode>\r\n</CustomerInformationRequest>"
+								},
+								"url": {
+									"raw": "{{ServiceUrl}}",
+									"host": [
+										"{{ServiceUrl}}"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Server",
+									"value": "nginx"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 18 Aug 2025 11:28:27 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "text/xml; charset=utf-8"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Vary",
+									"value": "Accept-Encoding"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "max-age=0, must-revalidate, private"
+								},
+								{
+									"key": "X-Request-Id",
+									"value": "47788edc11ca2490976bc98b6b1b8810"
+								},
+								{
+									"key": "Expires",
+									"value": "Mon, 18 Aug 2025 11:28:27 GMT"
+								},
+								{
+									"key": "Set-Cookie",
+									"value": "PAY_SESSION=ad7c5fa2ba5afd7a17ea30abd699af40; path=/; secure; httponly; samesite=lax"
+								},
+								{
+									"key": "Set-Cookie",
+									"value": "application_locale=en; expires=Wed, 17 Sep 2025 11:28:27 GMT; Max-Age=2592000; path=/; secure; samesite=lax"
+								},
+								{
+									"key": "X-Time-NG",
+									"value": "0.032"
+								},
+								{
+									"key": "Content-Encoding",
+									"value": "br"
+								},
+								{
+									"key": "Strict-Transport-Security",
+									"value": "max-age=63072000; includeSubDomains; preload"
+								},
+								{
+									"key": "Server-Timing",
+									"value": "wf-uht;dur=0.036"
+								}
+							],
+							"cookie": [],
+							"body": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<CustomerInformationResponse>\n    <MerchantReference>727213</MerchantReference>\n    <Customers>\n        <Customer>\n            <Status>1</Status>\n            <CustReference>200862301394</CustReference>\n            <FirstName/>\n            <Amount>0</Amount>\n            <ThirdPartyCode/>\n            <PaymentItems>\n                <Item>\n                    <ProductName>Fund Wallet</ProductName>\n                    <ProductCode>01</ProductCode>\n                    <Quantity>1</Quantity>\n                    <Price>0.00</Price>\n                    <Subtotal>0.00</Subtotal>\n                    <Tax>0</Tax>\n                    <Total>0.00</Total>\n                </Item>\n            </PaymentItems>\n        </Customer>\n    </Customers>\n</CustomerInformationResponse>"
+						}
+					]
+				},
+				{
+					"name": "Rejected",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<CustomerInformationRequest>\r\n    <MerchantReference>{{MerchantReference}}</MerchantReference>\r\n   <CustReference>{{InvalidCustReference}}</CustReference>\r\n   <PaymentItemCode>{{PaymentItemCode}}</PaymentItemCode>\r\n   <ServiceUsername>{{ServiceUsername}}</ServiceUsername>\r\n   <ServicePassword>{{ServicePassword}}</ServicePassword>\r\n   <ThirdPartyCode>{{ThirdPartyCode}}</ThirdPartyCode>\r\n</CustomerInformationRequest>"
+						},
+						"url": {
+							"raw": "{{ServiceUrl}}",
+							"host": [
+								"{{ServiceUrl}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Expired",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<CustomerInformationRequest>\r\n    <MerchantReference>{{MerchantReference}}</MerchantReference>\r\n   <CustReference>{{InvalidCustReference}}</CustReference>\r\n   <PaymentItemCode>{{PaymentItemCode}}</PaymentItemCode>\r\n   <ServiceUsername></ServiceUsername>\r\n   <ServicePassword></ServicePassword>\r\n   <ThirdPartyCode>{{ThirdPartyCode}}</ThirdPartyCode>\r\n</CustomerInformationRequest>"
+						},
+						"url": {
+							"raw": "{{ServiceUrl}}",
+							"host": [
+								"{{ServiceUrl}}"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Expired",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "text/xml"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "<CustomerInformationRequest>\r\n    <MerchantReference>19625</MerchantReference>\r\n   <CustReference>200862301355</CustReference>\r\n   <PaymentItemCode>01</PaymentItemCode>\r\n   <ServiceUsername></ServiceUsername>\r\n   <ServicePassword></ServicePassword>\r\n   <ThirdPartyCode>01</ThirdPartyCode>\r\n</CustomerInformationRequest>"
+								},
+								"url": {
+									"raw": "{{ServiceUrl}}",
+									"host": [
+										"{{ServiceUrl}}"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Server",
+									"value": "nginx"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 18 Aug 2025 11:22:01 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "text/xml; charset=utf-8"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Vary",
+									"value": "Accept-Encoding"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "max-age=0, must-revalidate, private"
+								},
+								{
+									"key": "X-Request-Id",
+									"value": "36f0366a902665462d8a4f3b7b98bed8"
+								},
+								{
+									"key": "Expires",
+									"value": "Mon, 18 Aug 2025 11:22:01 GMT"
+								},
+								{
+									"key": "Set-Cookie",
+									"value": "PAY_SESSION=ad7c5fa2ba5afd7a17ea30abd699af40; path=/; secure; httponly; samesite=lax"
+								},
+								{
+									"key": "Set-Cookie",
+									"value": "application_locale=en; expires=Wed, 17 Sep 2025 11:22:01 GMT; Max-Age=2592000; path=/; secure; samesite=lax"
+								},
+								{
+									"key": "X-Time-NG",
+									"value": "0.024"
+								},
+								{
+									"key": "Content-Encoding",
+									"value": "br"
+								},
+								{
+									"key": "Strict-Transport-Security",
+									"value": "max-age=63072000; includeSubDomains; preload"
+								},
+								{
+									"key": "Server-Timing",
+									"value": "wf-uht;dur=0.038"
+								}
+							],
+							"cookie": [],
+							"body": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<CustomerInformationResponse>\n    <MerchantReference>19625</MerchantReference>\n    <Customers>\n        <Customer>\n            <Status>1</Status>\n            <CustReference>200862301355</CustReference>\n            <FirstName/>\n            <Amount>0</Amount>\n            <ThirdPartyCode/>\n            <PaymentItems>\n                <Item>\n                    <ProductName>Fund Wallet</ProductName>\n                    <ProductCode>01</ProductCode>\n                    <Quantity>1</Quantity>\n                    <Price>0.00</Price>\n                    <Subtotal>0.00</Subtotal>\n                    <Tax>0</Tax>\n                    <Total>0.00</Total>\n                </Item>\n            </PaymentItems>\n        </Customer>\n    </Customers>\n</CustomerInformationResponse>"
+						}
+					]
+				},
+				{
+					"name": "Extra Tag",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<CustomerInformationRequest>\n    <MerchantReference>{{MerchantReference}}</MerchantReference>\n   <CustReference>{{CustReference}}</CustReference>\n   <PaymentItemCode>{{PaymentItemCode}}</PaymentItemCode>\n   <ServiceUsername>{{ServiceUsername}}</ServiceUsername>\n   <ServicePassword>{{ServicePassword}}</ServicePassword>\n   <ThirdPartyCode>{{ThirdPartyCode}}</ThirdPartyCode>\n   <Extratag1/>\n   <Extratag2>34</Extratag2>\n</CustomerInformationRequest>"
+						},
+						"url": {
+							"raw": "{{ServiceUrl}}",
+							"host": [
+								"{{ServiceUrl}}"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Extra Tag",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "text/xml"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "<CustomerInformationRequest>\n    <MerchantReference>{{MerchantReference}}</MerchantReference>\n   <CustReference>{{CustReference}}</CustReference>\n   <PaymentItemCode>{{PaymentItemCode}}</PaymentItemCode>\n   <ServiceUsername>{{ServiceUsername}}</ServiceUsername>\n   <ServicePassword>{{ServicePassword}}</ServicePassword>\n   <ThirdPartyCode>{{ThirdPartyCode}}</ThirdPartyCode>\n   <Extratag1/>\n   <Extratag2>34</Extratag2>\n</CustomerInformationRequest>"
+								},
+								"url": {
+									"raw": "{{ServiceUrl}}",
+									"host": [
+										"{{ServiceUrl}}"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Server",
+									"value": "nginx"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 21 Aug 2025 09:41:33 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "text/xml; charset=utf-8"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Vary",
+									"value": "Accept-Encoding"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "max-age=0, must-revalidate, private"
+								},
+								{
+									"key": "X-Request-Id",
+									"value": "243aad02e9f84cab39be0dbcb77d21ef"
+								},
+								{
+									"key": "Expires",
+									"value": "Thu, 21 Aug 2025 09:41:33 GMT"
+								},
+								{
+									"key": "Set-Cookie",
+									"value": "PAY_SESSION=ab34018e9167af03f7849c29415ff798; path=/; secure; httponly; samesite=lax"
+								},
+								{
+									"key": "Set-Cookie",
+									"value": "application_locale=en; expires=Sat, 20 Sep 2025 09:41:33 GMT; Max-Age=2592000; path=/; secure; samesite=lax"
+								},
+								{
+									"key": "X-Time-NG",
+									"value": "0.085"
+								},
+								{
+									"key": "Content-Encoding",
+									"value": "br"
+								},
+								{
+									"key": "Strict-Transport-Security",
+									"value": "max-age=63072000; includeSubDomains; preload"
+								},
+								{
+									"key": "Server-Timing",
+									"value": "wf-uht;dur=0.098"
+								}
+							],
+							"cookie": [],
+							"body": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<CustomerInformationResponse>\n    <MerchantReference>19625</MerchantReference>\n    <Customers>\n        <Customer>\n            <Status>0</Status>\n            <CustReference>777500211</CustReference>\n            <FirstName>777500211</FirstName>\n            <Amount>0</Amount>\n            <ThirdPartyCode/>\n            <PaymentItems>\n                <Item>\n                    <ProductName>Fund Wallet</ProductName>\n                    <ProductCode>01</ProductCode>\n                    <Quantity>1</Quantity>\n                    <Price>0.00</Price>\n                    <Subtotal>0.00</Subtotal>\n                    <Tax>0</Tax>\n                    <Total>0.00</Total>\n                </Item>\n            </PaymentItems>\n        </Customer>\n    </Customers>\n</CustomerInformationResponse>"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Payment Notification",
+			"item": [
+				{
+					"name": "Invalid Amount",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<PaymentNotificationRequest xmlns:ns2=\"http://techquest.interswitchng.com/\" xmlns:ns3=\"http://www.w3.org/2003/05/soap-envelope\">\r\n<ServiceUrl>https://xpayserv-api.com/payment/notification/deposit/paydirect/quickteller/188/</ServiceUrl>\r\n<ServiceUsername></ServiceUsername>\r\n<ServicePassword></ServicePassword>\r\n<FtpUrl></FtpUrl>\r\n<FtpUsername></FtpUsername>\r\n<FtpPassword></FtpPassword>\r\n<Payments>\r\n<Payment>\r\n<PaymentLogId>20086230139433</PaymentLogId>\r\n<CustReference>200862301394</CustReference>\r\n<AlternateCustReference>20086230139433</AlternateCustReference>\r\n<Amount>0.00</Amount>\r\n<PaymentMethod>Transfer</PaymentMethod>\r\n<PaymentReference>ABP|BRH|KEDTY|16-08-2021|6125749</PaymentReference>\r\n<TerminalId></TerminalId>\r\n<ChannelName>Bank Branc</ChannelName>\r\n<Location>KADUNA BRANCH 1</Location>\r\n<PaymentDate>16-08-2024</PaymentDate>\r\n<InstitutionId>KEDTY</InstitutionId>\r\n<InstitutionName>KADUNA STATE STAMP DUTIES</InstitutionName>\r\n<BranchName>KADUNA- 23 AHMADU BE</BranchName>\r\n<BankName>Access Bank Nigeria Plc</BankName>\r\n<CustomerName>NURA HARUNA</CustomerName>\r\n<OtherCustomerInfo></OtherCustomerInfo>\r\n<ReceiptNo>22086268774</ReceiptNo>\r\n<CollectionsAccount>NGN00023641008f</CollectionsAccount>\r\n<BankCode>FBP</BankCode>\r\n<CustomerAddress></CustomerAddress>\r\n<CustomerPhoneNumber></CustomerPhoneNumber>\r\n<DepositorName>NURA HARUNA</DepositorName>\r\n<DepositSlipNumber>0008558</DepositSlipNumber>\r\n<PaymentCurrency>566</PaymentCurrency>\r\n<PaymentItems>\r\n<PaymentItem>\r\n<ItemName>Stamp Duty</ItemName>\r\n<ItemCode>01</ItemCode>\r\n<ItemAmount>0.00</ItemAmount>\r\n <LeadBankCode>ABP</LeadBankCode>\r\n <LeadBankCbnCode>044</LeadBankCbnCode>\r\n <LeadBankName>United Bank for Africa Plc</LeadBankName>\r\n <CategoryCode></CategoryCode>\r\n <CategoryName></CategoryName>\r\n</PaymentItem>\r\n</PaymentItems>\r\n<ProductGroupCode>01</ProductGroupCode>\r\n<PaymentStatus>0</PaymentStatus>\r\n<IsReversal>False</IsReversal>\r\n<SettlementDate>17-08-2024</SettlementDate>\r\n<FeeName>\r\n</FeeName>\r\n<ThirdPartyCode>01</ThirdPartyCode>\r\n<OriginalPaymentLogId></OriginalPaymentLogId>\r\n<OriginalPaymentReference></OriginalPaymentReference>\r\n<Teller></Teller>\r\n</Payment>\r\n</Payments>\r\n</PaymentNotificationRequest>"
+						},
+						"url": {
+							"raw": "{{ServiceUrl}}",
+							"host": [
+								"{{ServiceUrl}}"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Invalid Amount",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "text/xml"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "<PaymentNotificationRequest xmlns:ns2=\"http://techquest.interswitchng.com/\" xmlns:ns3=\"http://www.w3.org/2003/05/soap-envelope\">\r\n<ServiceUrl>https://xpayserv-api.com/payment/notification/deposit/paydirect/quickteller/188/</ServiceUrl>\r\n<ServiceUsername></ServiceUsername>\r\n<ServicePassword></ServicePassword>\r\n<FtpUrl></FtpUrl>\r\n<FtpUsername></FtpUsername>\r\n<FtpPassword></FtpPassword>\r\n<Payments>\r\n<Payment>\r\n<PaymentLogId>20086230139433</PaymentLogId>\r\n<CustReference>200862301394</CustReference>\r\n<AlternateCustReference>20086230139433</AlternateCustReference>\r\n<Amount>0.00</Amount>\r\n<PaymentMethod>Transfer</PaymentMethod>\r\n<PaymentReference>ABP|BRH|KEDTY|16-08-2021|6125749</PaymentReference>\r\n<TerminalId></TerminalId>\r\n<ChannelName>Bank Branc</ChannelName>\r\n<Location>KADUNA BRANCH 1</Location>\r\n<PaymentDate>16-08-2024</PaymentDate>\r\n<InstitutionId>KEDTY</InstitutionId>\r\n<InstitutionName>KADUNA STATE STAMP DUTIES</InstitutionName>\r\n<BranchName>KADUNA- 23 AHMADU BE</BranchName>\r\n<BankName>Access Bank Nigeria Plc</BankName>\r\n<CustomerName>NURA HARUNA</CustomerName>\r\n<OtherCustomerInfo></OtherCustomerInfo>\r\n<ReceiptNo>22086268774</ReceiptNo>\r\n<CollectionsAccount>NGN00023641008f</CollectionsAccount>\r\n<BankCode>FBP</BankCode>\r\n<CustomerAddress></CustomerAddress>\r\n<CustomerPhoneNumber></CustomerPhoneNumber>\r\n<DepositorName>NURA HARUNA</DepositorName>\r\n<DepositSlipNumber>0008558</DepositSlipNumber>\r\n<PaymentCurrency>566</PaymentCurrency>\r\n<PaymentItems>\r\n<PaymentItem>\r\n<ItemName>Stamp Duty</ItemName>\r\n<ItemCode>01</ItemCode>\r\n<ItemAmount>0.00</ItemAmount>\r\n <LeadBankCode>ABP</LeadBankCode>\r\n <LeadBankCbnCode>044</LeadBankCbnCode>\r\n <LeadBankName>United Bank for Africa Plc</LeadBankName>\r\n <CategoryCode></CategoryCode>\r\n <CategoryName></CategoryName>\r\n</PaymentItem>\r\n</PaymentItems>\r\n<ProductGroupCode>01</ProductGroupCode>\r\n<PaymentStatus>0</PaymentStatus>\r\n<IsReversal>False</IsReversal>\r\n<SettlementDate>17-08-2024</SettlementDate>\r\n<FeeName>\r\n</FeeName>\r\n<ThirdPartyCode>01</ThirdPartyCode>\r\n<OriginalPaymentLogId></OriginalPaymentLogId>\r\n<OriginalPaymentReference></OriginalPaymentReference>\r\n<Teller></Teller>\r\n</Payment>\r\n</Payments>\r\n</PaymentNotificationRequest>"
+								},
+								"url": {
+									"raw": "{{ServiceUrl}}",
+									"host": [
+										"{{ServiceUrl}}"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Server",
+									"value": "nginx"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 21 Aug 2025 09:44:11 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "text/xml; charset=utf-8"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Vary",
+									"value": "Accept-Encoding"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "max-age=0, must-revalidate, private"
+								},
+								{
+									"key": "X-Request-Id",
+									"value": "b2711851f981f33f93b261d7b9499ac2"
+								},
+								{
+									"key": "Expires",
+									"value": "Thu, 21 Aug 2025 09:44:11 GMT"
+								},
+								{
+									"key": "Set-Cookie",
+									"value": "PAY_SESSION=ab34018e9167af03f7849c29415ff798; path=/; secure; httponly; samesite=lax"
+								},
+								{
+									"key": "Set-Cookie",
+									"value": "application_locale=en; expires=Sat, 20 Sep 2025 09:44:11 GMT; Max-Age=2592000; path=/; secure; samesite=lax"
+								},
+								{
+									"key": "X-Time-NG",
+									"value": "0.042"
+								},
+								{
+									"key": "Content-Encoding",
+									"value": "br"
+								},
+								{
+									"key": "Strict-Transport-Security",
+									"value": "max-age=63072000; includeSubDomains; preload"
+								},
+								{
+									"key": "Server-Timing",
+									"value": "wf-uht;dur=0.046"
+								}
+							],
+							"cookie": [],
+							"body": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<PaymentNotificationResponse>\n    <Payments>\n        <Payment>\n            <PaymentLogId>20086230139433</PaymentLogId>\n            <Status>1</Status>\n        </Payment>\n    </Payments>\n</PaymentNotificationResponse>"
+						}
+					]
+				},
+				{
+					"name": "Invalid Customer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<PaymentNotificationRequest xmlns:ns2=\"http://techquest.interswitchng.com/\" xmlns:ns3=\"http://www.w3.org/2003/05/soap-envelope\"><ServiceUrl>{{ServiceUrl}}</ServiceUrl>\r\n<ServiceUsername></ServiceUsername>\r\n<ServicePassword></ServicePassword>\r\n<FtpUrl></FtpUrl>\r\n<FtpUsername></FtpUsername>\r\n<FtpPassword></FtpPassword>\r\n<Payments>\r\n<Payment>\r\n<PaymentLogId>20086230139434</PaymentLogId>\r\n<CustReference>20086230139444</CustReference>\r\n<AlternateCustReference>20086230139433</AlternateCustReference>\r\n<Amount>1000.00</Amount>\r\n<PaymentMethod>Transfer</PaymentMethod>\r\n<PaymentReference>ABP|BRH|KEDTY|16-08-2021|6125749</PaymentReference>\r\n<TerminalId></TerminalId>\r\n<ChannelName>Bank Branc</ChannelName>\r\n<Location>KADUNA BRANCH 1</Location>\r\n<PaymentDate>16-08-2024</PaymentDate>\r\n<InstitutionId>KEDTY</InstitutionId>\r\n<InstitutionName>KADUNA STATE STAMP DUTIES</InstitutionName>\r\n<BranchName>KADUNA- 23 AHMADU BE</BranchName>\r\n<BankName>Access Bank Nigeria Plc</BankName>\r\n<CustomerName>NURA HARUNA</CustomerName>\r\n<OtherCustomerInfo></OtherCustomerInfo>\r\n<ReceiptNo>22086268774</ReceiptNo>\r\n<CollectionsAccount>NGN00023641008f</CollectionsAccount>\r\n<BankCode>FBP</BankCode>\r\n<CustomerAddress></CustomerAddress>\r\n<CustomerPhoneNumber></CustomerPhoneNumber>\r\n<DepositorName>NURA HARUNA</DepositorName>\r\n<DepositSlipNumber>0008558</DepositSlipNumber>\r\n<PaymentCurrency>566</PaymentCurrency>\r\n<PaymentItems>\r\n<PaymentItem>\r\n<ItemName>Stamp Duty</ItemName>\r\n<ItemCode>01</ItemCode>\r\n<ItemAmount>0.00</ItemAmount>\r\n <LeadBankCode>ABP</LeadBankCode>\r\n <LeadBankCbnCode>044</LeadBankCbnCode>\r\n <LeadBankName>United Bank for Africa Plc</LeadBankName>\r\n <CategoryCode></CategoryCode>\r\n <CategoryName></CategoryName>\r\n</PaymentItem>\r\n</PaymentItems>\r\n<ProductGroupCode>01</ProductGroupCode>\r\n<PaymentStatus>0</PaymentStatus>\r\n<IsReversal>False</IsReversal>\r\n<SettlementDate>17-08-2024</SettlementDate>\r\n<FeeName>\r\n</FeeName>\r\n<ThirdPartyCode>01</ThirdPartyCode>\r\n<OriginalPaymentLogId></OriginalPaymentLogId>\r\n<OriginalPaymentReference></OriginalPaymentReference>\r\n<Teller></Teller>\r\n</Payment>\r\n</Payments>\r\n</PaymentNotificationRequest>"
+						},
+						"url": {
+							"raw": "{{ServiceUrl}}",
+							"host": [
+								"{{ServiceUrl}}"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Invalid Customer",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "text/xml"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "<PaymentNotificationRequest xmlns:ns2=\"http://techquest.interswitchng.com/\" xmlns:ns3=\"http://www.w3.org/2003/05/soap-envelope\"><ServiceUrl>{{ServiceUrl}}</ServiceUrl>\r\n<ServiceUsername></ServiceUsername>\r\n<ServicePassword></ServicePassword>\r\n<FtpUrl></FtpUrl>\r\n<FtpUsername></FtpUsername>\r\n<FtpPassword></FtpPassword>\r\n<Payments>\r\n<Payment>\r\n<PaymentLogId>20086230139434</PaymentLogId>\r\n<CustReference>20086230139444</CustReference>\r\n<AlternateCustReference>20086230139433</AlternateCustReference>\r\n<Amount>1000.00</Amount>\r\n<PaymentMethod>Transfer</PaymentMethod>\r\n<PaymentReference>ABP|BRH|KEDTY|16-08-2021|6125749</PaymentReference>\r\n<TerminalId></TerminalId>\r\n<ChannelName>Bank Branc</ChannelName>\r\n<Location>KADUNA BRANCH 1</Location>\r\n<PaymentDate>16-08-2024</PaymentDate>\r\n<InstitutionId>KEDTY</InstitutionId>\r\n<InstitutionName>KADUNA STATE STAMP DUTIES</InstitutionName>\r\n<BranchName>KADUNA- 23 AHMADU BE</BranchName>\r\n<BankName>Access Bank Nigeria Plc</BankName>\r\n<CustomerName>NURA HARUNA</CustomerName>\r\n<OtherCustomerInfo></OtherCustomerInfo>\r\n<ReceiptNo>22086268774</ReceiptNo>\r\n<CollectionsAccount>NGN00023641008f</CollectionsAccount>\r\n<BankCode>FBP</BankCode>\r\n<CustomerAddress></CustomerAddress>\r\n<CustomerPhoneNumber></CustomerPhoneNumber>\r\n<DepositorName>NURA HARUNA</DepositorName>\r\n<DepositSlipNumber>0008558</DepositSlipNumber>\r\n<PaymentCurrency>566</PaymentCurrency>\r\n<PaymentItems>\r\n<PaymentItem>\r\n<ItemName>Stamp Duty</ItemName>\r\n<ItemCode>01</ItemCode>\r\n<ItemAmount>0.00</ItemAmount>\r\n <LeadBankCode>ABP</LeadBankCode>\r\n <LeadBankCbnCode>044</LeadBankCbnCode>\r\n <LeadBankName>United Bank for Africa Plc</LeadBankName>\r\n <CategoryCode></CategoryCode>\r\n <CategoryName></CategoryName>\r\n</PaymentItem>\r\n</PaymentItems>\r\n<ProductGroupCode>01</ProductGroupCode>\r\n<PaymentStatus>0</PaymentStatus>\r\n<IsReversal>False</IsReversal>\r\n<SettlementDate>17-08-2024</SettlementDate>\r\n<FeeName>\r\n</FeeName>\r\n<ThirdPartyCode>01</ThirdPartyCode>\r\n<OriginalPaymentLogId></OriginalPaymentLogId>\r\n<OriginalPaymentReference></OriginalPaymentReference>\r\n<Teller></Teller>\r\n</Payment>\r\n</Payments>\r\n</PaymentNotificationRequest>"
+								},
+								"url": {
+									"raw": "{{ServiceUrl}}",
+									"host": [
+										"{{ServiceUrl}}"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Server",
+									"value": "nginx"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 21 Aug 2025 09:49:21 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "text/xml; charset=utf-8"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Vary",
+									"value": "Accept-Encoding"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "max-age=0, must-revalidate, private"
+								},
+								{
+									"key": "X-Request-Id",
+									"value": "6c9f13c777cb56a18483f1827e81e9d4"
+								},
+								{
+									"key": "Expires",
+									"value": "Thu, 21 Aug 2025 09:49:21 GMT"
+								},
+								{
+									"key": "Set-Cookie",
+									"value": "PAY_SESSION=ab34018e9167af03f7849c29415ff798; path=/; secure; httponly; samesite=lax"
+								},
+								{
+									"key": "Set-Cookie",
+									"value": "application_locale=en; expires=Sat, 20 Sep 2025 09:49:21 GMT; Max-Age=2592000; path=/; secure; samesite=lax"
+								},
+								{
+									"key": "X-Time-NG",
+									"value": "0.055"
+								},
+								{
+									"key": "Content-Encoding",
+									"value": "br"
+								},
+								{
+									"key": "Strict-Transport-Security",
+									"value": "max-age=63072000; includeSubDomains; preload"
+								},
+								{
+									"key": "Server-Timing",
+									"value": "wf-uht;dur=0.058"
+								}
+							],
+							"cookie": [],
+							"body": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<PaymentNotificationResponse>\n    <Payments>\n        <Payment>\n            <PaymentLogId>20086230139434</PaymentLogId>\n            <Status>1</Status>\n        </Payment>\n    </Payments>\n</PaymentNotificationResponse>"
+						}
+					]
+				},
+				{
+					"name": "Name Space Validation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<PaymentNotificationRequest>\r\n<ServiceUrl>{{ServiceUrl}}</ServiceUrl>\r\n<ServiceUsername>{{ServiceUsername}}</ServiceUsername>\r\n<ServicePassword>{{ServicePassword}}</ServicePassword>\r\n<FtpUrl></FtpUrl>\r\n<FtpUsername>\r\n</FtpUsername>\r\n<FtpPassword>\r\n</FtpPassword>\r\n<Payments>\r\n<Payment>\r\n<PaymentLogId>{{PaymentLogId}}</PaymentLogId>\r\n<CustReference>{{CustReference}}</CustReference>\r\n<AlternateCustReference>{{AlternateCustReference}}</AlternateCustReference>\r\n<Amount>{{Amount}}</Amount>\r\n<PaymentMethod>{{PaymentMethod}}</PaymentMethod>\r\n<PaymentReference>{{PaymentReference}}</PaymentReference>\r\n<TerminalId>\r\n</TerminalId>\r\n<ChannelName>{{ChannelName}}</ChannelName>\r\n<Location>\r\n</Location>\r\n<PaymentDate>{{PaymentDate}}</PaymentDate>\r\n<InstitutionId>{{InstitutionCode}}</InstitutionId>\r\n<InstitutionName>{{InstitutionName}}</InstitutionName>\r\n<BranchName>{{BranchName}}</BranchName>\r\n<BankName>{{BankName}}</BankName>\r\n<CustomerName>{{CustomerName}}</CustomerName>\r\n<OtherCustomerInfo>{{OtherCustomerInfo}}</OtherCustomerInfo>\r\n<ReceiptNo>{{ReceiptNo}}</ReceiptNo>\r\n<CollectionsAccount>{{CollectionsAccount}}</CollectionsAccount>\r\n<BankCode>{{BankCode}}</BankCode>\r\n<CustomerAddress></CustomerAddress>\r\n<CustomerPhoneNumber>{{CustomerPhoneNumber}}</CustomerPhoneNumber>\r\n<DepositorName>${CustomerName}</DepositorName>\r\n<DepositSlipNumber>${DepositSlipNo}</DepositSlipNumber>\r\n<PaymentCurrency>{{PaymentCurrency}}</PaymentCurrency>\r\n<PaymentItems>\r\n<PaymentItem>\r\n<ItemName>{{InstitutionName}}</ItemName>\r\n<ItemCode>{{ItemCode}}</ItemCode>\r\n<ItemAmount>{{ItemAmount}}</ItemAmount>\r\n <LeadBankCode>{{LeadBankCode}}</LeadBankCode>\r\n <LeadBankCbnCode>{{LeadBankCbnCode}}</LeadBankCbnCode>\r\n <LeadBankName>{{LeadBankName}}</LeadBankName>\r\n <CategoryCode>{{CategoryCode}}</CategoryCode>\r\n <CategoryName>{{CategoryName}}</CategoryName>\r\n</PaymentItem>\r\n</PaymentItems>\r\n<ProductGroupCode>{{ProductGroupCode}}</ProductGroupCode>\r\n<PaymentStatus>0</PaymentStatus>\r\n<IsReversal>False</IsReversal>\r\n<SettlementDate>{{SettlementDate}}</SettlementDate>\r\n<FeeName>\r\n</FeeName>\r\n<ThirdPartyCode>{{ThirdPartyCode}}</ThirdPartyCode>\r\n<OriginalPaymentLogId></OriginalPaymentLogId>\r\n<OriginalPaymentReference></OriginalPaymentReference>\r\n<Teller>{{Teller}}</Teller>\r\n</Payment>\r\n</Payments>\r\n</PaymentNotificationRequest>"
+						},
+						"url": {
+							"raw": "{{ServiceUrl}}",
+							"host": [
+								"{{ServiceUrl}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Success",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<PaymentNotificationRequest xmlns:ns2=\"http://techquest.interswitchng.com/\" xmlns:ns3=\"http://www.w3.org/2003/05/soap-envelope\">\r\n<ServiceUrl>{{ServiceUrl}}</ServiceUrl>\r\n<ServiceUsername></ServiceUsername>\r\n<ServicePassword></ServicePassword>\r\n<FtpUrl></FtpUrl>\r\n<FtpUsername></FtpUsername>\r\n<FtpPassword></FtpPassword>\r\n<Payments>\r\n<Payment>\r\n<PaymentLogId>2025082100001</PaymentLogId>\r\n<CustReference>777500211</CustReference>\r\n<AlternateCustReference>777500211</AlternateCustReference>\r\n<Amount>23801</Amount>\r\n<PaymentMethod>Transfer</PaymentMethod>\r\n<PaymentReference>ABP|BRH|KEDTY|16-08-2021|6125749</PaymentReference>\r\n<TerminalId></TerminalId>\r\n<ChannelName>Bank Branc</ChannelName>\r\n<Location>KADUNA BRANCH 1</Location>\r\n<PaymentDate>16-08-2024</PaymentDate>\r\n<InstitutionId>KEDTY</InstitutionId>\r\n<InstitutionName>KADUNA STATE STAMP DUTIES</InstitutionName>\r\n<BranchName>KADUNA- 23 AHMADU BE</BranchName>\r\n<BankName>Access Bank Nigeria Plc</BankName>\r\n<CustomerName>NURA HARUNA</CustomerName>\r\n<OtherCustomerInfo></OtherCustomerInfo>\r\n<ReceiptNo>22086268774</ReceiptNo>\r\n<CollectionsAccount>NGN00023641008f</CollectionsAccount>\r\n<BankCode>FBP</BankCode>\r\n<CustomerAddress></CustomerAddress>\r\n<CustomerPhoneNumber></CustomerPhoneNumber>\r\n<DepositorName>NURA HARUNA</DepositorName>\r\n<DepositSlipNumber>0008558</DepositSlipNumber>\r\n<PaymentCurrency>566</PaymentCurrency>\r\n<PaymentItems>\r\n<PaymentItem>\r\n<ItemName>Stamp Duty</ItemName>\r\n<ItemCode>01</ItemCode>\r\n<ItemAmount>0.00</ItemAmount>\r\n <LeadBankCode>ABP</LeadBankCode>\r\n <LeadBankCbnCode>044</LeadBankCbnCode>\r\n <LeadBankName>United Bank for Africa Plc</LeadBankName>\r\n <CategoryCode></CategoryCode>\r\n <CategoryName></CategoryName>\r\n</PaymentItem>\r\n</PaymentItems>\r\n<ProductGroupCode>01</ProductGroupCode>\r\n<PaymentStatus>0</PaymentStatus>\r\n<IsReversal>False</IsReversal>\r\n<SettlementDate>17-08-2024</SettlementDate>\r\n<FeeName>\r\n</FeeName>\r\n<ThirdPartyCode>01</ThirdPartyCode>\r\n<OriginalPaymentLogId></OriginalPaymentLogId>\r\n<OriginalPaymentReference></OriginalPaymentReference>\r\n<Teller></Teller>\r\n</Payment>\r\n</Payments>\r\n</PaymentNotificationRequest>"
+						},
+						"url": {
+							"raw": "{{ServiceUrl}}",
+							"host": [
+								"{{ServiceUrl}}"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "text/xml"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "<PaymentNotificationRequest xmlns:ns2=\"http://techquest.interswitchng.com/\" xmlns:ns3=\"http://www.w3.org/2003/05/soap-envelope\">\r\n<ServiceUrl>{{ServiceUrl}}</ServiceUrl>\r\n<ServiceUsername></ServiceUsername>\r\n<ServicePassword></ServicePassword>\r\n<FtpUrl></FtpUrl>\r\n<FtpUsername></FtpUsername>\r\n<FtpPassword></FtpPassword>\r\n<Payments>\r\n<Payment>\r\n<PaymentLogId>2025082100001</PaymentLogId>\r\n<CustReference>777500211</CustReference>\r\n<AlternateCustReference>777500211</AlternateCustReference>\r\n<Amount>23801</Amount>\r\n<PaymentMethod>Transfer</PaymentMethod>\r\n<PaymentReference>ABP|BRH|KEDTY|16-08-2021|6125749</PaymentReference>\r\n<TerminalId></TerminalId>\r\n<ChannelName>Bank Branc</ChannelName>\r\n<Location>KADUNA BRANCH 1</Location>\r\n<PaymentDate>16-08-2024</PaymentDate>\r\n<InstitutionId>KEDTY</InstitutionId>\r\n<InstitutionName>KADUNA STATE STAMP DUTIES</InstitutionName>\r\n<BranchName>KADUNA- 23 AHMADU BE</BranchName>\r\n<BankName>Access Bank Nigeria Plc</BankName>\r\n<CustomerName>NURA HARUNA</CustomerName>\r\n<OtherCustomerInfo></OtherCustomerInfo>\r\n<ReceiptNo>22086268774</ReceiptNo>\r\n<CollectionsAccount>NGN00023641008f</CollectionsAccount>\r\n<BankCode>FBP</BankCode>\r\n<CustomerAddress></CustomerAddress>\r\n<CustomerPhoneNumber></CustomerPhoneNumber>\r\n<DepositorName>NURA HARUNA</DepositorName>\r\n<DepositSlipNumber>0008558</DepositSlipNumber>\r\n<PaymentCurrency>566</PaymentCurrency>\r\n<PaymentItems>\r\n<PaymentItem>\r\n<ItemName>Stamp Duty</ItemName>\r\n<ItemCode>01</ItemCode>\r\n<ItemAmount>0.00</ItemAmount>\r\n <LeadBankCode>ABP</LeadBankCode>\r\n <LeadBankCbnCode>044</LeadBankCbnCode>\r\n <LeadBankName>United Bank for Africa Plc</LeadBankName>\r\n <CategoryCode></CategoryCode>\r\n <CategoryName></CategoryName>\r\n</PaymentItem>\r\n</PaymentItems>\r\n<ProductGroupCode>01</ProductGroupCode>\r\n<PaymentStatus>0</PaymentStatus>\r\n<IsReversal>False</IsReversal>\r\n<SettlementDate>17-08-2024</SettlementDate>\r\n<FeeName>\r\n</FeeName>\r\n<ThirdPartyCode>01</ThirdPartyCode>\r\n<OriginalPaymentLogId></OriginalPaymentLogId>\r\n<OriginalPaymentReference></OriginalPaymentReference>\r\n<Teller></Teller>\r\n</Payment>\r\n</Payments>\r\n</PaymentNotificationRequest>"
+								},
+								"url": {
+									"raw": "{{ServiceUrl}}",
+									"host": [
+										"{{ServiceUrl}}"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Server",
+									"value": "nginx"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 21 Aug 2025 10:10:57 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "text/xml; charset=utf-8"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Vary",
+									"value": "Accept-Encoding"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "max-age=0, must-revalidate, private"
+								},
+								{
+									"key": "X-Request-Id",
+									"value": "ad76b913c5162a7ab6e15d12ade48b5c"
+								},
+								{
+									"key": "Expires",
+									"value": "Thu, 21 Aug 2025 10:10:57 GMT"
+								},
+								{
+									"key": "Set-Cookie",
+									"value": "PAY_SESSION=ab34018e9167af03f7849c29415ff798; path=/; secure; httponly; samesite=lax"
+								},
+								{
+									"key": "Set-Cookie",
+									"value": "application_locale=en; expires=Sat, 20 Sep 2025 10:10:57 GMT; Max-Age=2592000; path=/; secure; samesite=lax"
+								},
+								{
+									"key": "X-Time-NG",
+									"value": "0.142"
+								},
+								{
+									"key": "Content-Encoding",
+									"value": "br"
+								},
+								{
+									"key": "Strict-Transport-Security",
+									"value": "max-age=63072000; includeSubDomains; preload"
+								},
+								{
+									"key": "Server-Timing",
+									"value": "wf-uht;dur=0.144"
+								}
+							],
+							"cookie": [],
+							"body": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<PaymentNotificationResponse>\n    <Payments>\n        <Payment>\n            <PaymentLogId>2025082100001</PaymentLogId>\n            <Status>0</Status>\n        </Payment>\n    </Payments>\n</PaymentNotificationResponse>"
+						}
+					]
+				},
+				{
+					"name": "Success Duplicate",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<PaymentNotificationRequest xmlns:ns2=\"http://techquest.interswitchng.com/\" xmlns:ns3=\"http://www.w3.org/2003/05/soap-envelope\">\r\n<ServiceUrl>{{ServiceUrl}}</ServiceUrl>\r\n<ServiceUsername></ServiceUsername>\r\n<ServicePassword></ServicePassword>\r\n<FtpUrl></FtpUrl>\r\n<FtpUsername></FtpUsername>\r\n<FtpPassword></FtpPassword>\r\n<Payments>\r\n<Payment>\r\n<PaymentLogId>2025082100001</PaymentLogId>\r\n<CustReference>777500211</CustReference>\r\n<AlternateCustReference>777500211</AlternateCustReference>\r\n<Amount>23801</Amount>\r\n<PaymentMethod>Transfer</PaymentMethod>\r\n<PaymentReference>ABP|BRH|KEDTY|16-08-2021|6125749</PaymentReference>\r\n<TerminalId></TerminalId>\r\n<ChannelName>Bank Branc</ChannelName>\r\n<Location>KADUNA BRANCH 1</Location>\r\n<PaymentDate>16-08-2024</PaymentDate>\r\n<InstitutionId>KEDTY</InstitutionId>\r\n<InstitutionName>KADUNA STATE STAMP DUTIES</InstitutionName>\r\n<BranchName>KADUNA- 23 AHMADU BE</BranchName>\r\n<BankName>Access Bank Nigeria Plc</BankName>\r\n<CustomerName>NURA HARUNA</CustomerName>\r\n<OtherCustomerInfo></OtherCustomerInfo>\r\n<ReceiptNo>22086268774</ReceiptNo>\r\n<CollectionsAccount>NGN00023641008f</CollectionsAccount>\r\n<BankCode>FBP</BankCode>\r\n<CustomerAddress></CustomerAddress>\r\n<CustomerPhoneNumber></CustomerPhoneNumber>\r\n<DepositorName>NURA HARUNA</DepositorName>\r\n<DepositSlipNumber>0008558</DepositSlipNumber>\r\n<PaymentCurrency>566</PaymentCurrency>\r\n<PaymentItems>\r\n<PaymentItem>\r\n<ItemName>Stamp Duty</ItemName>\r\n<ItemCode>01</ItemCode>\r\n<ItemAmount>0.00</ItemAmount>\r\n <LeadBankCode>ABP</LeadBankCode>\r\n <LeadBankCbnCode>044</LeadBankCbnCode>\r\n <LeadBankName>United Bank for Africa Plc</LeadBankName>\r\n <CategoryCode></CategoryCode>\r\n <CategoryName></CategoryName>\r\n</PaymentItem>\r\n</PaymentItems>\r\n<ProductGroupCode>01</ProductGroupCode>\r\n<PaymentStatus>0</PaymentStatus>\r\n<IsReversal>False</IsReversal>\r\n<SettlementDate>17-08-2024</SettlementDate>\r\n<FeeName>\r\n</FeeName>\r\n<ThirdPartyCode>01</ThirdPartyCode>\r\n<OriginalPaymentLogId></OriginalPaymentLogId>\r\n<OriginalPaymentReference></OriginalPaymentReference>\r\n<Teller></Teller>\r\n</Payment>\r\n</Payments>\r\n</PaymentNotificationRequest>"
+						},
+						"url": {
+							"raw": "{{ServiceUrl}}",
+							"host": [
+								"{{ServiceUrl}}"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Success Duplicate",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "text/xml"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "<PaymentNotificationRequest xmlns:ns2=\"http://techquest.interswitchng.com/\" xmlns:ns3=\"http://www.w3.org/2003/05/soap-envelope\">\r\n<ServiceUrl>{{ServiceUrl}}</ServiceUrl>\r\n<ServiceUsername></ServiceUsername>\r\n<ServicePassword></ServicePassword>\r\n<FtpUrl></FtpUrl>\r\n<FtpUsername></FtpUsername>\r\n<FtpPassword></FtpPassword>\r\n<Payments>\r\n<Payment>\r\n<PaymentLogId>2025082100001</PaymentLogId>\r\n<CustReference>777500211</CustReference>\r\n<AlternateCustReference>777500211</AlternateCustReference>\r\n<Amount>23801</Amount>\r\n<PaymentMethod>Transfer</PaymentMethod>\r\n<PaymentReference>ABP|BRH|KEDTY|16-08-2021|6125749</PaymentReference>\r\n<TerminalId></TerminalId>\r\n<ChannelName>Bank Branc</ChannelName>\r\n<Location>KADUNA BRANCH 1</Location>\r\n<PaymentDate>16-08-2024</PaymentDate>\r\n<InstitutionId>KEDTY</InstitutionId>\r\n<InstitutionName>KADUNA STATE STAMP DUTIES</InstitutionName>\r\n<BranchName>KADUNA- 23 AHMADU BE</BranchName>\r\n<BankName>Access Bank Nigeria Plc</BankName>\r\n<CustomerName>NURA HARUNA</CustomerName>\r\n<OtherCustomerInfo></OtherCustomerInfo>\r\n<ReceiptNo>22086268774</ReceiptNo>\r\n<CollectionsAccount>NGN00023641008f</CollectionsAccount>\r\n<BankCode>FBP</BankCode>\r\n<CustomerAddress></CustomerAddress>\r\n<CustomerPhoneNumber></CustomerPhoneNumber>\r\n<DepositorName>NURA HARUNA</DepositorName>\r\n<DepositSlipNumber>0008558</DepositSlipNumber>\r\n<PaymentCurrency>566</PaymentCurrency>\r\n<PaymentItems>\r\n<PaymentItem>\r\n<ItemName>Stamp Duty</ItemName>\r\n<ItemCode>01</ItemCode>\r\n<ItemAmount>0.00</ItemAmount>\r\n <LeadBankCode>ABP</LeadBankCode>\r\n <LeadBankCbnCode>044</LeadBankCbnCode>\r\n <LeadBankName>United Bank for Africa Plc</LeadBankName>\r\n <CategoryCode></CategoryCode>\r\n <CategoryName></CategoryName>\r\n</PaymentItem>\r\n</PaymentItems>\r\n<ProductGroupCode>01</ProductGroupCode>\r\n<PaymentStatus>0</PaymentStatus>\r\n<IsReversal>False</IsReversal>\r\n<SettlementDate>17-08-2024</SettlementDate>\r\n<FeeName>\r\n</FeeName>\r\n<ThirdPartyCode>01</ThirdPartyCode>\r\n<OriginalPaymentLogId></OriginalPaymentLogId>\r\n<OriginalPaymentReference></OriginalPaymentReference>\r\n<Teller></Teller>\r\n</Payment>\r\n</Payments>\r\n</PaymentNotificationRequest>"
+								},
+								"url": {
+									"raw": "{{ServiceUrl}}",
+									"host": [
+										"{{ServiceUrl}}"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Server",
+									"value": "nginx"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 21 Aug 2025 10:17:39 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "text/xml; charset=utf-8"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Vary",
+									"value": "Accept-Encoding"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "max-age=0, must-revalidate, private"
+								},
+								{
+									"key": "X-Request-Id",
+									"value": "d74e737cc7e82ad0145bb452a3940e4f"
+								},
+								{
+									"key": "Expires",
+									"value": "Thu, 21 Aug 2025 10:17:39 GMT"
+								},
+								{
+									"key": "Set-Cookie",
+									"value": "PAY_SESSION=ab34018e9167af03f7849c29415ff798; path=/; secure; httponly; samesite=lax"
+								},
+								{
+									"key": "Set-Cookie",
+									"value": "application_locale=en; expires=Sat, 20 Sep 2025 10:17:39 GMT; Max-Age=2592000; path=/; secure; samesite=lax"
+								},
+								{
+									"key": "X-Time-NG",
+									"value": "0.146"
+								},
+								{
+									"key": "Content-Encoding",
+									"value": "br"
+								},
+								{
+									"key": "Strict-Transport-Security",
+									"value": "max-age=63072000; includeSubDomains; preload"
+								},
+								{
+									"key": "Server-Timing",
+									"value": "wf-uht;dur=0.148"
+								}
+							],
+							"cookie": [],
+							"body": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<PaymentNotificationResponse>\n    <Payments>\n        <Payment>\n            <PaymentLogId>2025082100001</PaymentLogId>\n            <Status>0</Status>\n        </Payment>\n    </Payments>\n</PaymentNotificationResponse>"
+						}
+					]
+				},
+				{
+					"name": "Reversal",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<PaymentNotificationRequest xmlns:ns2=\"http://techquest.interswitchng.com/\" xmlns:ns3=\"http://www.w3.org/2003/05/soap-envelope\">\r\n<ServiceUrl>{{ServiceUrl}}</ServiceUrl>\r\n<ServiceUsername></ServiceUsername>\r\n<ServicePassword></ServicePassword>\r\n<FtpUrl></FtpUrl>\r\n<FtpUsername></FtpUsername>\r\n<FtpPassword></FtpPassword>\r\n<Payments>\r\n<Payment>\r\n<PaymentLogId>2025082100001</PaymentLogId>\r\n<CustReference>777500211</CustReference>\r\n<AlternateCustReference>777500211</AlternateCustReference>\r\n<Amount>23801</Amount>\r\n<PaymentMethod>Transfer</PaymentMethod>\r\n<PaymentReference>ABP|BRH|KEDTY|16-08-2021|61257649</PaymentReference>\r\n<TerminalId></TerminalId>\r\n<ChannelName>Bank Branc</ChannelName>\r\n<Location>KADUNA BRANCH 1</Location>\r\n<PaymentDate>16-08-2024</PaymentDate>\r\n<InstitutionId>KEDTY</InstitutionId>\r\n<InstitutionName>KADUNA STATE STAMP DUTIES</InstitutionName>\r\n<BranchName>KADUNA- 23 AHMADU BE</BranchName>\r\n<BankName>Access Bank Nigeria Plc</BankName>\r\n<CustomerName>NURA HARUNA</CustomerName>\r\n<OtherCustomerInfo></OtherCustomerInfo>\r\n<ReceiptNo>22086268774</ReceiptNo>\r\n<CollectionsAccount>NGN00023641008f</CollectionsAccount>\r\n<BankCode>FBP</BankCode>\r\n<CustomerAddress></CustomerAddress>\r\n<CustomerPhoneNumber></CustomerPhoneNumber>\r\n<DepositorName>NURA HARUNA</DepositorName>\r\n<DepositSlipNumber>0008558</DepositSlipNumber>\r\n<PaymentCurrency>566</PaymentCurrency>\r\n<PaymentItems>\r\n<PaymentItem>\r\n<ItemName>Stamp Duty</ItemName>\r\n<ItemCode>01</ItemCode>\r\n<ItemAmount>0.00</ItemAmount>\r\n <LeadBankCode>ABP</LeadBankCode>\r\n <LeadBankCbnCode>044</LeadBankCbnCode>\r\n <LeadBankName>United Bank for Africa Plc</LeadBankName>\r\n <CategoryCode></CategoryCode>\r\n <CategoryName></CategoryName>\r\n</PaymentItem>\r\n</PaymentItems>\r\n<ProductGroupCode>01</ProductGroupCode>\r\n<PaymentStatus>0</PaymentStatus>\r\n<IsReversal>True</IsReversal>\r\n<SettlementDate>17-08-2024</SettlementDate>\r\n<FeeName>\r\n</FeeName>\r\n<ThirdPartyCode>01</ThirdPartyCode>\r\n<OriginalPaymentLogId></OriginalPaymentLogId>\r\n<OriginalPaymentReference></OriginalPaymentReference>\r\n<Teller></Teller>\r\n</Payment>\r\n</Payments>\r\n</PaymentNotificationRequest>"
+						},
+						"url": {
+							"raw": "{{ServiceUrl}}",
+							"host": [
+								"{{ServiceUrl}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Reversal Duplicate",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<PaymentNotificationRequest xmlns:ns2=\"http://techquest.interswitchng.com/\" xmlns:ns3=\"http://www.w3.org/2003/05/soap-envelope\">\r\n<ServiceUrl>https://www.edutyng.com/kadduty/app/PaymentService/servicerequest</ServiceUrl>\r\n<ServiceUsername></ServiceUsername>\r\n<ServicePassword></ServicePassword>\r\n<FtpUrl></FtpUrl>\r\n<FtpUsername></FtpUsername>\r\n<FtpPassword></FtpPassword>\r\n<Payments>\r\n<Payment>\r\n<PaymentLogId>200862301394314</PaymentLogId>\r\n<CustReference>222862301394</CustReference>\r\n<AlternateCustReference>20086230139433</AlternateCustReference>\r\n<Amount>23801</Amount>\r\n<PaymentMethod>Transfer</PaymentMethod>\r\n<PaymentReference>ABP|BRH|KEDTY|16-08-2021|61257649</PaymentReference>\r\n<TerminalId></TerminalId>\r\n<ChannelName>Bank Branc</ChannelName>\r\n<Location>KADUNA BRANCH 1</Location>\r\n<PaymentDate>16-08-2024</PaymentDate>\r\n<InstitutionId>KEDTY</InstitutionId>\r\n<InstitutionName>KADUNA STATE STAMP DUTIES</InstitutionName>\r\n<BranchName>KADUNA- 23 AHMADU BE</BranchName>\r\n<BankName>Access Bank Nigeria Plc</BankName>\r\n<CustomerName>NURA HARUNA</CustomerName>\r\n<OtherCustomerInfo></OtherCustomerInfo>\r\n<ReceiptNo>22086268774</ReceiptNo>\r\n<CollectionsAccount>NGN00023641008f</CollectionsAccount>\r\n<BankCode>FBP</BankCode>\r\n<CustomerAddress></CustomerAddress>\r\n<CustomerPhoneNumber></CustomerPhoneNumber>\r\n<DepositorName>NURA HARUNA</DepositorName>\r\n<DepositSlipNumber>0008558</DepositSlipNumber>\r\n<PaymentCurrency>566</PaymentCurrency>\r\n<PaymentItems>\r\n<PaymentItem>\r\n<ItemName>Stamp Duty</ItemName>\r\n<ItemCode>01</ItemCode>\r\n<ItemAmount>0.00</ItemAmount>\r\n <LeadBankCode>ABP</LeadBankCode>\r\n <LeadBankCbnCode>044</LeadBankCbnCode>\r\n <LeadBankName>United Bank for Africa Plc</LeadBankName>\r\n <CategoryCode></CategoryCode>\r\n <CategoryName></CategoryName>\r\n</PaymentItem>\r\n</PaymentItems>\r\n<ProductGroupCode>01</ProductGroupCode>\r\n<PaymentStatus>0</PaymentStatus>\r\n<IsReversal>True</IsReversal>\r\n<SettlementDate>17-08-2024</SettlementDate>\r\n<FeeName>\r\n</FeeName>\r\n<ThirdPartyCode>01</ThirdPartyCode>\r\n<OriginalPaymentLogId></OriginalPaymentLogId>\r\n<OriginalPaymentReference></OriginalPaymentReference>\r\n<Teller></Teller>\r\n</Payment>\r\n</Payments>\r\n</PaymentNotificationRequest>"
+						},
+						"url": {
+							"raw": "https://www.edutyng.com/kadduty/app/PaymentService/servicerequest",
+							"protocol": "https",
+							"host": [
+								"www",
+								"edutyng",
+								"com"
+							],
+							"path": [
+								"kadduty",
+								"app",
+								"PaymentService",
+								"servicerequest"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "BookOnHold",
+			"item": [
+				{
+					"name": "CreateBooking",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:book=\"http://interswitchng.com/bookonhold\">\r\n   <soapenv:Header/>\r\n   <soapenv:Body>\r\n      <book:CreateBooking>\r\n         <!--Optional:-->\r\n         <book:ReservationRequest>\r\n            <!--Optional:-->\r\n            <book:MerchantId>6033</book:MerchantId>\r\n            <!--Optional:-->\r\n            <book:Bookings>\r\n               <!--Zero or more repetitions:-->\r\n               <book:Booking>\r\n                  <!--Optional:-->\r\n                  <book:ReferenceNumber>60336543239</book:ReferenceNumber>\r\n                  <!--Optional:-->\r\n                  <book:ResponseCode></book:ResponseCode>\r\n                  <!--Optional:-->\r\n                  <book:ResponseDescription></book:ResponseDescription>\r\n                  <!--Optional:-->\r\n                  <book:ServiceNumber></book:ServiceNumber>\r\n                  <!--Optional:-->\r\n                  <book:Description>Booking Description</book:Description>\r\n                  <!--Optional:-->\r\n                  <book:Amount>100</book:Amount>\r\n                  <!--Optional:-->\r\n                  <book:DateBooked>2018-11-10</book:DateBooked>\r\n                  <!--Optional:-->\r\n                  <book:DateExpired>2018-11-30</book:DateExpired>\r\n                  <!--Optional:-->\r\n                  <book:FirstName>John</book:FirstName>\r\n                  <!--Optional:-->\r\n                  <book:LastName>Doe</book:LastName>\r\n                  <!--Optional:-->\r\n                  <book:Status></book:Status>\r\n                  <!--Optional:-->\r\n                  <book:PaymentStatus></book:PaymentStatus>\r\n                  <!--Optional:-->\r\n                  <book:PaymentReference></book:PaymentReference>\r\n                  <!--Optional:-->\r\n                  <book:ChannelName></book:ChannelName>\r\n                  <!--Optional:-->\r\n                  <book:TerminalId></book:TerminalId>\r\n                  <!--Optional:-->\r\n                  <book:Location></book:Location>\r\n                  <!--Optional:-->\r\n                  <book:PaymentDate></book:PaymentDate>\r\n                  <!--Optional:-->\r\n                  <book:PaymentMethod></book:PaymentMethod>\r\n                  <!--Optional:-->\r\n                  <book:Email>johndoe@test.com</book:Email>\r\n                  <!--Optional:-->\r\n                  <book:ItemCode>01</book:ItemCode>\r\n               </book:Booking>\r\n            </book:Bookings>\r\n         </book:ReservationRequest>\r\n      </book:CreateBooking>\r\n   </soapenv:Body>\r\n</soapenv:Envelope>"
+						},
+						"url": {
+							"raw": "https://sandbox.interswitchng.com/bookonhold/bookonhold.asmx?wsdl",
+							"protocol": "https",
+							"host": [
+								"sandbox",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"bookonhold",
+								"bookonhold.asmx"
+							],
+							"query": [
+								{
+									"key": "wsdl",
+									"value": null
+								}
+							]
+						},
+						"description": "Customer Data Upload does not require Product ID prefix and can be of Zero Amount"
+					},
+					"response": []
+				},
+				{
+					"name": "CustomerDataUpload",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<soap:Envelope xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\r\n  <soap:Body>\r\n    <CustomerDataUpload xmlns=\"http://interswitchng.com/bookonhold\">\r\n      <CustomerInformation>\r\n        <MerchantReference>6033</MerchantReference>\r\n        <Customers>\r\n          <Customer>\r\n            <Status></Status>\r\n            <CustReference>20191</CustReference>\r\n            <CustomerReferenceAlternate>string</CustomerReferenceAlternate>\r\n            <CustomerReferenceDescription>string</CustomerReferenceDescription>\r\n            <FirstName>John</FirstName>\r\n            <LastName>Abisoye </LastName>\r\n            <OtherName>Adebola</OtherName>\r\n            <Email>abisoye.jolaoso@interswitchgroup.com</Email>\r\n            <Phone>08026855344</Phone>\r\n            <ThirdPartyCode></ThirdPartyCode>\r\n            <Amount>0</Amount>\r\n            <ResponseCode></ResponseCode>\r\n            <ResponseDescription></ResponseDescription>\r\n          </Customer>\r\n        </Customers>\r\n      </CustomerInformation>\r\n    </CustomerDataUpload>\r\n  </soap:Body>\r\n</soap:Envelope>"
+						},
+						"url": {
+							"raw": "https://sandbox.interswitchng.com/bookonhold/bookonhold.asmx",
+							"protocol": "https",
+							"host": [
+								"sandbox",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"bookonhold",
+								"bookonhold.asmx"
+							]
+						},
+						"description": "Customer Data Upload does not require Product ID prefix and can be of Zero Amount"
+					},
+					"response": []
+				},
+				{
+					"name": "UploadThirdPartyInformation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<soap:Envelope xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\r\n  <soap:Body>\r\n    <UploadThirdPartyInformation xmlns=\"http://interswitchng.com/bookonhold\">\r\n      <ThirdPartyInformation>\r\n        <MerchantReference>6033</MerchantReference>\r\n        <ThirdParties>\r\n          <ThirdParty>\r\n            <Code>TU-01</Code>\r\n            <Name>Test Upload 01</Name>\r\n            <Location>Agege Region</Location>\r\n            <ResponseCode></ResponseCode>\r\n            <ResponseDescription></ResponseDescription>\r\n          </ThirdParty>\r\n        </ThirdParties>\r\n      </ThirdPartyInformation>\r\n    </UploadThirdPartyInformation>\r\n  </soap:Body>\r\n</soap:Envelope>"
+						},
+						"url": {
+							"raw": "https://sandbox.interswitchng.com/bookonhold/bookonhold.asmx",
+							"protocol": "https",
+							"host": [
+								"sandbox",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"bookonhold",
+								"bookonhold.asmx"
+							]
+						},
+						"description": "Customer Data Upload does not require Product ID prefix and can be of Zero Amount"
+					},
+					"response": []
+				},
+				{
+					"name": "FetchBookingDetails",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:book=\"http://interswitchng.com/bookonhold\">\r\n   <soapenv:Header/>\r\n   <soapenv:Body>\r\n      <book:FetchBookingDetails>\r\n         <book:ReservationDetailsRequest>\r\n            <book:MerchantId>6033</book:MerchantId>\r\n            <book:Bookings>\r\n               <book:Booking>\r\n                  <book:ReferenceNumber>20191</book:ReferenceNumber>\r\n                  <book:ResponseCode></book:ResponseCode>\r\n                  <book:ResponseDescription></book:ResponseDescription>\r\n                  <book:ServiceNumber></book:ServiceNumber>\r\n                  <book:Description></book:Description>\r\n                  <book:Amount></book:Amount>\r\n                  <book:DateBooked></book:DateBooked>\r\n                  <book:DateExpired></book:DateExpired>\r\n                  <book:FirstName></book:FirstName>\r\n                  <book:LastName></book:LastName>\r\n                  <book:Status></book:Status>\r\n                  <book:PaymentStatus></book:PaymentStatus>\r\n                  <book:PaymentReference></book:PaymentReference>\r\n                  <book:ChannelName></book:ChannelName>\r\n                  <book:TerminalId></book:TerminalId>\r\n                  <book:Location></book:Location>\r\n                  <book:PaymentDate></book:PaymentDate>\r\n                  <book:PaymentMethod></book:PaymentMethod>\r\n                  <book:Email></book:Email>\r\n                  <book:ItemCode></book:ItemCode>\r\n               </book:Booking>\r\n            </book:Bookings>\r\n         </book:ReservationDetailsRequest>\r\n      </book:FetchBookingDetails>\r\n   </soapenv:Body>\r\n</soapenv:Envelope>"
+						},
+						"url": {
+							"raw": "https://sandbox.interswitchng.com/bookonhold/bookonhold.asmx",
+							"protocol": "https",
+							"host": [
+								"sandbox",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"bookonhold",
+								"bookonhold.asmx"
+							]
+						},
+						"description": "Customer Data Upload does not require Product ID prefix and can be of Zero Amount"
+					},
+					"response": []
+				},
+				{
+					"name": "FetchPaymentNotifications",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:book=\"http://interswitchng.com/bookonhold\">\r\n   <soapenv:Header/>\r\n   <soapenv:Body>\r\n      <book:FetchPaymentNotifications>\r\n         <book:paymentNotificationEnquiryRequest>\r\n            <book:MerchantId>6033</book:MerchantId>\r\n           <book:LastNotificationDate>2019-01-10</book:LastNotificationDate>\r\n         </book:paymentNotificationEnquiryRequest>\r\n      </book:FetchPaymentNotifications>\r\n   </soapenv:Body>\r\n</soapenv:Envelope>"
+						},
+						"url": {
+							"raw": "https://sandbox.interswitchng.com/bookonhold/bookonhold.asmx",
+							"protocol": "https",
+							"host": [
+								"sandbox",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"bookonhold",
+								"bookonhold.asmx"
+							]
+						},
+						"description": "Customer Data Upload does not require Product ID prefix and can be of Zero Amount"
+					},
+					"response": []
+				},
+				{
+					"name": "UpdateBooking",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "text/xml",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:book=\"http://interswitchng.com/bookonhold\">\r\n   <soapenv:Header/>\r\n   <soapenv:Body>\r\n      <book:UpdateBooking>\r\n         <book:ReservationRequest>\r\n            <book:MerchantId>6033</book:MerchantId>\r\n            <book:Bookings>\r\n               <book:Booking>\r\n                  <book:ReferenceNumber>60336543239</book:ReferenceNumber>\r\n                  <book:ServiceNumber>string</book:ServiceNumber>\r\n                  <book:Description>Update Booking</book:Description>\r\n                  <book:Amount>1004</book:Amount>\r\n                  <book:DateBooked></book:DateBooked>\r\n                  <book:DateExpired></book:DateExpired>\r\n                  <book:FirstName>John</book:FirstName>\r\n                  <book:LastName>Bose</book:LastName>\r\n                  <book:Status>string</book:Status>\r\n                  <book:PaymentStatus>string</book:PaymentStatus>\r\n                  <book:PaymentReference>string</book:PaymentReference>\r\n                  <book:ChannelName>string</book:ChannelName>\r\n                  <book:TerminalId>string</book:TerminalId>\r\n                  <book:Location>string</book:Location>\r\n                  <book:PaymentDate>string</book:PaymentDate>\r\n                  <book:PaymentMethod>string</book:PaymentMethod>\r\n                  <book:Email>johnBose@test.com</book:Email>\r\n                  <book:ItemCode></book:ItemCode>\r\n               </book:Booking>\r\n            </book:Bookings>\r\n         </book:ReservationRequest>\r\n      </book:UpdateBooking>\r\n   </soapenv:Body>\r\n</soapenv:Envelope>"
+						},
+						"url": {
+							"raw": "https://sandbox.interswitchng.com/bookonhold/bookonhold.asmx",
+							"protocol": "https",
+							"host": [
+								"sandbox",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"bookonhold",
+								"bookonhold.asmx"
+							]
+						},
+						"description": "Customer Data Upload does not require Product ID prefix and can be of Zero Amount"
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

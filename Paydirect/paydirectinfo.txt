@@ -1,0 +1,5 @@
+Kindly find attached the Collection and Environment
+PayDirect (Payment Notification and Customer Validation ).
+Kindly Fill Up the test script and send back for review with your request,header and response sample. then populate the postman env/collection with your values e.g. customer Ref, service url etc and send back so i can confirm and we move on to initiate your go live process
+https://sandbox.interswitchng.com/docbase/docs/paydirect/overview/
+(Password: Password1$)

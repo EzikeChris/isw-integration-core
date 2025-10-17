@@ -1,0 +1,4478 @@
+{
+	"info": {
+		"_postman_id": "cfe7c251-00a5-4456-b20f-172fcf4c9cdf",
+		"name": "IPG TEST",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "14123497"
+	},
+	"item": [
+		{
+			"name": "Passport",
+			"item": [
+				{
+					"name": "Passport Request",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);\r",
+									"postman.setEnvironmentVariable(\"Access_token\", \"Bearer \" + jsonData.access_token);"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (typeof module != 'undefined' && module.exports) module.exports = Sha1; // CommonJs export",
+									"function hexToBase64(str) {",
+									"return btoa(String.fromCharCode.apply(null,",
+									"str.replace(/\\r|\\n/g, \"\").replace(/([\\da-fA-F]{2}) ?/g, \"0x$1 \").replace(/ +$/, \"\").split(\" \"))",
+									");",
+									"}",
+									"function b64EncodeUnicode(str) {",
+									"return btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, function(match, p1) {",
+									"return String.fromCharCode('0x' + p1);",
+									"}));",
+									"}",
+									"",
+									"// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - /",
+									"",
+									"var clientId = postman.getEnvironmentVariable(\"clientId\");",
+									"var clientSecret = postman.getEnvironmentVariable(\"secretKey\");",
+									"",
+									"//Calculate Authorisation",
+									"var authorization = \"Basic\" + \" \" + b64EncodeUnicode(clientId + \":\" + clientSecret);",
+									"",
+									"//Set Environment Variable",
+									"postman.setEnvironmentVariable(\"Authorization\", authorization);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/x-www-form-urlencoded",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{Authorization}}"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "grant_type",
+									"value": "client_credentials",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "https://apps.qa.interswitchng.com/passport/oauth/token",
+							"protocol": "https",
+							"host": [
+								"apps",
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"passport",
+								"oauth",
+								"token"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Passport Request Other",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);\r",
+									"postman.setEnvironmentVariable(\"Access_token\", \"Bearer \" + jsonData.access_token);"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (typeof module != 'undefined' && module.exports) module.exports = Sha1; // CommonJs export",
+									"function hexToBase64(str) {",
+									"return btoa(String.fromCharCode.apply(null,",
+									"str.replace(/\\r|\\n/g, \"\").replace(/([\\da-fA-F]{2}) ?/g, \"0x$1 \").replace(/ +$/, \"\").split(\" \"))",
+									");",
+									"}",
+									"function b64EncodeUnicode(str) {",
+									"return btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, function(match, p1) {",
+									"return String.fromCharCode('0x' + p1);",
+									"}));",
+									"}",
+									"",
+									"// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - /",
+									"",
+									"var clientId = postman.getEnvironmentVariable(\"clientId\");",
+									"var clientSecret = postman.getEnvironmentVariable(\"secretKey\");",
+									"",
+									"//Calculate Authorisation",
+									"var authorization = \"Basic\" + \" \" + b64EncodeUnicode(clientId + \":\" + clientSecret);",
+									"",
+									"//Set Environment Variable",
+									"postman.setEnvironmentVariable(\"Authorization\", authorization);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/x-www-form-urlencoded",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{Authorization}}"
+							}
+						],
+						"url": {
+							"raw": "https://passport.k8.isw.la/passport/oauth/token?grant_type=client_credentials",
+							"protocol": "https",
+							"host": [
+								"passport",
+								"k8",
+								"isw",
+								"la"
+							],
+							"path": [
+								"passport",
+								"oauth",
+								"token"
+							],
+							"query": [
+								{
+									"key": "grant_type",
+									"value": "client_credentials"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Passport Request Prod",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);\r",
+									"postman.setEnvironmentVariable(\"Access_token\", \"Bearer \" + jsonData.access_token);"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (typeof module != 'undefined' && module.exports) module.exports = Sha1; // CommonJs export",
+									"function hexToBase64(str) {",
+									"return btoa(String.fromCharCode.apply(null,",
+									"str.replace(/\\r|\\n/g, \"\").replace(/([\\da-fA-F]{2}) ?/g, \"0x$1 \").replace(/ +$/, \"\").split(\" \"))",
+									");",
+									"}",
+									"function b64EncodeUnicode(str) {",
+									"return btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, function(match, p1) {",
+									"return String.fromCharCode('0x' + p1);",
+									"}));",
+									"}",
+									"",
+									"// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - /",
+									"",
+									"var clientId = postman.getEnvironmentVariable(\"clientId\");",
+									"var clientSecret = postman.getEnvironmentVariable(\"secretKey\");",
+									"",
+									"//Calculate Authorisation",
+									"var authorization = \"Basic\" + \" \" + b64EncodeUnicode(clientId + \":\" + clientSecret);",
+									"",
+									"//Set Environment Variable",
+									"postman.setEnvironmentVariable(\"Authorization\", authorization);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/x-www-form-urlencoded",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{Authorization}}"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "grant_type",
+									"value": "client_credentials",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "https://passport.interswitchng.com/passport/oauth/token",
+							"protocol": "https",
+							"host": [
+								"passport",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"passport",
+								"oauth",
+								"token"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Passport Request Test",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);\r",
+									"postman.setEnvironmentVariable(\"Access_token\", \"Bearer \" + jsonData.access_token);"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (typeof module != 'undefined' && module.exports) module.exports = Sha1; // CommonJs export",
+									"function hexToBase64(str) {",
+									"return btoa(String.fromCharCode.apply(null,",
+									"str.replace(/\\r|\\n/g, \"\").replace(/([\\da-fA-F]{2}) ?/g, \"0x$1 \").replace(/ +$/, \"\").split(\" \"))",
+									");",
+									"}",
+									"function b64EncodeUnicode(str) {",
+									"return btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, function(match, p1) {",
+									"return String.fromCharCode('0x' + p1);",
+									"}));",
+									"}",
+									"",
+									"// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - /",
+									"",
+									"var clientId = postman.getEnvironmentVariable(\"clientId\");",
+									"var clientSecret = postman.getEnvironmentVariable(\"secretKey\");",
+									"",
+									"//Calculate Authorisation",
+									"var authorization = \"Basic\" + \" \" + b64EncodeUnicode(clientId + \":\" + clientSecret);",
+									"",
+									"//Set Environment Variable",
+									"postman.setEnvironmentVariable(\"Authorization\", authorization);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/x-www-form-urlencoded",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{Authorization}}"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "grant_type",
+									"value": "client_credentials",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "https://passport.k8.isw.la/passport/oauth/token",
+							"protocol": "https",
+							"host": [
+								"passport",
+								"k8",
+								"isw",
+								"la"
+							],
+							"path": [
+								"passport",
+								"oauth",
+								"token"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Purchase",
+			"item": [
+				{
+					"name": "Authorize and Capture",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Retrieved Reference Number from response\", function () {\r",
+									"    pm.response.to.be.json;\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData).to.have.a.property('transactionRef');\r",
+									"    pm.expect(jsonData.transactionRef).to.be.not.empty;\r",
+									"    pm.environment.set(\"TransRef\", jsonData.transactionRef);\r",
+									"});\r",
+									" \r",
+									"\r",
+									"pm.test(\"Success message is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Approved by Financial Institution\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"transactionIdentifier is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"transactionIdentifier\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"const moment = require('moment');",
+									"",
+									"pm.environment.set(\"TransRef\", \"Ref\" + moment().format(\"MMDDhhmmss\"));",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"connection": true
+						}
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{Access_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Connection",
+								"value": "Close",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"customerId\": \"test@testers.com\",\n    \"amount\": \"400\",\n    \"transactionRef\": \"{{$randomBankAccountIban}}\",\n    \"currency\": \"NGN\",\n    \"authData\": \"UXkWjeEhriu0Sn0TkwD7avRNpbwd8b1GFBp3pF4AqWE+xh7g0NslORTk8Tj6N1Ujug7UkuVKtDbjedEJadvHQht8D37RJqaljE1J1BWkbftfHhETMnLmAhthr6jFnrVXKGNRRCEaDxqj+ssw5Yh4zInVQGAAc2R5l/nSgBiMP+4wThanlJyB+xPL8F7smByidJZy0FpuEEDBzjxdqXfVyEwLzYJH9zIFSCxeogINtx4W4UVWm7z/ObCom+oJXT2jmRhx3xrFmTFvL2HJV1Gwzcu1dAIzq2arGfc+z+9gDzWEo3tzRuH/mSE739c5bC4dxRpaKHIeokNVtOUxZpCBcA==\"\n}\n\n\n// G3cf/VTtAHCdHZNxc5GXWRI8z5P0goL2amXWDVFgb6D3XK/QMtZW90TYdl5zffDCNpiZThJzk0+eEU/Y/aYS6fyIOpQZGFrOr8hmvx5869sl2kr5u8qjnM7q5b4ZnTqdKDLtNxr3Qr7anj6YLpox1FOsiyT26mktXL+7SFOaZ15NMtne1z4xrj4R2SndowI/Znsapo7Gfzvp+L7XJyQ8kLYYRk3INjvmRPPQoJg1R0Nnh6EQE3ldIdwylB7GKtr6a71N/yCd4ZtyIcqq1ZNzdWcZyy5eEBAlDIxuECdBqH6hRq2/RbkfARqidNN4Kq0WviSRaRYGbiNjl2W9pNcM8g==",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://qa.interswitchng.com/api/v3/purchases",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"api",
+								"v3",
+								"purchases"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "VISA",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Retrieved Reference Number from response\", function () {\r",
+									"    pm.response.to.be.json;\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData).to.have.a.property('transactionRef');\r",
+									"    pm.expect(jsonData.transactionRef).to.be.not.empty;\r",
+									"    pm.environment.set(\"TransRef\", jsonData.transactionRef);\r",
+									"});\r",
+									" \r",
+									"\r",
+									"pm.test(\"Success message is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Approved by Financial Institution\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"transactionIdentifier is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"transactionIdentifier\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"const moment = require('moment');",
+									"",
+									"pm.environment.set(\"TransRef\", \"Ref\" + moment().format(\"MMDDhhmmss\"));",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"connection": true
+						}
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{Access_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Connection",
+								"value": "Close",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"customerId\": \"test@testers.com\",\n    \"amount\": \"400\",\n    \"transactionRef\": \"{{$randomBankAccountIban}}\",\n    \"currency\": \"NGN\",\n    \"authData\": \"UXkWjeEhriu0Sn0TkwD7avRNpbwd8b1GFBp3pF4AqWE+xh7g0NslORTk8Tj6N1Ujug7UkuVKtDbjedEJadvHQht8D37RJqaljE1J1BWkbftfHhETMnLmAhthr6jFnrVXKGNRRCEaDxqj+ssw5Yh4zInVQGAAc2R5l/nSgBiMP+4wThanlJyB+xPL8F7smByidJZy0FpuEEDBzjxdqXfVyEwLzYJH9zIFSCxeogINtx4W4UVWm7z/ObCom+oJXT2jmRhx3xrFmTFvL2HJV1Gwzcu1dAIzq2arGfc+z+9gDzWEo3tzRuH/mSE739c5bC4dxRpaKHIeokNVtOUxZpCBcA==\"\n}\n\n\n// G3cf/VTtAHCdHZNxc5GXWRI8z5P0goL2amXWDVFgb6D3XK/QMtZW90TYdl5zffDCNpiZThJzk0+eEU/Y/aYS6fyIOpQZGFrOr8hmvx5869sl2kr5u8qjnM7q5b4ZnTqdKDLtNxr3Qr7anj6YLpox1FOsiyT26mktXL+7SFOaZ15NMtne1z4xrj4R2SndowI/Znsapo7Gfzvp+L7XJyQ8kLYYRk3INjvmRPPQoJg1R0Nnh6EQE3ldIdwylB7GKtr6a71N/yCd4ZtyIcqq1ZNzdWcZyy5eEBAlDIxuECdBqH6hRq2/RbkfARqidNN4Kq0WviSRaRYGbiNjl2W9pNcM8g==",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://qa.interswitchng.com/api/v3/purchases",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"api",
+								"v3",
+								"purchases"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Authorize and Capture Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Retrieved Reference Number from response\", function () {\r",
+									"    pm.response.to.be.json;\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData).to.have.a.property('transactionRef');\r",
+									"    pm.expect(jsonData.transactionRef).to.be.not.empty;\r",
+									"    pm.environment.set(\"TransRef\", jsonData.transactionRef);\r",
+									"});\r",
+									" \r",
+									"\r",
+									"pm.test(\"Success message is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Approved by Financial Institution\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"transactionIdentifier is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"transactionIdentifier\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"const moment = require('moment');",
+									"",
+									"pm.environment.set(\"TransRef\", \"Ref\" + moment().format(\"MMDDhhmmss\"));",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"connection": true
+						}
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{Access_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Connection",
+								"value": "Close",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"customerId\": \"test@testers.com\",\n    \"amount\": \"400\",\n    \"transactionRef\": \"{{$randomBankAccountIban}}\",\n    \"currency\": \"NGN\",\n    \"authData\": \"UXkWjeEhriu0Sn0TkwD7avRNpbwd8b1GFBp3pF4AqWE+xh7g0NslORTk8Tj6N1Ujug7UkuVKtDbjedEJadvHQht8D37RJqaljE1J1BWkbftfHhETMnLmAhthr6jFnrVXKGNRRCEaDxqj+ssw5Yh4zInVQGAAc2R5l/nSgBiMP+4wThanlJyB+xPL8F7smByidJZy0FpuEEDBzjxdqXfVyEwLzYJH9zIFSCxeogINtx4W4UVWm7z/ObCom+oJXT2jmRhx3xrFmTFvL2HJV1Gwzcu1dAIzq2arGfc+z+9gDzWEo3tzRuH/mSE739c5bC4dxRpaKHIeokNVtOUxZpCBcA==\"\n}\n\n\n// G3cf/VTtAHCdHZNxc5GXWRI8z5P0goL2amXWDVFgb6D3XK/QMtZW90TYdl5zffDCNpiZThJzk0+eEU/Y/aYS6fyIOpQZGFrOr8hmvx5869sl2kr5u8qjnM7q5b4ZnTqdKDLtNxr3Qr7anj6YLpox1FOsiyT26mktXL+7SFOaZ15NMtne1z4xrj4R2SndowI/Znsapo7Gfzvp+L7XJyQ8kLYYRk3INjvmRPPQoJg1R0Nnh6EQE3ldIdwylB7GKtr6a71N/yCd4ZtyIcqq1ZNzdWcZyy5eEBAlDIxuECdBqH6hRq2/RbkfARqidNN4Kq0WviSRaRYGbiNjl2W9pNcM8g==",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://qa.interswitchng.com/api/v3/purchases",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"api",
+								"v3",
+								"purchases"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Card Details",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Retrieved Reference Number from response\", function () {\r",
+									"    pm.response.to.be.json;\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData).to.have.a.property('transactionRef');\r",
+									"    pm.expect(jsonData.transactionRef).to.be.not.empty;\r",
+									"    pm.environment.set(\"TransRef\", jsonData.transactionRef);\r",
+									"});\r",
+									" \r",
+									"\r",
+									"pm.test(\"Success message is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Approved by Financial Institution\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"transactionIdentifier is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"transactionIdentifier\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"const moment = require('moment');",
+									"",
+									"pm.environment.set(\"TransRef\", \"Ref\" + moment().format(\"MMDDhhmmss\"));",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"connection": true
+						}
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{Access_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Connection",
+								"value": "Close",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"customerId\": \"test@testers.com\",\n    \"amount\": \"400\",\n    \"transactionRef\": \"{{$randomBankAccountIban}}\",\n    \"currency\": \"NGN\",\n    \"authData\": \"UXkWjeEhriu0Sn0TkwD7avRNpbwd8b1GFBp3pF4AqWE+xh7g0NslORTk8Tj6N1Ujug7UkuVKtDbjedEJadvHQht8D37RJqaljE1J1BWkbftfHhETMnLmAhthr6jFnrVXKGNRRCEaDxqj+ssw5Yh4zInVQGAAc2R5l/nSgBiMP+4wThanlJyB+xPL8F7smByidJZy0FpuEEDBzjxdqXfVyEwLzYJH9zIFSCxeogINtx4W4UVWm7z/ObCom+oJXT2jmRhx3xrFmTFvL2HJV1Gwzcu1dAIzq2arGfc+z+9gDzWEo3tzRuH/mSE739c5bC4dxRpaKHIeokNVtOUxZpCBcA==\"\n}\n\n\n// G3cf/VTtAHCdHZNxc5GXWRI8z5P0goL2amXWDVFgb6D3XK/QMtZW90TYdl5zffDCNpiZThJzk0+eEU/Y/aYS6fyIOpQZGFrOr8hmvx5869sl2kr5u8qjnM7q5b4ZnTqdKDLtNxr3Qr7anj6YLpox1FOsiyT26mktXL+7SFOaZ15NMtne1z4xrj4R2SndowI/Znsapo7Gfzvp+L7XJyQ8kLYYRk3INjvmRPPQoJg1R0Nnh6EQE3ldIdwylB7GKtr6a71N/yCd4ZtyIcqq1ZNzdWcZyy5eEBAlDIxuECdBqH6hRq2/RbkfARqidNN4Kq0WviSRaRYGbiNjl2W9pNcM8g==",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://qa.interswitchng.com/api/v3/purchases",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"api",
+								"v3",
+								"purchases"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Card Details Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Retrieved Reference Number from response\", function () {\r",
+									"    pm.response.to.be.json;\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData).to.have.a.property('transactionRef');\r",
+									"    pm.expect(jsonData.transactionRef).to.be.not.empty;\r",
+									"    pm.environment.set(\"TransRef\", jsonData.transactionRef);\r",
+									"});\r",
+									" \r",
+									"\r",
+									"pm.test(\"Success message is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Approved by Financial Institution\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"transactionIdentifier is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"transactionIdentifier\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"const moment = require('moment');",
+									"",
+									"pm.environment.set(\"TransRef\", \"Ref\" + moment().format(\"MMDDhhmmss\"));",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"connection": true
+						}
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{Access_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Connection",
+								"value": "Close",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"customerId\": \"test@testers.com\",\n    \"amount\": \"400\",\n    \"transactionRef\": \"{{$randomBankAccountIban}}\",\n    \"currency\": \"NGN\",\n    \"authData\": \"UXkWjeEhriu0Sn0TkwD7avRNpbwd8b1GFBp3pF4AqWE+xh7g0NslORTk8Tj6N1Ujug7UkuVKtDbjedEJadvHQht8D37RJqaljE1J1BWkbftfHhETMnLmAhthr6jFnrVXKGNRRCEaDxqj+ssw5Yh4zInVQGAAc2R5l/nSgBiMP+4wThanlJyB+xPL8F7smByidJZy0FpuEEDBzjxdqXfVyEwLzYJH9zIFSCxeogINtx4W4UVWm7z/ObCom+oJXT2jmRhx3xrFmTFvL2HJV1Gwzcu1dAIzq2arGfc+z+9gDzWEo3tzRuH/mSE739c5bC4dxRpaKHIeokNVtOUxZpCBcA==\"\n}\n\n\n// G3cf/VTtAHCdHZNxc5GXWRI8z5P0goL2amXWDVFgb6D3XK/QMtZW90TYdl5zffDCNpiZThJzk0+eEU/Y/aYS6fyIOpQZGFrOr8hmvx5869sl2kr5u8qjnM7q5b4ZnTqdKDLtNxr3Qr7anj6YLpox1FOsiyT26mktXL+7SFOaZ15NMtne1z4xrj4R2SndowI/Znsapo7Gfzvp+L7XJyQ8kLYYRk3INjvmRPPQoJg1R0Nnh6EQE3ldIdwylB7GKtr6a71N/yCd4ZtyIcqq1ZNzdWcZyy5eEBAlDIxuECdBqH6hRq2/RbkfARqidNN4Kq0WviSRaRYGbiNjl2W9pNcM8g==",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://qa.interswitchng.com/api/v3/purchases",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"api",
+								"v3",
+								"purchases"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Purchase With Split",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);",
+									"postman.setEnvironmentVariable(\"paymentId\", jsonData.paymentId);",
+									"postman.setEnvironmentVariable(\"transactionRef\", jsonData.transactionRef);"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"var amount = 333.22",
+									"",
+									"",
+									"",
+									"",
+									"function guid() {",
+									"function s4() {",
+									"return Math.floor((1 + Math.random()) * 0x10000)",
+									".toString(16)",
+									".substring(1);",
+									"}",
+									"return s4() + s4() + s4() + s4() + ",
+									"s4() + s4() + s4() + s4();",
+									"}",
+									"",
+									"function timestamp(){",
+									"return Date.now()/1000 | 0;",
+									"}",
+									"'use strict';",
+									"var Sha1 = {};",
+									"",
+									"/**",
+									"* Generates SHA-1 hash of string.",
+									"*",
+									"* @param {string} msg - (Unicode) string to be hashed.",
+									"* @returns {string} Hash of msg as hex character string.",
+									"*/",
+									"Sha1.hash = function(msg) {",
+									"// convert string to UTF-8, as SHA only deals with byte-streams",
+									"msg = msg.utf8Encode();",
+									"// constants [§4.2.1]",
+									"var K = [ 0x5a827999, 0x6ed9eba1, 0x8f1bbcdc, 0xca62c1d6 ];",
+									"// PREPROCESSING",
+									"msg += String.fromCharCode(0x80); // add trailing '1' bit (+ 0's padding) to string [§5.1.1]",
+									"// convert string msg into 512-bit/16-integer blocks arrays of ints [§5.2.1]",
+									"var l = msg.length/4 + 2; // length (in 32-bit integers) of msg + ‘1’ + appended length",
+									"var N = Math.ceil(l/16); // number of 16-integer-blocks required to hold 'l' ints",
+									"var M = new Array(N);",
+									"for (var i=0; i<N; i++) {",
+									"M[i] = new Array(16);",
+									"for (var j=0; j<16; j++) { // encode 4 chars per integer, big-endian encoding",
+									"M[i][j] = (msg.charCodeAt(i*64+j*4)<<24) | (msg.charCodeAt(i*64+j*4+1)<<16) |",
+									"(msg.charCodeAt(i*64+j*4+2)<<8) | (msg.charCodeAt(i*64+j*4+3));",
+									"} // note running off the end of msg is ok 'cos bitwise ops on NaN return 0",
+									"}",
+									"// add length (in bits) into final pair of 32-bit integers (big-endian) [§5.1.1]",
+									"// note: most significant word would be (len-1)*8 >>> 32, but since JS converts",
+									"// bitwise-op args to 32 bits, we need to simulate this by arithmetic operators",
+									"M[N-1][14] = ((msg.length-1)*8) / Math.pow(2, 32); M[N-1][14] = Math.floor(M[N-1][14]);",
+									"M[N-1][15] = ((msg.length-1)*8) & 0xffffffff;",
+									"// set initial hash value [§5.3.1]",
+									"var H0 = 0x67452301;",
+									"var H1 = 0xefcdab89;",
+									"var H2 = 0x98badcfe;",
+									"var H3 = 0x10325476;",
+									"var H4 = 0xc3d2e1f0;",
+									"// HASH COMPUTATION [§6.1.2]",
+									"var W = new Array(80); var a, b, c, d, e;",
+									"for (var i=0; i<N; i++) {",
+									"// 1 - prepare message schedule 'W'",
+									"for (var t=0; t<16; t++) W[t] = M[i][t];",
+									"for (var t=16; t<80; t++) W[t] = Sha1.ROTL(W[t-3] ^ W[t-8] ^ W[t-14] ^ W[t-16], 1);",
+									"// 2 - initialise five working variables a, b, c, d, e with previous hash value",
+									"a = H0; b = H1; c = H2; d = H3; e = H4;",
+									"// 3 - main loop",
+									"for (var t=0; t<80; t++) {",
+									"var s = Math.floor(t/20); // seq for blocks of 'f' functions and 'K' constants",
+									"var T = (Sha1.ROTL(a,5) + Sha1.f(s,b,c,d) + e + K[s] + W[t]) & 0xffffffff;",
+									"e = d;",
+									"d = c;",
+									"c = Sha1.ROTL(b, 30);",
+									"b = a;",
+									"a = T;",
+									"}",
+									"// 4 - compute the new intermediate hash value (note 'addition modulo 2^32')",
+									"H0 = (H0+a) & 0xffffffff;",
+									"H1 = (H1+b) & 0xffffffff;",
+									"H2 = (H2+c) & 0xffffffff;",
+									"H3 = (H3+d) & 0xffffffff;",
+									"H4 = (H4+e) & 0xffffffff;",
+									"}",
+									"return Sha1.toHexStr(H0) + Sha1.toHexStr(H1) + Sha1.toHexStr(H2) +",
+									"Sha1.toHexStr(H3) + Sha1.toHexStr(H4);",
+									"};",
+									"",
+									"/**",
+									"* Function 'f' [§4.1.1].",
+									"* @private",
+									"*/",
+									"Sha1.f = function(s, x, y, z) {",
+									"switch (s) {",
+									"case 0: return (x & y) ^ (~x & z); // Ch()",
+									"case 1: return x ^ y ^ z; // Parity()",
+									"case 2: return (x & y) ^ (x & z) ^ (y & z); // Maj()",
+									"case 3: return x ^ y ^ z; // Parity()",
+									"}",
+									"};",
+									"/**",
+									"* Rotates left (circular left shift) value x by n positions [§3.2.5].",
+									"* @private",
+									"*/",
+									"Sha1.ROTL = function(x, n) {",
+									"return (x<<n) | (x>>>(32-n));",
+									"};",
+									"",
+									"/**",
+									"* Hexadecimal representation of a number.",
+									"* @private",
+									"*/",
+									"Sha1.toHexStr = function(n) {",
+									"// note can't use toString(16) as it is implementation-dependant,",
+									"// and in IE returns signed numbers when used on full words",
+									"var s='', v;",
+									"for (var i=7; i>=0; i--) { v = (n>>>(i*4)) & 0xf; s += v.toString(16); }",
+									"return s;",
+									"};",
+									"",
+									"/ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - /",
+									"",
+									"/** Extend String object with method to encode multi-byte string to utf8",
+									" - monsur.hossa.in/2012/07/20/utf-8-in-javascript.html **/",
+									"if (typeof String.prototype.utf8Encode == 'undefined') {",
+									"String.prototype.utf8Encode = function() {",
+									"return unescape( encodeURIComponent( this ) );",
+									"};",
+									"}",
+									"/** Extend String object with method to decode utf8 string to multi-byte **/",
+									"if (typeof String.prototype.utf8Decode == 'undefined') {",
+									"String.prototype.utf8Decode = function() {",
+									"try {",
+									"return decodeURIComponent( escape( this ) );",
+									"} catch (e) {",
+									"return this; // invalid UTF-8? return as-is",
+									"}",
+									"};",
+									"}",
+									"",
+									"/ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - /",
+									"if (typeof module != 'undefined' && module.exports) module.exports = Sha1; // CommonJs export",
+									"function hexToBase64(str) {",
+									"return btoa(String.fromCharCode.apply(null,",
+									"str.replace(/\\r|\\n/g, \"\").replace(/([\\da-fA-F]{2}) ?/g, \"0x$1 \").replace(/ +$/, \"\").split(\" \"))",
+									");",
+									"}",
+									"function b64EncodeUnicode(str) {",
+									"return btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, function(match, p1) {",
+									"return String.fromCharCode('0x' + p1);",
+									"}));",
+									"}",
+									"var httpMethod = request.method;",
+									"var host = postman.getEnvironmentVariable(\"host\");",
+									"var url = request.url;",
+									"// url = url.replace(\"http://\", \"https://\");",
+									"url = url.replace(\"{{host}}\",host);",
+									"url = encodeURIComponent(url);",
+									"var timestamp =timestamp();",
+									"var nonce = guid();",
+									"var clientId = postman.getEnvironmentVariable(\"clientId\");",
+									"var authorization = \"InterswitchAuth\" + \" \"+b64EncodeUnicode(clientId);",
+									"var clientSecret = postman.getEnvironmentVariable(\"secretKey\");",
+									"",
+									"var authdata = \"GdLpEY7SQVAGeN5Ih1Xns6dWXUSRp2gzShszCI8T5w+Zcm2fhHqWgpJOFWd1W8wUg1MrMuej8gbyIL7e7tSirA3/9e9PdQ6jN3jyS0sVFcr5tGYT/WSZr1XvA+TscWDZxXrEpvhVa3KCcAx7M9SNiOmfz46nxwwwnrcgNsiwbhN/WXrFA9d/vX085G7GUlr+z489MRRkTnyqc9eKgV+uKIljm0k33Wd3w/di5GInVDXsmyS9e2lxSHQrKDGZQcX9MKcmOBZXuxLzTjYpsw+SAKKwzlxQQxMBWSKnqypk9LOsuFdLfVArQKbnDtIQP8hZiSFLxwZkF78yB6Dp1aW9Ew==\";",
+									"",
+									"",
+									"postman.setEnvironmentVariable(\"Timestamp\", timestamp);",
+									"var signatureCipher = httpMethod + \"&\"+ url + \"&\" +timestamp + \"&\" + nonce + \"&\" + clientId + \"&\" + clientSecret + \"&\" + amount + \"&\" + authdata;",
+									" ",
+									"postman.setEnvironmentVariable(\"Signature\",hexToBase64(Sha1.hash(signatureCipher)));",
+									"",
+									"postman.setEnvironmentVariable(\"Nonce\", nonce);",
+									"",
+									"postman.setEnvironmentVariable(\"base\", signatureCipher);",
+									" ",
+									"//postman.setEnvironmentVariable(\"Authorization\", authorization);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJSUzI1NiJ9.eyJhdWQiOlsiYXBpLWdhdGV3YXkiLCJhcmJpdGVyIiwiY2Flc2FyIiwiaGltcy1wb3J0bGV0IiwiaXN3LWNvbGxlY3Rpb25zIiwiaXN3LWNvcmUiLCJpc3ctaW5zdGl0dXRpb24iLCJpc3ctbGVuZGluZy1zZXJ2aWNlIiwiaXN3LXBhcGUiLCJpc3ctcGFwcnMiLCJpc3ctcGFwc3MiLCJpc3ctcGF5bWVudGdhdGV3YXkiLCJpc3ctcG9zdC1vZmZpY2UiLCJreWMtc2VydmljZSIsInBhc3Nwb3J0IiwicG9zdGlsaW9uLWFwaSIsInByb2plY3QteC1jb25zdW1lciIsInByb2plY3QteC1tZXJjaGFudCIsInF0LXNlcnZpY2UiLCJxdWlja3RlbGxlci1ldGxyLXJlcXVlcnkiLCJyZWN1cnJlbnQtYmlsbGluZy1hcGkiLCJ0cmFuc2Zlci1zZXJ2aWNlLWFkbWluIiwidHJhbnNmZXItc2VydmljZS1jb3JlIiwidmF1bHQiLCJ2b3VjaGVyLWFwaSIsIndhbGxldCIsIndlYnBheS1wb3J0bGV0Il0sIm1lcmNoYW50X2NvZGUiOiJNWDIxNjk2Iiwic2NvcGUiOlsiY2xpZW50cyIsInByb2ZpbGUiXSwiZXhwIjoxNjkzMjM3MDcyLCJjbGllbnRfbmFtZSI6IjFsbEpBV3NManNGOXZWR00wV21oODVnNiszMktEZnJaR0h0bVBlQ1g3bDg9X01YMjE2OTYiLCJqdGkiOiJiNTk5MTQxOC03YWJhLTQ4NzQtODdiMC0zZDc0YWFjYjI1YzMiLCJwYXlhYmxlX2lkIjoiMzg0MDMiLCJjbGllbnRfaWQiOiJJS0lBM0I4Mjc5NTFFQTNFQzJFMTkzQzUxREExRDIyOTg4RjA1NUZEMjdERSJ9.IHd4JDBgb-c9da3A8MQqJjSHgkkpkwrxVGAhKP4rNEIH3eHHSifiSvGON1X4FTbqbpm2CLpdUpfeknad1DMzu7R7v45QXi5yXpyE_bMuS6IigG-D_DpfVe3xLQxbkGAN55Bi3z8fU0Guo4iTABS5SPAfdrmiMQUvdGvo6S-X0RT806VuiEjtTEvUgDr3YudxqiN6Ni598JBefu8G6XQjKDclqGyOM7fvNYEFJJqjMclZONZkovdGGk6ErIzBKTAPVJR5ZJypsmqoJmsBF7SYSukoPZVJ0pPV_csyOVOC9FVp8zAHHT9kHsW5yqW6KiOklTHPSMcEIJj09PtAGShEhw",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{Access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"customerId\":\"ava@avacute.com\",\r\n    \"amount\":\"195000\",\r\n    \"transactionRef\":\"AVA-1601j984425404\",\r\n    \"currency\":\"NGN\",\r\n    \"authData\":\"G3cf/VTtAHCdHZNxc5GXWRI8z5P0goL2amXWDVFgb6D3XK/QMtZW90TYdl5zffDCNpiZThJzk0+eEU/Y/aYS6fyIOpQZGFrOr8hmvx5869sl2kr5u8qjnM7q5b4ZnTqdKDLtNxr3Qr7anj6YLpox1FOsiyT26mktXL+7SFOaZ15NMtne1z4xrj4R2SndowI/Znsapo7Gfzvp+L7XJyQ8kLYYRk3INjvmRPPQoJg1R0Nnh6EQE3ldIdwylB7GKtr6a71N/yCd4ZtyIcqq1ZNzdWcZyy5eEBAlDIxuECdBqH6hRq2/RbkfARqidNN4Kq0WviSRaRYGbiNjl2W9pNcM8g==\",\r\n    \"splitSettlementInformation\":\r\n    [\r\n        {\r\n            \"alias\":\"SPLIT_1\",\r\n            \"amount\":\"95000\",\r\n            \"isPrimary\":true\r\n        },\r\n        {\r\n            \"alias\":\"SPLIT_2\",\r\n            \"amount\":\"100000\",\r\n            \"isPrimary\":false\r\n        }\r\n    ]\r\n}"
+						},
+						"url": {
+							"raw": "https://qa.interswitchng.com/api/v3/purchases",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"api",
+								"v3",
+								"purchases"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "OTP Validation Request",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);",
+									"postman.setEnvironmentVariable(\"token\", jsonData.token);",
+									"postman.setEnvironmentVariable(\"tokenExpiryDate\", jsonData.tokenExpiryDate);",
+									"postman.setEnvironmentVariable(\"transactionRef\", jsonData.transactionRef);"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"//Enter OTP here",
+									"var otp = \"123456\";",
+									"",
+									"var authdata = \"isUiJsifLkKdWU9zYzYlJ5ReqKpE3ZeuDy+99UqNeFfGgUANoFR9OrCYJril06jG6pGlHrhTPuWcOvBOZ0nXIgHfPTutL6ZXLCQM6iK3moNd2h/B/2giWqLJVgKF7TvDj5oDT+35aSlUhKNr2Xfhve6Y7/QX61Z/bxrpZ3/EXyiC2Fa6dKVAJU9zXwLUbm8EFZKO13nvaNb/GtZwjXSU3BvlQ7aQlnnOABl0YSVidXqNTCHSGkmRJtljP5lJHV+xFFVyc3dYumGs9OfbMxGR1+BME+yMU6LICQ8daFAgkw2g2uy6/lDWemeZHQ4QBAnVnE1L7IjZZz3md08gG0VLxA==\";",
+									"",
+									"",
+									"",
+									"",
+									"function guid() {",
+									"    function s4() {",
+									"        return Math.floor((1 + Math.random()) * 0x10000)",
+									"            .toString(16)",
+									"            .substring(1);",
+									"    }",
+									"    return s4() + s4() + s4() + s4() +",
+									"        s4() + s4() + s4() + s4();",
+									"}",
+									"",
+									"function timestamp() {",
+									"    return Date.now() / 1000 | 0;",
+									"}",
+									"'use strict';",
+									"var Sha1 = {};",
+									"",
+									"/**",
+									"* Generates SHA-1 hash of string.",
+									"*",
+									"* @param {string} msg - (Unicode) string to be hashed.",
+									"* @returns {string} Hash of msg as hex character string.",
+									"*/",
+									"Sha1.hash = function (msg) {",
+									"    // convert string to UTF-8, as SHA only deals with byte-streams",
+									"    msg = msg.utf8Encode();",
+									"    // constants [§4.2.1]",
+									"    var K = [0x5a827999, 0x6ed9eba1, 0x8f1bbcdc, 0xca62c1d6];",
+									"    // PREPROCESSING",
+									"    msg += String.fromCharCode(0x80); // add trailing '1' bit (+ 0's padding) to string [§5.1.1]",
+									"    // convert string msg into 512-bit/16-integer blocks arrays of ints [§5.2.1]",
+									"    var l = msg.length / 4 + 2; // length (in 32-bit integers) of msg + ‘1’ + appended length",
+									"    var N = Math.ceil(l / 16); // number of 16-integer-blocks required to hold 'l' ints",
+									"    var M = new Array(N);",
+									"    for (var i = 0; i < N; i++) {",
+									"        M[i] = new Array(16);",
+									"        for (var j = 0; j < 16; j++) { // encode 4 chars per integer, big-endian encoding",
+									"            M[i][j] = (msg.charCodeAt(i * 64 + j * 4) << 24) | (msg.charCodeAt(i * 64 + j * 4 + 1) << 16) |",
+									"                (msg.charCodeAt(i * 64 + j * 4 + 2) << 8) | (msg.charCodeAt(i * 64 + j * 4 + 3));",
+									"        } // note running off the end of msg is ok 'cos bitwise ops on NaN return 0",
+									"    }",
+									"    // add length (in bits) into final pair of 32-bit integers (big-endian) [§5.1.1]",
+									"    // note: most significant word would be (len-1)*8 >>> 32, but since JS converts",
+									"    // bitwise-op args to 32 bits, we need to simulate this by arithmetic operators",
+									"    M[N - 1][14] = ((msg.length - 1) * 8) / Math.pow(2, 32); M[N - 1][14] = Math.floor(M[N - 1][14]);",
+									"    M[N - 1][15] = ((msg.length - 1) * 8) & 0xffffffff;",
+									"    // set initial hash value [§5.3.1]",
+									"    var H0 = 0x67452301;",
+									"    var H1 = 0xefcdab89;",
+									"    var H2 = 0x98badcfe;",
+									"    var H3 = 0x10325476;",
+									"    var H4 = 0xc3d2e1f0;",
+									"    // HASH COMPUTATION [§6.1.2]",
+									"    var W = new Array(80); var a, b, c, d, e;",
+									"    for (var i = 0; i < N; i++) {",
+									"        // 1 - prepare message schedule 'W'",
+									"        for (var t = 0; t < 16; t++) W[t] = M[i][t];",
+									"        for (var t = 16; t < 80; t++) W[t] = Sha1.ROTL(W[t - 3] ^ W[t - 8] ^ W[t - 14] ^ W[t - 16], 1);",
+									"        // 2 - initialise five working variables a, b, c, d, e with previous hash value",
+									"        a = H0; b = H1; c = H2; d = H3; e = H4;",
+									"        // 3 - main loop",
+									"        for (var t = 0; t < 80; t++) {",
+									"            var s = Math.floor(t / 20); // seq for blocks of 'f' functions and 'K' constants",
+									"            var T = (Sha1.ROTL(a, 5) + Sha1.f(s, b, c, d) + e + K[s] + W[t]) & 0xffffffff;",
+									"            e = d;",
+									"            d = c;",
+									"            c = Sha1.ROTL(b, 30);",
+									"            b = a;",
+									"            a = T;",
+									"        }",
+									"        // 4 - compute the new intermediate hash value (note 'addition modulo 2^32')",
+									"        H0 = (H0 + a) & 0xffffffff;",
+									"        H1 = (H1 + b) & 0xffffffff;",
+									"        H2 = (H2 + c) & 0xffffffff;",
+									"        H3 = (H3 + d) & 0xffffffff;",
+									"        H4 = (H4 + e) & 0xffffffff;",
+									"    }",
+									"    return Sha1.toHexStr(H0) + Sha1.toHexStr(H1) + Sha1.toHexStr(H2) +",
+									"        Sha1.toHexStr(H3) + Sha1.toHexStr(H4);",
+									"};",
+									"",
+									"/**",
+									"* Function 'f' [§4.1.1].",
+									"* @private",
+									"*/",
+									"Sha1.f = function (s, x, y, z) {",
+									"    switch (s) {",
+									"        case 0: return (x & y) ^ (~x & z); // Ch()",
+									"        case 1: return x ^ y ^ z; // Parity()",
+									"        case 2: return (x & y) ^ (x & z) ^ (y & z); // Maj()",
+									"        case 3: return x ^ y ^ z; // Parity()",
+									"    }",
+									"};",
+									"/**",
+									"* Rotates left (circular left shift) value x by n positions [§3.2.5].",
+									"* @private",
+									"*/",
+									"Sha1.ROTL = function (x, n) {",
+									"    return (x << n) | (x >>> (32 - n));",
+									"};",
+									"",
+									"/**",
+									"* Hexadecimal representation of a number.",
+									"* @private",
+									"*/",
+									"Sha1.toHexStr = function (n) {",
+									"    // note can't use toString(16) as it is implementation-dependant,",
+									"    // and in IE returns signed numbers when used on full words",
+									"    var s = '', v;",
+									"    for (var i = 7; i >= 0; i--) { v = (n >>> (i * 4)) & 0xf; s += v.toString(16); }",
+									"    return s;",
+									"};",
+									"",
+									"/ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - /",
+									"",
+									"/** Extend String object with method to encode multi-byte string to utf8",
+									" - monsur.hossa.in/2012/07/20/utf-8-in-javascript.html **/",
+									"if (typeof String.prototype.utf8Encode == 'undefined') {",
+									"    String.prototype.utf8Encode = function () {",
+									"        return unescape(encodeURIComponent(this));",
+									"    };",
+									"}",
+									"/** Extend String object with method to decode utf8 string to multi-byte **/",
+									"if (typeof String.prototype.utf8Decode == 'undefined') {",
+									"    String.prototype.utf8Decode = function () {",
+									"        try {",
+									"            return decodeURIComponent(escape(this));",
+									"        } catch (e) {",
+									"            return this; // invalid UTF-8? return as-is",
+									"        }",
+									"    };",
+									"}",
+									"",
+									"/ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - /",
+									"if (typeof module != 'undefined' && module.exports) module.exports = Sha1; // CommonJs export",
+									"function hexToBase64(str) {",
+									"    return btoa(String.fromCharCode.apply(null,",
+									"        str.replace(/\\r|\\n/g, \"\").replace(/([\\da-fA-F]{2}) ?/g, \"0x$1 \").replace(/ +$/, \"\").split(\" \"))",
+									"    );",
+									"}",
+									"function b64EncodeUnicode(str) {",
+									"    return btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, function (match, p1) {",
+									"        return String.fromCharCode('0x' + p1);",
+									"    }));",
+									"}",
+									"",
+									"",
+									"",
+									"var httpMethod = request.method;",
+									"var host = postman.getEnvironmentVariable(\"host\");",
+									"var url = request.url;",
+									"// url = url.replace(\"http://\", \"https://\");",
+									"url = url.replace(\"{{host}}\", host);",
+									"url = encodeURIComponent(url);",
+									"var timestamp = timestamp();",
+									"var nonce = guid();",
+									"var clientId = postman.getEnvironmentVariable(\"clientId\");",
+									"var authorization = \"InterswitchAuth\" + \" \" + b64EncodeUnicode(clientId);",
+									"var clientSecret = postman.getEnvironmentVariable(\"secretKey\");",
+									"var amount = postman.getEnvironmentVariable(\"amount\");",
+									"",
+									"",
+									"",
+									"postman.setEnvironmentVariable(\"Timestamp\", timestamp);",
+									"var signatureCipher = httpMethod + \"&\" + url + \"&\" + timestamp + \"&\" + nonce + \"&\" + clientId + \"&\" + clientSecret + \"&\" + otp + \"&\" + authdata;",
+									"",
+									"postman.setEnvironmentVariable(\"Signature\", hexToBase64(Sha1.hash(signatureCipher)));",
+									"",
+									"postman.setEnvironmentVariable(\"Nonce\", nonce);",
+									"",
+									"postman.setEnvironmentVariable(\"base\", signatureCipher);",
+									"",
+									"//postman.setEnvironmentVariable(\"Authorization\", authorization);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"connection": true
+						}
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{Access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"paymentId\":\"474559557\",\r\n\r\n  \"otp\":\"123456\"               \r\n}\r\n\r\n//   \"authData\":\r\n//   \"UXkWjeEhriu0Sn0TkwD7avRNpbwd8b1GFBp3pF4AqWE+xh7g0NslORTk8Tj6N1Ujug7UkuVKtDbjedEJadvHQht8D37RJqaljE1J1BWkbftfHhETMnLmAhthr6jFnrVXKGNRRCEaDxqj+ssw5Yh4zInVQGAAc2R5l/nSgBiMP+4wThanlJyB+xPL8F7smByidJZy0FpuEEDBzjxdqXfVyEwLzYJH9zIFSCxeogINtx4W4UVWm7z/ObCom+oJXT2jmRhx3xrFmTFvL2HJV1Gwzcu1dAIzq2arGfc+z+9gDzWEo3tzRuH/mSE739c5bC4dxRpaKHIeokNVtOUxZpCBcA==\",\r\n\r\n\r\n// CHAd30bRaSTJwKsY+v+KCgqKI1VcH2g73ZpafCRan4VbLmc8VtywAtUeljk29Uyru7adZHt6mxddHKBxXCYkYnkINml2Nv4t46IkvaoFPZ0DwzI66h3X9TWn5a4Ang7sDrWXZ/vuNbRXqlD8/RAdsFN9fOkz4BJMdJJrBYXkoLe+cMVkscnSeNETVolc7pdwY4vUmXPUZFKjnKPVH6OTc9YacVbULu1LhTIloZT92BofN9bOpT0ldDowUW7Ejddyl49mS1wvkyma4yOpYVY1nOzmPKHrUH/YBFUAx3y4umCBHbjRyQAVTskXUec7Nc5eV+Ob5d+tXFThRjI2HhSaCw=="
+						},
+						"url": {
+							"raw": "https://qa.interswitchng.com/api/v3/purchases/otps/auths",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"api",
+								"v3",
+								"purchases",
+								"otps",
+								"auths"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Resend OTP Validation Request",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);",
+									"postman.setEnvironmentVariable(\"token\", jsonData.token);",
+									"postman.setEnvironmentVariable(\"tokenExpiryDate\", jsonData.tokenExpiryDate);",
+									"postman.setEnvironmentVariable(\"transactionRef\", jsonData.transactionRef);"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"//Enter OTP here",
+									"var otp = \"123456\";",
+									"",
+									"var authdata = \"isUiJsifLkKdWU9zYzYlJ5ReqKpE3ZeuDy+99UqNeFfGgUANoFR9OrCYJril06jG6pGlHrhTPuWcOvBOZ0nXIgHfPTutL6ZXLCQM6iK3moNd2h/B/2giWqLJVgKF7TvDj5oDT+35aSlUhKNr2Xfhve6Y7/QX61Z/bxrpZ3/EXyiC2Fa6dKVAJU9zXwLUbm8EFZKO13nvaNb/GtZwjXSU3BvlQ7aQlnnOABl0YSVidXqNTCHSGkmRJtljP5lJHV+xFFVyc3dYumGs9OfbMxGR1+BME+yMU6LICQ8daFAgkw2g2uy6/lDWemeZHQ4QBAnVnE1L7IjZZz3md08gG0VLxA==\";",
+									"",
+									"",
+									"",
+									"",
+									"function guid() {",
+									"    function s4() {",
+									"        return Math.floor((1 + Math.random()) * 0x10000)",
+									"            .toString(16)",
+									"            .substring(1);",
+									"    }",
+									"    return s4() + s4() + s4() + s4() +",
+									"        s4() + s4() + s4() + s4();",
+									"}",
+									"",
+									"function timestamp() {",
+									"    return Date.now() / 1000 | 0;",
+									"}",
+									"'use strict';",
+									"var Sha1 = {};",
+									"",
+									"/**",
+									"* Generates SHA-1 hash of string.",
+									"*",
+									"* @param {string} msg - (Unicode) string to be hashed.",
+									"* @returns {string} Hash of msg as hex character string.",
+									"*/",
+									"Sha1.hash = function (msg) {",
+									"    // convert string to UTF-8, as SHA only deals with byte-streams",
+									"    msg = msg.utf8Encode();",
+									"    // constants [§4.2.1]",
+									"    var K = [0x5a827999, 0x6ed9eba1, 0x8f1bbcdc, 0xca62c1d6];",
+									"    // PREPROCESSING",
+									"    msg += String.fromCharCode(0x80); // add trailing '1' bit (+ 0's padding) to string [§5.1.1]",
+									"    // convert string msg into 512-bit/16-integer blocks arrays of ints [§5.2.1]",
+									"    var l = msg.length / 4 + 2; // length (in 32-bit integers) of msg + ‘1’ + appended length",
+									"    var N = Math.ceil(l / 16); // number of 16-integer-blocks required to hold 'l' ints",
+									"    var M = new Array(N);",
+									"    for (var i = 0; i < N; i++) {",
+									"        M[i] = new Array(16);",
+									"        for (var j = 0; j < 16; j++) { // encode 4 chars per integer, big-endian encoding",
+									"            M[i][j] = (msg.charCodeAt(i * 64 + j * 4) << 24) | (msg.charCodeAt(i * 64 + j * 4 + 1) << 16) |",
+									"                (msg.charCodeAt(i * 64 + j * 4 + 2) << 8) | (msg.charCodeAt(i * 64 + j * 4 + 3));",
+									"        } // note running off the end of msg is ok 'cos bitwise ops on NaN return 0",
+									"    }",
+									"    // add length (in bits) into final pair of 32-bit integers (big-endian) [§5.1.1]",
+									"    // note: most significant word would be (len-1)*8 >>> 32, but since JS converts",
+									"    // bitwise-op args to 32 bits, we need to simulate this by arithmetic operators",
+									"    M[N - 1][14] = ((msg.length - 1) * 8) / Math.pow(2, 32); M[N - 1][14] = Math.floor(M[N - 1][14]);",
+									"    M[N - 1][15] = ((msg.length - 1) * 8) & 0xffffffff;",
+									"    // set initial hash value [§5.3.1]",
+									"    var H0 = 0x67452301;",
+									"    var H1 = 0xefcdab89;",
+									"    var H2 = 0x98badcfe;",
+									"    var H3 = 0x10325476;",
+									"    var H4 = 0xc3d2e1f0;",
+									"    // HASH COMPUTATION [§6.1.2]",
+									"    var W = new Array(80); var a, b, c, d, e;",
+									"    for (var i = 0; i < N; i++) {",
+									"        // 1 - prepare message schedule 'W'",
+									"        for (var t = 0; t < 16; t++) W[t] = M[i][t];",
+									"        for (var t = 16; t < 80; t++) W[t] = Sha1.ROTL(W[t - 3] ^ W[t - 8] ^ W[t - 14] ^ W[t - 16], 1);",
+									"        // 2 - initialise five working variables a, b, c, d, e with previous hash value",
+									"        a = H0; b = H1; c = H2; d = H3; e = H4;",
+									"        // 3 - main loop",
+									"        for (var t = 0; t < 80; t++) {",
+									"            var s = Math.floor(t / 20); // seq for blocks of 'f' functions and 'K' constants",
+									"            var T = (Sha1.ROTL(a, 5) + Sha1.f(s, b, c, d) + e + K[s] + W[t]) & 0xffffffff;",
+									"            e = d;",
+									"            d = c;",
+									"            c = Sha1.ROTL(b, 30);",
+									"            b = a;",
+									"            a = T;",
+									"        }",
+									"        // 4 - compute the new intermediate hash value (note 'addition modulo 2^32')",
+									"        H0 = (H0 + a) & 0xffffffff;",
+									"        H1 = (H1 + b) & 0xffffffff;",
+									"        H2 = (H2 + c) & 0xffffffff;",
+									"        H3 = (H3 + d) & 0xffffffff;",
+									"        H4 = (H4 + e) & 0xffffffff;",
+									"    }",
+									"    return Sha1.toHexStr(H0) + Sha1.toHexStr(H1) + Sha1.toHexStr(H2) +",
+									"        Sha1.toHexStr(H3) + Sha1.toHexStr(H4);",
+									"};",
+									"",
+									"/**",
+									"* Function 'f' [§4.1.1].",
+									"* @private",
+									"*/",
+									"Sha1.f = function (s, x, y, z) {",
+									"    switch (s) {",
+									"        case 0: return (x & y) ^ (~x & z); // Ch()",
+									"        case 1: return x ^ y ^ z; // Parity()",
+									"        case 2: return (x & y) ^ (x & z) ^ (y & z); // Maj()",
+									"        case 3: return x ^ y ^ z; // Parity()",
+									"    }",
+									"};",
+									"/**",
+									"* Rotates left (circular left shift) value x by n positions [§3.2.5].",
+									"* @private",
+									"*/",
+									"Sha1.ROTL = function (x, n) {",
+									"    return (x << n) | (x >>> (32 - n));",
+									"};",
+									"",
+									"/**",
+									"* Hexadecimal representation of a number.",
+									"* @private",
+									"*/",
+									"Sha1.toHexStr = function (n) {",
+									"    // note can't use toString(16) as it is implementation-dependant,",
+									"    // and in IE returns signed numbers when used on full words",
+									"    var s = '', v;",
+									"    for (var i = 7; i >= 0; i--) { v = (n >>> (i * 4)) & 0xf; s += v.toString(16); }",
+									"    return s;",
+									"};",
+									"",
+									"/ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - /",
+									"",
+									"/** Extend String object with method to encode multi-byte string to utf8",
+									" - monsur.hossa.in/2012/07/20/utf-8-in-javascript.html **/",
+									"if (typeof String.prototype.utf8Encode == 'undefined') {",
+									"    String.prototype.utf8Encode = function () {",
+									"        return unescape(encodeURIComponent(this));",
+									"    };",
+									"}",
+									"/** Extend String object with method to decode utf8 string to multi-byte **/",
+									"if (typeof String.prototype.utf8Decode == 'undefined') {",
+									"    String.prototype.utf8Decode = function () {",
+									"        try {",
+									"            return decodeURIComponent(escape(this));",
+									"        } catch (e) {",
+									"            return this; // invalid UTF-8? return as-is",
+									"        }",
+									"    };",
+									"}",
+									"",
+									"/ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - /",
+									"if (typeof module != 'undefined' && module.exports) module.exports = Sha1; // CommonJs export",
+									"function hexToBase64(str) {",
+									"    return btoa(String.fromCharCode.apply(null,",
+									"        str.replace(/\\r|\\n/g, \"\").replace(/([\\da-fA-F]{2}) ?/g, \"0x$1 \").replace(/ +$/, \"\").split(\" \"))",
+									"    );",
+									"}",
+									"function b64EncodeUnicode(str) {",
+									"    return btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, function (match, p1) {",
+									"        return String.fromCharCode('0x' + p1);",
+									"    }));",
+									"}",
+									"",
+									"",
+									"",
+									"var httpMethod = request.method;",
+									"var host = postman.getEnvironmentVariable(\"host\");",
+									"var url = request.url;",
+									"// url = url.replace(\"http://\", \"https://\");",
+									"url = url.replace(\"{{host}}\", host);",
+									"url = encodeURIComponent(url);",
+									"var timestamp = timestamp();",
+									"var nonce = guid();",
+									"var clientId = postman.getEnvironmentVariable(\"clientId\");",
+									"var authorization = \"InterswitchAuth\" + \" \" + b64EncodeUnicode(clientId);",
+									"var clientSecret = postman.getEnvironmentVariable(\"secretKey\");",
+									"var amount = postman.getEnvironmentVariable(\"amount\");",
+									"",
+									"",
+									"",
+									"postman.setEnvironmentVariable(\"Timestamp\", timestamp);",
+									"var signatureCipher = httpMethod + \"&\" + url + \"&\" + timestamp + \"&\" + nonce + \"&\" + clientId + \"&\" + clientSecret + \"&\" + otp + \"&\" + authdata;",
+									"",
+									"postman.setEnvironmentVariable(\"Signature\", hexToBase64(Sha1.hash(signatureCipher)));",
+									"",
+									"postman.setEnvironmentVariable(\"Nonce\", nonce);",
+									"",
+									"postman.setEnvironmentVariable(\"base\", signatureCipher);",
+									"",
+									"//postman.setEnvironmentVariable(\"Authorization\", authorization);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"connection": true
+						}
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{Access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"paymentId\":\"474559557\",\r\n\r\n  \"otp\":\"123456\"               \r\n}\r\n\r\n//   \"authData\":\r\n//   \"UXkWjeEhriu0Sn0TkwD7avRNpbwd8b1GFBp3pF4AqWE+xh7g0NslORTk8Tj6N1Ujug7UkuVKtDbjedEJadvHQht8D37RJqaljE1J1BWkbftfHhETMnLmAhthr6jFnrVXKGNRRCEaDxqj+ssw5Yh4zInVQGAAc2R5l/nSgBiMP+4wThanlJyB+xPL8F7smByidJZy0FpuEEDBzjxdqXfVyEwLzYJH9zIFSCxeogINtx4W4UVWm7z/ObCom+oJXT2jmRhx3xrFmTFvL2HJV1Gwzcu1dAIzq2arGfc+z+9gDzWEo3tzRuH/mSE739c5bC4dxRpaKHIeokNVtOUxZpCBcA==\",\r\n\r\n\r\n// CHAd30bRaSTJwKsY+v+KCgqKI1VcH2g73ZpafCRan4VbLmc8VtywAtUeljk29Uyru7adZHt6mxddHKBxXCYkYnkINml2Nv4t46IkvaoFPZ0DwzI66h3X9TWn5a4Ang7sDrWXZ/vuNbRXqlD8/RAdsFN9fOkz4BJMdJJrBYXkoLe+cMVkscnSeNETVolc7pdwY4vUmXPUZFKjnKPVH6OTc9YacVbULu1LhTIloZT92BofN9bOpT0ldDowUW7Ejddyl49mS1wvkyma4yOpYVY1nOzmPKHrUH/YBFUAx3y4umCBHbjRyQAVTskXUec7Nc5eV+Ob5d+tXFThRjI2HhSaCw=="
+						},
+						"url": {
+							"raw": "https://qa.interswitchng.com/api/v3/purchases/otps/auths",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"api",
+								"v3",
+								"purchases",
+								"otps",
+								"auths"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GENERATE QR",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Retrieved Reference Number from response\", function () {\r",
+									"    pm.response.to.be.json;\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData).to.have.a.property('transactionRef');\r",
+									"    pm.expect(jsonData.transactionRef).to.be.not.empty;\r",
+									"    pm.environment.set(\"TransRef\", jsonData.transactionRef);\r",
+									"});\r",
+									" \r",
+									"\r",
+									"pm.test(\"Success message is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Approved by Financial Institution\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"transactionIdentifier is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"transactionIdentifier\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"const moment = require('moment');",
+									"",
+									"pm.environment.set(\"TransRef\", \"Ref\" + moment().format(\"MMDDhhmmss\"));",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJhdWQiOlsiaXN3LWNvbGxlY3Rpb25zIiwiaXN3LXBheW1lbnRnYXRld2F5IiwicGFzc3BvcnQiLCJwcm9qZWN0LXgtbWVyY2hhbnQiLCJ2YXVsdCJdLCJtZXJjaGFudF9jb2RlIjoiTVg2MDcyIiwicmVxdWVzdG9yX2lkIjoiMTIzODA4NTk1MDMiLCJzY29wZSI6WyJwcm9maWxlIl0sImp0aSI6ImI2MjE1YjhlLTE0MzQtNGVjMC1hN2QwLWU3ZDRjYWNlM2Y3NyIsInBheWFibGVfaWQiOiIzMzU5NyIsImNsaWVudF9pZCI6IklLSUFCMjNBNEUyNzU2NjA1QzFBQkMzM0NFM0MyODdFMjcyNjdGNjYwRDYxIn0.RFZ5W1cJUo6iR6rorXGuackdISc4Tb7rCPeah6JOP948sEri2iVezeiBMFK276uym0GCDDuM6FFwxonsfmlOL5l7Grjs7TSE5OYf4tVKdamtTb61NzQGjBzfNVhjxSHH6rDlWvZe9JNEjiiBcnIaBXgoeb4LSG66ezasyHVzW7UYAHA8SbUX6GolrJKPb8VYiXAPy1TNN_5FwLQNPmCnl91UoE_odYWb0-oC-ScmMFm_iZUWt7Y7ZJwGJJrxijUA3p0PX8g4ME-pkIl7Kyp3JOtLTUUM-f-VXk2uVqmnSgdU68fOpt7Ji69jV8CEq9e_1xiIV__dxm3-KgznbSCzJA"
+							},
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n     \"amount\": \"0\",\n     \"surcharge\": \"0\",\n     \"currencyCode\": \"566\",\n     \"merchantTransactionReference\": \"2222aarr23h\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://qa.interswitchng.com/collections/api/v1/sdk/qr/generate",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"collections",
+								"api",
+								"v1",
+								"sdk",
+								"qr",
+								"generate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Pay With QR",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Retrieved Reference Number from response\", function () {\r",
+									"    pm.response.to.be.json;\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData).to.have.a.property('transactionRef');\r",
+									"    pm.expect(jsonData.transactionRef).to.be.not.empty;\r",
+									"    pm.environment.set(\"TransRef\", jsonData.transactionRef);\r",
+									"});\r",
+									" \r",
+									"\r",
+									"pm.test(\"Success message is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Approved by Financial Institution\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"transactionIdentifier is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"transactionIdentifier\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"const moment = require('moment');",
+									"",
+									"pm.environment.set(\"TransRef\", \"Ref\" + moment().format(\"MMDDhhmmss\"));",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJhdWQiOlsiaXN3LWNvbGxlY3Rpb25zIiwiaXN3LXBheW1lbnRnYXRld2F5IiwicGFzc3BvcnQiLCJwcm9qZWN0LXgtbWVyY2hhbnQiLCJ2YXVsdCJdLCJtZXJjaGFudF9jb2RlIjoiTVg2MDcyIiwicmVxdWVzdG9yX2lkIjoiMTIzODA4NTk1MDMiLCJzY29wZSI6WyJwcm9maWxlIl0sImp0aSI6ImI2MjE1YjhlLTE0MzQtNGVjMC1hN2QwLWU3ZDRjYWNlM2Y3NyIsInBheWFibGVfaWQiOiIzMzU5NyIsImNsaWVudF9pZCI6IklLSUFCMjNBNEUyNzU2NjA1QzFBQkMzM0NFM0MyODdFMjcyNjdGNjYwRDYxIn0.RFZ5W1cJUo6iR6rorXGuackdISc4Tb7rCPeah6JOP948sEri2iVezeiBMFK276uym0GCDDuM6FFwxonsfmlOL5l7Grjs7TSE5OYf4tVKdamtTb61NzQGjBzfNVhjxSHH6rDlWvZe9JNEjiiBcnIaBXgoeb4LSG66ezasyHVzW7UYAHA8SbUX6GolrJKPb8VYiXAPy1TNN_5FwLQNPmCnl91UoE_odYWb0-oC-ScmMFm_iZUWt7Y7ZJwGJJrxijUA3p0PX8g4ME-pkIl7Kyp3JOtLTUUM-f-VXk2uVqmnSgdU68fOpt7Ji69jV8CEq9e_1xiIV__dxm3-KgznbSCzJA"
+							},
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n     \"qrCodeId\": \"4077131280671\",\n     \"secureDate\": \"920a22fef240dcb82b39a9d39359d10778f12e940dddc656e49446456fdae32d6ba7a15f78da0c6c8dbbefc69f13f5f74d300ada67aae4d51858ee6d62d38afd199263943844476ad590fe7e0626567e12a1b852d95e43fe2a354c1d8d82c9afc00fd018c45aaa07bfb30f9bd03c5cd9976ecd87002524b6a71d2e34a59acc7f542780d697eabdad92b1af7f2c2a09c13381e3462e2e060610f122dd26c7b6895a22e22dd0d06381fe05ccba20f050ec37696254ec56c9834c12083be63564fa5d4aca8d869804a286bb7a55f81f5a50bcb38ed1910c8f14b38cf86d1b02b821e70d345f9d9d9c8134f125f18b6e4ecaeba100e87a5941857bf41d1798f35821\",\n     \"pinBlock\": \"97487ae07aa59908\",\n     \"amount\": \"10000\",\n     \"surcharge\": \"0\",\n     \"customerEmail\": \"johndoe@yahoo.com\",\n     \"customerMobile\": \"08124393570\",\n     \"customerName\": \"John Doe\",\n     \"currencyCode\": \"566\",\n     \"channel\": \"QR\",\n     \"instrumentIdentifier\": \"03D9535A42C0A48441DD421235A327377E78C481B80BCC660\",\n     \"transactionReference\": \"455362126176\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://qa.interswitchng.com/collections/api/v1/sdk/payment",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"collections",
+								"api",
+								"v1",
+								"sdk",
+								"payment"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "USSD LIST",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Retrieved Reference Number from response\", function () {\r",
+									"    pm.response.to.be.json;\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData).to.have.a.property('transactionRef');\r",
+									"    pm.expect(jsonData.transactionRef).to.be.not.empty;\r",
+									"    pm.environment.set(\"TransRef\", jsonData.transactionRef);\r",
+									"});\r",
+									" \r",
+									"\r",
+									"pm.test(\"Success message is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Approved by Financial Institution\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"transactionIdentifier is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"transactionIdentifier\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"const moment = require('moment');",
+									"",
+									"pm.environment.set(\"TransRef\", \"Ref\" + moment().format(\"MMDDhhmmss\"));",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{Access_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"customerId\": \"test@testers.com\",\n    \"amount\": \"400\",\n    \"transactionRef\": \"{{$randomBankAccountIban}}\",\n    \"currency\": \"NGN\",\n    \"authData\": \"G3cf/VTtAHCdHZNxc5GXWRI8z5P0goL2amXWDVFgb6D3XK/QMtZW90TYdl5zffDCNpiZThJzk0+eEU/Y/aYS6fyIOpQZGFrOr8hmvx5869sl2kr5u8qjnM7q5b4ZnTqdKDLtNxr3Qr7anj6YLpox1FOsiyT26mktXL+7SFOaZ15NMtne1z4xrj4R2SndowI/Znsapo7Gfzvp+L7XJyQ8kLYYRk3INjvmRPPQoJg1R0Nnh6EQE3ldIdwylB7GKtr6a71N/yCd4ZtyIcqq1ZNzdWcZyy5eEBAlDIxuECdBqH6hRq2/RbkfARqidNN4Kq0WviSRaRYGbiNjl2W9pNcM8g==\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://qa.interswitchng.com/collections/api/v1/ussd/issuers/NG/",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"collections",
+								"api",
+								"v1",
+								"ussd",
+								"issuers",
+								"NG",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Pay With USSD",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Retrieved Reference Number from response\", function () {\r",
+									"    pm.response.to.be.json;\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData).to.have.a.property('transactionRef');\r",
+									"    pm.expect(jsonData.transactionRef).to.be.not.empty;\r",
+									"    pm.environment.set(\"TransRef\", jsonData.transactionRef);\r",
+									"});\r",
+									" \r",
+									"\r",
+									"pm.test(\"Success message is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Approved by Financial Institution\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"transactionIdentifier is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"transactionIdentifier\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"const moment = require('moment');",
+									"",
+									"pm.environment.set(\"TransRef\", \"Ref\" + moment().format(\"MMDDhhmmss\"));",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJhdWQiOlsiaXN3LWNvbGxlY3Rpb25zIiwiaXN3LXBheW1lbnRnYXRld2F5IiwicGFzc3BvcnQiLCJwcm9qZWN0LXgtbWVyY2hhbnQiLCJ2YXVsdCJdLCJtZXJjaGFudF9jb2RlIjoiTVg2MDcyIiwicmVxdWVzdG9yX2lkIjoiMTIzODA4NTk1MDMiLCJzY29wZSI6WyJwcm9maWxlIl0sImp0aSI6IjVkOTczM2Y5LWMzNDEtNGFjZC04ZjE3LWViYzUyYWE0NjM2MiIsInBheWFibGVfaWQiOiIzMzU5NyIsImNsaWVudF9pZCI6IklLSUFCMjNBNEUyNzU2NjA1QzFBQkMzM0NFM0MyODdFMjcyNjdGNjYwRDYxIn0.ElgBX2KoF9LuUUpeBGzzp8CDAllTHWfgM6pJRgTtPYGJpoZufKlJrmE4QTvZV6MIVaNtK21majTgR4qXJr7CEkPK_4zCIHyN2b8a445vqhLYcbffQvK4EeUn_RzsWTmub2bruG5s4bRS1il5itPR0QQ-trEsbELU7TAHvC4p786RiAQd-K_I0bwtLzIXQN65jlw3eJxxK-BGfca-OMTUo9HGvraebfLB-7h4-vNbPred58gfLBSwK31jaLP19cMRc5Jea28jrlmGNUhHGzjnP7ZanqgC9uuvoepQsa39_DNBonR6xirxKw4aNlNLcKOTn026wyOTHIHUGlDQ3s3AOQ"
+							},
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n     \"amount\": \"10000\",\n     \"bankCode\": \"GTB\",\n     \"surcharge\": \"0\",\n     \"currencyCode\": \"566\",\n     \"merchantTransactionReference\": \"bb12222z2aaz\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://qa.interswitchng.com/collections/api/v1/sdk/ussd/generate",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"collections",
+								"api",
+								"v1",
+								"sdk",
+								"ussd",
+								"generate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Transfer",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJtZXJjaGFudF9jb2RlIjoiTVg2MDcyIiwicmVxdWVzdG9yX2lkIjoiMTIzODA4NTk1MDMiLCJwYXlhYmxlX2lkIjoiMzM1OTciLCJjbGllbnRfZGVzY3JpcHRpb24iOm51bGwsImNsaWVudF9pZCI6IklLSUFCMjNBNEUyNzU2NjA1QzFBQkMzM0NFM0MyODdFMjcyNjdGNjYwRDYxIiwiYXVkIjpbImFyYml0ZXIiLCJjYWVzYXIiLCJoaW1zLXBvcnRsZXQiLCJpc3ctY29sbGVjdGlvbnMiLCJpc3ctY29yZSIsImlzdy1pbnN0aXR1dGlvbiIsImlzdy1wYXltZW50Z2F0ZXdheSIsInBhc3Nwb3J0IiwicHJvamVjdC14LW1lcmNoYW50IiwicmVjdXJyZW50LWJpbGxpbmctYXBpIiwicmVmZXJyYWwtc2VydmljZS1hcGkiLCJ0cmFuc2Zlci1zZXJ2aWNlLWFkbWluIiwidHJhbnNmZXItc2VydmljZS1jb3JlIiwid2FsbGV0Iiwid2VicGF5LXBvcnRsZXQiXSwiY2xpZW50X2F1dGhvcml6YXRpb25fZG9tYWluIjoiTVg2MDcyIiwic2NvcGUiOlsicHJvZmlsZSJdLCJhcGlfcmVzb3VyY2VzIjpbInJpZC1QT1NUL2FwaS92MS9wdXJjaGFzZXMiLCJyaWQtUE9TVC9hcGkvdjEvcHVyY2hhc2VzLyoqIiwicmlkLVBVVC9hcGkvdjEvcHVyY2hhc2VzIiwicmlkLVBVVC9hcGkvdjEvcHVyY2hhc2VzLyoqIiwicmlkLUdFVC9hcGkvdjEvcHVyY2hhc2VzIiwicmlkLUdFVC9hcGkvdjEvcHVyY2hhc2VzLyoqIiwicmlkLURFTEVURS9hcGkvdjEvcHVyY2hhc2VzIiwicmlkLURFTEVURS9hcGkvdjEvcHVyY2hhc2VzLyoqIiwicmlkLVBPU1QvYXBpL3YyL3B1cmNoYXNlcyIsInJpZC1QT1NUL2FwaS92Mi9wdXJjaGFzZXMvKioiLCJyaWQtUFVUL2FwaS92Mi9wdXJjaGFzZXMiLCJyaWQtUFVUL2FwaS92Mi9wdXJjaGFzZXMvKioiLCJyaWQtR0VUL2FwaS92Mi9wdXJjaGFzZXMiLCJyaWQtR0VUL2FwaS92Mi9wdXJjaGFzZXMvKioiLCJyaWQtREVMRVRFL2FwaS92Mi9wdXJjaGFzZXMiLCJyaWQtREVMRVRFL2FwaS92Mi9wdXJjaGFzZXMvKioiLCJyaWQtUE9TVC9hcGkvdjMvcHVyY2hhc2VzIiwicmlkLVBPU1QvYXBpL3YzL3B1cmNoYXNlcy8qKiIsInJpZC1QVVQvYXBpL3YzL3B1cmNoYXNlcyIsInJpZC1QVVQvYXBpL3YzL3B1cmNoYXNlcy8qKiIsInJpZC1HRVQvYXBpL3YzL3B1cmNoYXNlcyIsInJpZC1HRVQvYXBpL3YzL3B1cmNoYXNlcy8qKiIsInJpZC1ERUxFVEUvYXBpL3YzL3B1cmNoYXNlcyIsInJpZC1ERUxFVEUvYXBpL3YzL3B1cmNoYXNlcy8qKiJdLCJleHAiOjMxODE0OTY1MzIsImNsaWVudF9uYW1lIjoiUjdqSmhyRWd5TCIsImNsaWVudF9sb2dvIjpudWxsLCJqdGkiOiI0OWNiNjg1Yi1hMmZkLTRkMDktOGUyYy1mMDJlMjQ4YWNlYzAifQ.XWEJ-HSYXzXpZF63Ryn4m8JfWbuQSdmiH7wg-BoxYSTiYOT5C-PaoYIoP4SWx-MnEnTJyvDiuZHSUtEdnK5GBmYEpCnRWkdRMmD2gIGFk0cFOp716wCt398PnRyu80rMWv0xV69BsSV6wyxg-Q2rChwr4nMmttxjwqH8IHaG7ES4DXSBhFd-aui8GDVs4cek1ly54GL--NKtpIrrLj7CdWY4_5hjTTPjFSWelQ1sO_kuJAQof932WMybOKwOfZcmirPZ6jU2L8UZdXusxMQUJ3e6is2JVZ3ljM_dOGA98ERsne6qNw-yahh5bFxv1joRrPR9XgGjzZMLqZJ1Qn4zGQ"
+							},
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"accountName\": \"kay\",\r\n    \"merchantCode\": \"MX6072\"\r\n}"
+						},
+						"url": {
+							"raw": "https://qa.interswitchng.com/paymentgateway/api/v1/payable/virtualaccount",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"paymentgateway",
+								"api",
+								"v1",
+								"payable",
+								"virtualaccount"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Transfer (Virtual Account)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJtZXJjaGFudF9jb2RlIjoiTVg2MDcyIiwicmVxdWVzdG9yX2lkIjoiMTIzODA4NTk1MDMiLCJwYXlhYmxlX2lkIjoiMzM1OTciLCJjbGllbnRfZGVzY3JpcHRpb24iOm51bGwsImNsaWVudF9pZCI6IklLSUFCMjNBNEUyNzU2NjA1QzFBQkMzM0NFM0MyODdFMjcyNjdGNjYwRDYxIiwiYXVkIjpbImFyYml0ZXIiLCJjYWVzYXIiLCJoaW1zLXBvcnRsZXQiLCJpc3ctY29sbGVjdGlvbnMiLCJpc3ctY29yZSIsImlzdy1pbnN0aXR1dGlvbiIsImlzdy1wYXltZW50Z2F0ZXdheSIsInBhc3Nwb3J0IiwicHJvamVjdC14LW1lcmNoYW50IiwicmVjdXJyZW50LWJpbGxpbmctYXBpIiwicmVmZXJyYWwtc2VydmljZS1hcGkiLCJ0cmFuc2Zlci1zZXJ2aWNlLWFkbWluIiwidHJhbnNmZXItc2VydmljZS1jb3JlIiwid2FsbGV0Iiwid2VicGF5LXBvcnRsZXQiXSwiY2xpZW50X2F1dGhvcml6YXRpb25fZG9tYWluIjoiTVg2MDcyIiwic2NvcGUiOlsicHJvZmlsZSJdLCJhcGlfcmVzb3VyY2VzIjpbInJpZC1QT1NUL2FwaS92MS9wdXJjaGFzZXMiLCJyaWQtUE9TVC9hcGkvdjEvcHVyY2hhc2VzLyoqIiwicmlkLVBVVC9hcGkvdjEvcHVyY2hhc2VzIiwicmlkLVBVVC9hcGkvdjEvcHVyY2hhc2VzLyoqIiwicmlkLUdFVC9hcGkvdjEvcHVyY2hhc2VzIiwicmlkLUdFVC9hcGkvdjEvcHVyY2hhc2VzLyoqIiwicmlkLURFTEVURS9hcGkvdjEvcHVyY2hhc2VzIiwicmlkLURFTEVURS9hcGkvdjEvcHVyY2hhc2VzLyoqIiwicmlkLVBPU1QvYXBpL3YyL3B1cmNoYXNlcyIsInJpZC1QT1NUL2FwaS92Mi9wdXJjaGFzZXMvKioiLCJyaWQtUFVUL2FwaS92Mi9wdXJjaGFzZXMiLCJyaWQtUFVUL2FwaS92Mi9wdXJjaGFzZXMvKioiLCJyaWQtR0VUL2FwaS92Mi9wdXJjaGFzZXMiLCJyaWQtR0VUL2FwaS92Mi9wdXJjaGFzZXMvKioiLCJyaWQtREVMRVRFL2FwaS92Mi9wdXJjaGFzZXMiLCJyaWQtREVMRVRFL2FwaS92Mi9wdXJjaGFzZXMvKioiLCJyaWQtUE9TVC9hcGkvdjMvcHVyY2hhc2VzIiwicmlkLVBPU1QvYXBpL3YzL3B1cmNoYXNlcy8qKiIsInJpZC1QVVQvYXBpL3YzL3B1cmNoYXNlcyIsInJpZC1QVVQvYXBpL3YzL3B1cmNoYXNlcy8qKiIsInJpZC1HRVQvYXBpL3YzL3B1cmNoYXNlcyIsInJpZC1HRVQvYXBpL3YzL3B1cmNoYXNlcy8qKiIsInJpZC1ERUxFVEUvYXBpL3YzL3B1cmNoYXNlcyIsInJpZC1ERUxFVEUvYXBpL3YzL3B1cmNoYXNlcy8qKiJdLCJleHAiOjMxODE0OTY1MzIsImNsaWVudF9uYW1lIjoiUjdqSmhyRWd5TCIsImNsaWVudF9sb2dvIjpudWxsLCJqdGkiOiI0OWNiNjg1Yi1hMmZkLTRkMDktOGUyYy1mMDJlMjQ4YWNlYzAifQ.XWEJ-HSYXzXpZF63Ryn4m8JfWbuQSdmiH7wg-BoxYSTiYOT5C-PaoYIoP4SWx-MnEnTJyvDiuZHSUtEdnK5GBmYEpCnRWkdRMmD2gIGFk0cFOp716wCt398PnRyu80rMWv0xV69BsSV6wyxg-Q2rChwr4nMmttxjwqH8IHaG7ES4DXSBhFd-aui8GDVs4cek1ly54GL--NKtpIrrLj7CdWY4_5hjTTPjFSWelQ1sO_kuJAQof932WMybOKwOfZcmirPZ6jU2L8UZdXusxMQUJ3e6is2JVZ3ljM_dOGA98ERsne6qNw-yahh5bFxv1joRrPR9XgGjzZMLqZJ1Qn4zGQ",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n     \"merchantCode\": \"MX6072\",\r\n     \"payableCode\": \"9405967\",\r\n     \"currencyCode\": \"566\",\r\n     \"amount\": \"60000\",\r\n     \"accountName\": \"This transaction\",\r\n     \"transactionReference\": \"123456xxx\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://qa.interswitchng.com/paymentgateway/api/v1/virtualaccounts/transaction",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"paymentgateway",
+								"api",
+								"v1",
+								"virtualaccounts",
+								"transaction"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ConfirmStatus",
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {}
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://qa.interswitchng.com/collections/api/v1/gettransaction.json?merchantcode=MX6072&transactionreference=192347867d89s89089f8u392&amount=10000",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"collections",
+								"api",
+								"v1",
+								"gettransaction.json"
+							],
+							"query": [
+								{
+									"key": "merchantcode",
+									"value": "MX6072"
+								},
+								{
+									"key": "transactionreference",
+									"value": "192347867d89s89089f8u392"
+								},
+								{
+									"key": "amount",
+									"value": "10000"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ConfirmStatus Copy",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJSUzI1NiJ9.eyJhdWQiOlsiYXBpLWdhdGV3YXkiLCJhcmJpdGVyIiwiY2Flc2FyIiwiaGltcy1wb3J0bGV0IiwiaXN3LWNvbGxlY3Rpb25zIiwiaXN3LWNvcmUiLCJpc3ctaW5zdGl0dXRpb24iLCJpc3ctbGVuZGluZy1zZXJ2aWNlIiwiaXN3LXBhcGUiLCJpc3ctcGFwcnMiLCJpc3ctcGFwc3MiLCJpc3ctcGF5bWVudGdhdGV3YXkiLCJpc3ctcG9zdC1vZmZpY2UiLCJreWMtc2VydmljZSIsInBhc3Nwb3J0IiwicG9zdGlsaW9uLWFwaSIsInByb2plY3QteC1jb25zdW1lciIsInByb2plY3QteC1tZXJjaGFudCIsInF0LXNlcnZpY2UiLCJxdWlja3RlbGxlci1ldGxyLXJlcXVlcnkiLCJyZWN1cnJlbnQtYmlsbGluZy1hcGkiLCJ0cmFuc2Zlci1zZXJ2aWNlLWFkbWluIiwidHJhbnNmZXItc2VydmljZS1jb3JlIiwidmF1bHQiLCJ2b3VjaGVyLWFwaSIsIndhbGxldCIsIndlYnBheS1wb3J0bGV0Il0sIm1lcmNoYW50X2NvZGUiOiJNWDIxNjk2Iiwic2NvcGUiOlsiY2xpZW50cyIsInByb2ZpbGUiXSwiZXhwIjoxNjkyNjYwNTAzLCJjbGllbnRfbmFtZSI6IjFsbEpBV3NManNGOXZWR00wV21oODVnNiszMktEZnJaR0h0bVBlQ1g3bDg9X01YMjE2OTYiLCJqdGkiOiIxYzRiYmQ2NS1mMTRhLTQ3OTUtODVjMS01ODU1MWE2MDY5ZTYiLCJwYXlhYmxlX2lkIjoiMzg0MDMiLCJjbGllbnRfaWQiOiJJS0lBM0I4Mjc5NTFFQTNFQzJFMTkzQzUxREExRDIyOTg4RjA1NUZEMjdERSJ9.gOnnKRQQaNy0JJKLI2bwDyQFnCyGzglFLsJAJgqeb8xLfONIwzhi_x_4iBjjrE824AI42T8b4QFa1ANG9KtOH-7OciTRc5c_JJCNK8Hliuexm_fWnBwo4MCY2gPeurIJFZSaS80fFcP6nY9tmvw7dxCR5s1c784Q2XoLd9viajrZVTrlaZeTB1hv43X2UU4W8sbQI3i80kW1L-_ZYgwRiq-7eL1AVmvPELufHldWtpmXSHQ8E0IkJYF5dWP8ORHkPFFguvCawZ_2IZyDBEl2RcgQjaX7Vpiq40C0Sui0MCC9_OUkESYdcGJvzMNNEy_c6ERU0_VeElno5ZJKlJvCfg",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://qa.interswitchng.com/collections/api/v1/gettransaction.json?merchantCode=MX6072&transactionReference=dufzdimkfjherty&amount=40000",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"collections",
+								"api",
+								"v1",
+								"gettransaction.json"
+							],
+							"query": [
+								{
+									"key": "merchantCode",
+									"value": "MX6072"
+								},
+								{
+									"key": "transactionReference",
+									"value": "dufzdimkfjherty"
+								},
+								{
+									"key": "amount",
+									"value": "40000"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ConfirmStatus Copy 2",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJSUzI1NiJ9.eyJhdWQiOlsiYXBpLWdhdGV3YXkiLCJhcmJpdGVyIiwiY2Flc2FyIiwiaGltcy1wb3J0bGV0IiwiaXN3LWNvbGxlY3Rpb25zIiwiaXN3LWNvcmUiLCJpc3ctaW5zdGl0dXRpb24iLCJpc3ctbGVuZGluZy1zZXJ2aWNlIiwiaXN3LXBhcGUiLCJpc3ctcGFwcnMiLCJpc3ctcGFwc3MiLCJpc3ctcGF5bWVudGdhdGV3YXkiLCJpc3ctcG9zdC1vZmZpY2UiLCJreWMtc2VydmljZSIsInBhc3Nwb3J0IiwicG9zdGlsaW9uLWFwaSIsInByb2plY3QteC1jb25zdW1lciIsInByb2plY3QteC1tZXJjaGFudCIsInF0LXNlcnZpY2UiLCJxdWlja3RlbGxlci1ldGxyLXJlcXVlcnkiLCJyZWN1cnJlbnQtYmlsbGluZy1hcGkiLCJ0cmFuc2Zlci1zZXJ2aWNlLWFkbWluIiwidHJhbnNmZXItc2VydmljZS1jb3JlIiwidmF1bHQiLCJ2b3VjaGVyLWFwaSIsIndhbGxldCIsIndlYnBheS1wb3J0bGV0Il0sIm1lcmNoYW50X2NvZGUiOiJNWDIxNjk2Iiwic2NvcGUiOlsiY2xpZW50cyIsInByb2ZpbGUiXSwiZXhwIjoxNjkyNjYwNTAzLCJjbGllbnRfbmFtZSI6IjFsbEpBV3NManNGOXZWR00wV21oODVnNiszMktEZnJaR0h0bVBlQ1g3bDg9X01YMjE2OTYiLCJqdGkiOiIxYzRiYmQ2NS1mMTRhLTQ3OTUtODVjMS01ODU1MWE2MDY5ZTYiLCJwYXlhYmxlX2lkIjoiMzg0MDMiLCJjbGllbnRfaWQiOiJJS0lBM0I4Mjc5NTFFQTNFQzJFMTkzQzUxREExRDIyOTg4RjA1NUZEMjdERSJ9.gOnnKRQQaNy0JJKLI2bwDyQFnCyGzglFLsJAJgqeb8xLfONIwzhi_x_4iBjjrE824AI42T8b4QFa1ANG9KtOH-7OciTRc5c_JJCNK8Hliuexm_fWnBwo4MCY2gPeurIJFZSaS80fFcP6nY9tmvw7dxCR5s1c784Q2XoLd9viajrZVTrlaZeTB1hv43X2UU4W8sbQI3i80kW1L-_ZYgwRiq-7eL1AVmvPELufHldWtpmXSHQ8E0IkJYF5dWP8ORHkPFFguvCawZ_2IZyDBEl2RcgQjaX7Vpiq40C0Sui0MCC9_OUkESYdcGJvzMNNEy_c6ERU0_VeElno5ZJKlJvCfg",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://qa.interswitchng.com/collections/api/v1/gettransaction.json?merchantCode=MX6072&transactionReference=dufzdimkfjherty&amount=40000",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"collections",
+								"api",
+								"v1",
+								"gettransaction.json"
+							],
+							"query": [
+								{
+									"key": "merchantCode",
+									"value": "MX6072"
+								},
+								{
+									"key": "transactionReference",
+									"value": "dufzdimkfjherty"
+								},
+								{
+									"key": "amount",
+									"value": "40000"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Dual Messaging",
+			"item": [
+				{
+					"name": "Authorize",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Retrieved Reference Number from response\", function () {\r",
+									"    pm.response.to.be.json;\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData).to.have.a.property('transactionRef');\r",
+									"    pm.expect(jsonData.transactionRef).to.be.not.empty;\r",
+									"    pm.environment.set(\"TransRef\", jsonData.transactionRef);\r",
+									"});\r",
+									" \r",
+									"\r",
+									"pm.test(\"Success message is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Approved by Financial Institution\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"transactionIdentifier is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"transactionIdentifier\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"const moment = require('moment');",
+									"",
+									"pm.environment.set(\"TransRef\", \"Ref\" + moment().format(\"MMDDhhmmss\"));",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"connection": true
+						}
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{Access_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"customerId\": \"test@gmail.com\",\n    \"amount\": \"600.00\",\n    \"transactionRef\": \"asdfasdfasdf\",\n    \"transactionMode\": \"AUTH\",\n    \"currency\": \"NGN\",\n    \"authData\": \"UXkWjeEhriu0Sn0TkwD7avRNpbwd8b1GFBp3pF4AqWE+xh7g0NslORTk8Tj6N1Ujug7UkuVKtDbjedEJadvHQht8D37RJqaljE1J1BWkbftfHhETMnLmAhthr6jFnrVXKGNRRCEaDxqj+ssw5Yh4zInVQGAAc2R5l/nSgBiMP+4wThanlJyB+xPL8F7smByidJZy0FpuEEDBzjxdqXfVyEwLzYJH9zIFSCxeogINtx4W4UVWm7z/ObCom+oJXT2jmRhx3xrFmTFvL2HJV1Gwzcu1dAIzq2arGfc+z+9gDzWEo3tzRuH/mSE739c5bC4dxRpaKHIeokNVtOUxZpCBcA==\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://qa.interswitchng.com/collections/api/v3/purchases",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"collections",
+								"api",
+								"v3",
+								"purchases"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "OTP Validation Request",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);",
+									"postman.setEnvironmentVariable(\"token\", jsonData.token);",
+									"postman.setEnvironmentVariable(\"tokenExpiryDate\", jsonData.tokenExpiryDate);",
+									"postman.setEnvironmentVariable(\"transactionRef\", jsonData.transactionRef);"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"//Enter OTP here",
+									"var otp = \"123456\";",
+									"",
+									"var authdata = \"isUiJsifLkKdWU9zYzYlJ5ReqKpE3ZeuDy+99UqNeFfGgUANoFR9OrCYJril06jG6pGlHrhTPuWcOvBOZ0nXIgHfPTutL6ZXLCQM6iK3moNd2h/B/2giWqLJVgKF7TvDj5oDT+35aSlUhKNr2Xfhve6Y7/QX61Z/bxrpZ3/EXyiC2Fa6dKVAJU9zXwLUbm8EFZKO13nvaNb/GtZwjXSU3BvlQ7aQlnnOABl0YSVidXqNTCHSGkmRJtljP5lJHV+xFFVyc3dYumGs9OfbMxGR1+BME+yMU6LICQ8daFAgkw2g2uy6/lDWemeZHQ4QBAnVnE1L7IjZZz3md08gG0VLxA==\";",
+									"",
+									"",
+									"",
+									"",
+									"function guid() {",
+									"    function s4() {",
+									"        return Math.floor((1 + Math.random()) * 0x10000)",
+									"            .toString(16)",
+									"            .substring(1);",
+									"    }",
+									"    return s4() + s4() + s4() + s4() +",
+									"        s4() + s4() + s4() + s4();",
+									"}",
+									"",
+									"function timestamp() {",
+									"    return Date.now() / 1000 | 0;",
+									"}",
+									"'use strict';",
+									"var Sha1 = {};",
+									"",
+									"/**",
+									"* Generates SHA-1 hash of string.",
+									"*",
+									"* @param {string} msg - (Unicode) string to be hashed.",
+									"* @returns {string} Hash of msg as hex character string.",
+									"*/",
+									"Sha1.hash = function (msg) {",
+									"    // convert string to UTF-8, as SHA only deals with byte-streams",
+									"    msg = msg.utf8Encode();",
+									"    // constants [§4.2.1]",
+									"    var K = [0x5a827999, 0x6ed9eba1, 0x8f1bbcdc, 0xca62c1d6];",
+									"    // PREPROCESSING",
+									"    msg += String.fromCharCode(0x80); // add trailing '1' bit (+ 0's padding) to string [§5.1.1]",
+									"    // convert string msg into 512-bit/16-integer blocks arrays of ints [§5.2.1]",
+									"    var l = msg.length / 4 + 2; // length (in 32-bit integers) of msg + ‘1’ + appended length",
+									"    var N = Math.ceil(l / 16); // number of 16-integer-blocks required to hold 'l' ints",
+									"    var M = new Array(N);",
+									"    for (var i = 0; i < N; i++) {",
+									"        M[i] = new Array(16);",
+									"        for (var j = 0; j < 16; j++) { // encode 4 chars per integer, big-endian encoding",
+									"            M[i][j] = (msg.charCodeAt(i * 64 + j * 4) << 24) | (msg.charCodeAt(i * 64 + j * 4 + 1) << 16) |",
+									"                (msg.charCodeAt(i * 64 + j * 4 + 2) << 8) | (msg.charCodeAt(i * 64 + j * 4 + 3));",
+									"        } // note running off the end of msg is ok 'cos bitwise ops on NaN return 0",
+									"    }",
+									"    // add length (in bits) into final pair of 32-bit integers (big-endian) [§5.1.1]",
+									"    // note: most significant word would be (len-1)*8 >>> 32, but since JS converts",
+									"    // bitwise-op args to 32 bits, we need to simulate this by arithmetic operators",
+									"    M[N - 1][14] = ((msg.length - 1) * 8) / Math.pow(2, 32); M[N - 1][14] = Math.floor(M[N - 1][14]);",
+									"    M[N - 1][15] = ((msg.length - 1) * 8) & 0xffffffff;",
+									"    // set initial hash value [§5.3.1]",
+									"    var H0 = 0x67452301;",
+									"    var H1 = 0xefcdab89;",
+									"    var H2 = 0x98badcfe;",
+									"    var H3 = 0x10325476;",
+									"    var H4 = 0xc3d2e1f0;",
+									"    // HASH COMPUTATION [§6.1.2]",
+									"    var W = new Array(80); var a, b, c, d, e;",
+									"    for (var i = 0; i < N; i++) {",
+									"        // 1 - prepare message schedule 'W'",
+									"        for (var t = 0; t < 16; t++) W[t] = M[i][t];",
+									"        for (var t = 16; t < 80; t++) W[t] = Sha1.ROTL(W[t - 3] ^ W[t - 8] ^ W[t - 14] ^ W[t - 16], 1);",
+									"        // 2 - initialise five working variables a, b, c, d, e with previous hash value",
+									"        a = H0; b = H1; c = H2; d = H3; e = H4;",
+									"        // 3 - main loop",
+									"        for (var t = 0; t < 80; t++) {",
+									"            var s = Math.floor(t / 20); // seq for blocks of 'f' functions and 'K' constants",
+									"            var T = (Sha1.ROTL(a, 5) + Sha1.f(s, b, c, d) + e + K[s] + W[t]) & 0xffffffff;",
+									"            e = d;",
+									"            d = c;",
+									"            c = Sha1.ROTL(b, 30);",
+									"            b = a;",
+									"            a = T;",
+									"        }",
+									"        // 4 - compute the new intermediate hash value (note 'addition modulo 2^32')",
+									"        H0 = (H0 + a) & 0xffffffff;",
+									"        H1 = (H1 + b) & 0xffffffff;",
+									"        H2 = (H2 + c) & 0xffffffff;",
+									"        H3 = (H3 + d) & 0xffffffff;",
+									"        H4 = (H4 + e) & 0xffffffff;",
+									"    }",
+									"    return Sha1.toHexStr(H0) + Sha1.toHexStr(H1) + Sha1.toHexStr(H2) +",
+									"        Sha1.toHexStr(H3) + Sha1.toHexStr(H4);",
+									"};",
+									"",
+									"/**",
+									"* Function 'f' [§4.1.1].",
+									"* @private",
+									"*/",
+									"Sha1.f = function (s, x, y, z) {",
+									"    switch (s) {",
+									"        case 0: return (x & y) ^ (~x & z); // Ch()",
+									"        case 1: return x ^ y ^ z; // Parity()",
+									"        case 2: return (x & y) ^ (x & z) ^ (y & z); // Maj()",
+									"        case 3: return x ^ y ^ z; // Parity()",
+									"    }",
+									"};",
+									"/**",
+									"* Rotates left (circular left shift) value x by n positions [§3.2.5].",
+									"* @private",
+									"*/",
+									"Sha1.ROTL = function (x, n) {",
+									"    return (x << n) | (x >>> (32 - n));",
+									"};",
+									"",
+									"/**",
+									"* Hexadecimal representation of a number.",
+									"* @private",
+									"*/",
+									"Sha1.toHexStr = function (n) {",
+									"    // note can't use toString(16) as it is implementation-dependant,",
+									"    // and in IE returns signed numbers when used on full words",
+									"    var s = '', v;",
+									"    for (var i = 7; i >= 0; i--) { v = (n >>> (i * 4)) & 0xf; s += v.toString(16); }",
+									"    return s;",
+									"};",
+									"",
+									"/ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - /",
+									"",
+									"/** Extend String object with method to encode multi-byte string to utf8",
+									" - monsur.hossa.in/2012/07/20/utf-8-in-javascript.html **/",
+									"if (typeof String.prototype.utf8Encode == 'undefined') {",
+									"    String.prototype.utf8Encode = function () {",
+									"        return unescape(encodeURIComponent(this));",
+									"    };",
+									"}",
+									"/** Extend String object with method to decode utf8 string to multi-byte **/",
+									"if (typeof String.prototype.utf8Decode == 'undefined') {",
+									"    String.prototype.utf8Decode = function () {",
+									"        try {",
+									"            return decodeURIComponent(escape(this));",
+									"        } catch (e) {",
+									"            return this; // invalid UTF-8? return as-is",
+									"        }",
+									"    };",
+									"}",
+									"",
+									"/ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - /",
+									"if (typeof module != 'undefined' && module.exports) module.exports = Sha1; // CommonJs export",
+									"function hexToBase64(str) {",
+									"    return btoa(String.fromCharCode.apply(null,",
+									"        str.replace(/\\r|\\n/g, \"\").replace(/([\\da-fA-F]{2}) ?/g, \"0x$1 \").replace(/ +$/, \"\").split(\" \"))",
+									"    );",
+									"}",
+									"function b64EncodeUnicode(str) {",
+									"    return btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, function (match, p1) {",
+									"        return String.fromCharCode('0x' + p1);",
+									"    }));",
+									"}",
+									"",
+									"",
+									"",
+									"var httpMethod = request.method;",
+									"var host = postman.getEnvironmentVariable(\"host\");",
+									"var url = request.url;",
+									"// url = url.replace(\"http://\", \"https://\");",
+									"url = url.replace(\"{{host}}\", host);",
+									"url = encodeURIComponent(url);",
+									"var timestamp = timestamp();",
+									"var nonce = guid();",
+									"var clientId = postman.getEnvironmentVariable(\"clientId\");",
+									"var authorization = \"InterswitchAuth\" + \" \" + b64EncodeUnicode(clientId);",
+									"var clientSecret = postman.getEnvironmentVariable(\"secretKey\");",
+									"var amount = postman.getEnvironmentVariable(\"amount\");",
+									"",
+									"",
+									"",
+									"postman.setEnvironmentVariable(\"Timestamp\", timestamp);",
+									"var signatureCipher = httpMethod + \"&\" + url + \"&\" + timestamp + \"&\" + nonce + \"&\" + clientId + \"&\" + clientSecret + \"&\" + otp + \"&\" + authdata;",
+									"",
+									"postman.setEnvironmentVariable(\"Signature\", hexToBase64(Sha1.hash(signatureCipher)));",
+									"",
+									"postman.setEnvironmentVariable(\"Nonce\", nonce);",
+									"",
+									"postman.setEnvironmentVariable(\"base\", signatureCipher);",
+									"",
+									"//postman.setEnvironmentVariable(\"Authorization\", authorization);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{Access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"paymentId\":\"3613487\",\r\n  \"authData\":\r\n  \"G3cf/VTtAHCdHZNxc5GXWRI8z5P0goL2amXWDVFgb6D3XK/QMtZW90TYdl5zffDCNpiZThJzk0+eEU/Y/aYS6fyIOpQZGFrOr8hmvx5869sl2kr5u8qjnM7q5b4ZnTqdKDLtNxr3Qr7anj6YLpox1FOsiyT26mktXL+7SFOaZ15NMtne1z4xrj4R2SndowI/Znsapo7Gfzvp+L7XJyQ8kLYYRk3INjvmRPPQoJg1R0Nnh6EQE3ldIdwylB7GKtr6a71N/yCd4ZtyIcqq1ZNzdWcZyy5eEBAlDIxuECdBqH6hRq2/RbkfARqidNN4Kq0WviSRaRYGbiNjl2W9pNcM8g==\",\r\n  \"otp\":\"123456\"               \r\n}"
+						},
+						"url": {
+							"raw": "https://qa.interswitchng.com/api/v3/purchases/otps/auths",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"api",
+								"v3",
+								"purchases",
+								"otps",
+								"auths"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Capture",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Retrieved Reference Number from response\", function () {\r",
+									"    pm.response.to.be.json;\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData).to.have.a.property('transactionRef');\r",
+									"    pm.expect(jsonData.transactionRef).to.be.not.empty;\r",
+									"    pm.environment.set(\"TransRef\", jsonData.transactionRef);\r",
+									"});\r",
+									" \r",
+									"\r",
+									"pm.test(\"Success message is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Approved by Financial Institution\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"transactionIdentifier is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"transactionIdentifier\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"const moment = require('moment');",
+									"",
+									"pm.environment.set(\"TransRef\", \"Ref\" + moment().format(\"MMDDhhmmss\"));",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{Access_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"transactionRef\": \"AVAh84423ew\",\n    \"requestRef\": \"aarj34563e\",\n    \"amount\": 30.50\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://qa.interswitchng.com/api/v3/purchases/capture",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"api",
+								"v3",
+								"purchases",
+								"capture"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Visa Flow",
+			"item": [
+				{
+					"name": "Authorize and Capture - VISA",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Retrieved Reference Number from response\", function () {\r",
+									"    pm.response.to.be.json;\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData).to.have.a.property('transactionRef');\r",
+									"    pm.expect(jsonData.transactionRef).to.be.not.empty;\r",
+									"    pm.environment.set(\"TransRef\", jsonData.transactionRef);\r",
+									"});\r",
+									" \r",
+									"\r",
+									"pm.test(\"Success message is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Approved by Financial Institution\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"transactionIdentifier is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"transactionIdentifier\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									"var template = `\r",
+									"<style type=\"text/css\">\r",
+									"    .tftable {font-size:14px;color:#333333;width:100%;border-width: 1px;border-color: #87ceeb;border-collapse: collapse;}\r",
+									"    .tftable th {font-size:18px;background-color:#87ceeb;border-width: 1px;padding: 8px;border-style: solid;border-color: #87ceeb;text-align:left;}\r",
+									"    .tftable tr {background-color:#ffffff;}\r",
+									"    .tftable td {font-size:14px;border-width: 1px;padding: 8px;border-style: solid;border-color: #87ceeb;}\r",
+									"    .tftable tr:hover {background-color:#e0ffff;}\r",
+									"</style>\r",
+									"\r",
+									"<table class=\"tftable\" border=\"1\">\r",
+									"    <tr>\r",
+									"        <th>Transaction Ref</th>\r",
+									"        <th>Payment ID</th>\r",
+									"        <th>Amount</th>\r",
+									"        <th>Response Code</th>\r",
+									"        <th>Transaction ID</th>\r",
+									"        <th>JWT</th>\r",
+									"        <th>MD</th>\r",
+									"        <th>ACS URL</th>\r",
+									"        <th>Term URL</th>\r",
+									"        <th>ECI Flag</th>\r",
+									"    </tr>\r",
+									"    \r",
+									"    <tr>\r",
+									"        <td>{{response.transactionRef}}</td>\r",
+									"        <td>{{response.paymentId}}</td>\r",
+									"        <td>{{response.amount}}</td>\r",
+									"        <td>{{response.responseCode}}</td>\r",
+									"        <td>{{response.transactionId}}</td>\r",
+									"        <td>{{response.jwt}}</td>\r",
+									"        <td>{{response.MD}}</td>\r",
+									"        <td>{{response.ACSUrl}}</td>\r",
+									"        <td>{{response.TermUrl}}</td>\r",
+									"        <td>{{response.eciFlag}}</td>\r",
+									"    </tr>\r",
+									"</table>\r",
+									"`;\r",
+									"\r",
+									"function constructVisualizerPayload() {\r",
+									"    return { response: pm.response.json() }\r",
+									"}\r",
+									"\r",
+									"pm.visualizer.set(template, constructVisualizerPayload());"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"const moment = require('moment');",
+									"",
+									"pm.environment.set(\"TransRef\", \"Ref\" + moment().format(\"MMDDhhmmss\"));",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"connection": true
+						}
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{Access_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"customerId\": \"ibro007@gmail.com\",\n    \"amount\": \"30.50\",\n    \"transactionRef\": \"{{$randomBankAccountIban}}\",\n    \"currency\": \"NGN\",\n    \"authData\": \"CHAd30bRaSTJwKsY+v+KCgqKI1VcH2g73ZpafCRan4VbLmc8VtywAtUeljk29Uyru7adZHt6mxddHKBxXCYkYnkINml2Nv4t46IkvaoFPZ0DwzI66h3X9TWn5a4Ang7sDrWXZ/vuNbRXqlD8/RAdsFN9fOkz4BJMdJJrBYXkoLe+cMVkscnSeNETVolc7pdwY4vUmXPUZFKjnKPVH6OTc9YacVbULu1LhTIloZT92BofN9bOpT0ldDowUW7Ejddyl49mS1wvkyma4yOpYVY1nOzmPKHrUH/YBFUAx3y4umCBHbjRyQAVTskXUec7Nc5eV+Ob5d+tXFThRjI2HhSaCw==\",\n    \"callbackUrl\": \"https://qa.interswitchng.com/collections/api/v1/pay/cardinalCallBack\",\n    \"deviceInformation\": {\n        \"httpBrowserLanguage\": \"en-GB\",\n        \"httpBrowserJavaEnabled\": true,\n        \"httpBrowserJavaScriptEnabled\": true,\n        \"httpBrowserColorDepth\": 24,\n        \"httpBrowserScreenHeight\": 1203,\n        \"httpBrowserScreenWidth\": 2138,\n        \"httpBrowserTimeDifference\": -60,\n         \"userAgentBrowserValue\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/105.0.0.0 Safari/537.36\",\n    \"deviceChannel\" : \"Browser\"\n    }\n\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://qa.interswitchng.com/api/v3/purchases",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"api",
+								"v3",
+								"purchases"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Authorize and Capture - VISA Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Retrieved Reference Number from response\", function () {\r",
+									"    pm.response.to.be.json;\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData).to.have.a.property('transactionRef');\r",
+									"    pm.expect(jsonData.transactionRef).to.be.not.empty;\r",
+									"    pm.environment.set(\"TransRef\", jsonData.transactionRef);\r",
+									"});\r",
+									" \r",
+									"\r",
+									"pm.test(\"Success message is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Approved by Financial Institution\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"transactionIdentifier is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"transactionIdentifier\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"const moment = require('moment');",
+									"",
+									"pm.environment.set(\"TransRef\", \"Ref\" + moment().format(\"MMDDhhmmss\"));",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"connection": true
+						}
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{Access_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"customerId\": \"49c5f4c9-5d38-4ebb-b846-855dadcf6b71\",\n    \"amount\": \"255\",\n    \"transactionRef\": \"SLG100124917d1493394\",\n    \"currency\": \"NGN\",\n    \"authData\": \"CHAd30bRaSTJwKsY+v+KCgqKI1VcH2g73ZpafCRan4VbLmc8VtywAtUeljk29Uyru7adZHt6mxddHKBxXCYkYnkINml2Nv4t46IkvaoFPZ0DwzI66h3X9TWn5a4Ang7sDrWXZ/vuNbRXqlD8/RAdsFN9fOkz4BJMdJJrBYXkoLe+cMVkscnSeNETVolc7pdwY4vUmXPUZFKjnKPVH6OTc9YacVbULu1LhTIloZT92BofN9bOpT0ldDowUW7Ejddyl49mS1wvkyma4yOpYVY1nOzmPKHrUH/YBFUAx3y4umCBHbjRyQAVTskXUec7Nc5eV+Ob5d+tXFThRjI2HhSaCw==\",\n    \n    \"callbackUrl\": \"https://qa.interswitchng.com/collections/api/v1/pay/cardinalCallBack\",\n    \n    \n\n    \"deviceInformation\": {\n        \"HttpBrowserLanguage\": \"en-US\",\n        \"HttpBrowserJavaEnabled\": true,\n        \"HttpBrowserJavaScriptEnabled\": true,\n        \"HttpBrowserColorDepth\": 24,\n        \"HttpBrowserScreenHeight\": 633,\n        \"HttpBrowserScreenWidth\": 927,\n        \"HttpBrowserTimeDifference\": -1,\n        \"UserAgentBrowserValue\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36\",\n        \"DeviceChannel\": \"Browser\"\n    }\n\n    \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://qa.interswitchng.com/api/v3/purchases",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"api",
+								"v3",
+								"purchases"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "VISA -> ISW CallBack Copy",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJSUzI1NiJ9.eyJhdWQiOlsiYXBpLWdhdGV3YXkiLCJhcmJpdGVyIiwiY2Flc2FyIiwiaGltcy1wb3J0bGV0IiwiaXN3LWNvbGxlY3Rpb25zIiwiaXN3LWNvcmUiLCJpc3ctaW5zdGl0dXRpb24iLCJpc3ctbGVuZGluZy1zZXJ2aWNlIiwiaXN3LXBhcGUiLCJpc3ctcGFwcnMiLCJpc3ctcGFwc3MiLCJpc3ctcGF5bWVudGdhdGV3YXkiLCJpc3ctcG9zdC1vZmZpY2UiLCJreWMtc2VydmljZSIsInBhc3Nwb3J0IiwicG9zdGlsaW9uLWFwaSIsInByb2plY3QteC1jb25zdW1lciIsInByb2plY3QteC1tZXJjaGFudCIsInF0LXNlcnZpY2UiLCJxdWlja3RlbGxlci1ldGxyLXJlcXVlcnkiLCJyZWN1cnJlbnQtYmlsbGluZy1hcGkiLCJ0cmFuc2Zlci1zZXJ2aWNlLWFkbWluIiwidHJhbnNmZXItc2VydmljZS1jb3JlIiwidmF1bHQiLCJ2b3VjaGVyLWFwaSIsIndhbGxldCIsIndlYnBheS1wb3J0bGV0Il0sIm1lcmNoYW50X2NvZGUiOiJNWDIxNjk2Iiwic2NvcGUiOlsiY2xpZW50cyIsInByb2ZpbGUiXSwiZXhwIjoxNjkxMDAwMzY0LCJjbGllbnRfbmFtZSI6IjFsbEpBV3NManNGOXZWR00wV21oODVnNiszMktEZnJaR0h0bVBlQ1g3bDg9X01YMjE2OTYiLCJqdGkiOiJlMDEzYTcxZS1kZTIyLTQ0NDgtOTA2MS00ZjViNDA5OGQ0MTQiLCJwYXlhYmxlX2lkIjoiMzg0MDMiLCJjbGllbnRfaWQiOiJJS0lBM0I4Mjc5NTFFQTNFQzJFMTkzQzUxREExRDIyOTg4RjA1NUZEMjdERSJ9.M6Pf0eviJJf3Ez50AedlCyU5QeZX6mpWds-FuB39mpzZms8397w2Smry9jhc2LXycQCINc-d1cGLlYV6Bdg2kU183mCwLhov8q7zykL0rRBKsQr6Cn55zEZglYDpLycEv2ngLWOpGiQ43Rq2EQkWtL6uC80y-VC875yAPlPELwSzNELJ4Yj0AjETdluQAKo7IgItUgU6NKEUdyzZtCqE7ZeVPkaPG3GQBhOpvZCxnko-i5TmO9Je_kRSWzEjlsVK3Dc5QhZ7GyrkDE3_uHufRLTaRycARFT-gve0m3ZfmfJ6Lx-VItb5HlDDNrKL9je9R7laAHNl5g5ilEu8JNK9Fw",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9"
+							},
+							{
+								"key": "Accept-Encoding",
+								"value": "gzip, deflate, br"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "en-US,en;q=0.9"
+							},
+							{
+								"key": "Content-Length",
+								"value": "5237"
+							},
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/x-www-form-urlencoded",
+								"type": "text"
+							},
+							{
+								"key": "User-Agent",
+								"value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.61 Safari/537.36"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "MD",
+									"value": "474516303",
+									"type": "text"
+								},
+								{
+									"key": "Response",
+									"value": "eNrVWFmPo8iyfrfk/9Ca8+gzw45h5C6JHYzZsVneALNvZjPYv/7iqt5mTp9R3/t2Syo5MxwZGZER8eXnPNhZH8esFUdTH78dlHgYgjT+lF8//6Y9BDQ8HkHZYoYEHTlZNMHf3g46ZcbDu8L7aD/HUmdHWczEkz8Tgb57NlXVMOhx+Lxq3+N+yNvmDfoD/AM+AF+n60Z9lAXN+HYIoo6W1DcURREEOQBfpoc67iX27RonwVSNB+BjegC+r9On12hYnV7y65uNVKIqHGWroE9nUH36hQma51E6F9TnA/DSOFyDMX6DQXAP4jD2CUL/BKE/QeIAvMsPt5c5qm6n1TYCYuAB+FFyWI+nj5vo8Ybh+AH4NjvEy61t4lVjDe7b+AB8d+4WNG/gX/9W1Zf0YLtvhzGvf3SKfDkF7Q/Au/wwjME4DW/eAfgyOkTB/f5GURRNOXxVG9RrWJiO43Mcn/LP3Rrsu8ohjvI3EFudWj/fV1FV2vb5mNUvV/8qOAAvV4D3fL4drDxt1s36+NNSV82axWwcb38CwDzPf8zIH22fAqvDIACSwKpwHfL0X799rIqvUpO0/6tlTNC0TR4FVf4MxrUylHjM2uunb779zIxtvixBgMkxv6+mfo8gtPn9JQERCFttAj83+kNkv7LL353th+D3IQug1wZ/M/R2MOMkflVE/OlsSp9/+9evtAabp/Ew/l9c+erGjxa+2rsE1RS/KSqEBlnaA+wcXcJa18niGD3mW0kPn7+u+9A8AN98/xLYRxZ/OK0PxXCOJmZpx5bg5qfHOrZxuveni0KEMY8+zOeI6/JeDG/tWvmoWCl9VJV2A5gUQnTMghNIj1FXKlO3G85XDKLhAJ4RTsUI95YCHgcOzrDuvJj3M03qFzz0kGTnZrtLSmpSS4q8T6NKvWsgbRQTj0ZmnMG2m0swqjS/M2oQ3UfgOYcbG9w3GUNZ6nR/0oRZR9MuarjdBYuiuUQL51jEu2fVYoR8XKRLeZYyF+Hs7aZ8nnJFq3MC2bv8yRdlCLmS9X6PuyQRQ2GHSI7mpI/MUU+zveBSziuim2M6QJc3znY63uKxe9GctpuQDY0GsPhnVkweJidoJilaa8oPFAdCXYqbS0F3Xd31cL8nMWm04GOPzZ8//1BVXzIjx4+PTLgYSLLBGHyMrCks4mhUgxUhGPUzE/TXvAmqT2xct5/eE9j/+5N2/v4FxVir4PucaesVTqP4359On5UVr9pV37I/a1ne/vsT8/lsHYC/7/O+MRP3Y56sfbXipSJJ3KlgGGoJUmqWaCqVjpSmRWjgL4OtUgoFCozVCZYUIqzB0cx8phTBW5gndaRT9UJTnk1Vl/XkFQOcmdljL4YhcbOpB0J1V0x0Fql3mcwtF9Zzj2XgYFnIqffQgaqoVitpHUcNtXAFZbwsbjc0NdiMfTz6wmW6ClUd2NxZoSWBgs4ctSini3B5Xhn6eXWk1AC5WcwiVSnWbwoOVtjz8vp3VtnqU8H9VVrQgGIMM2O8+yRw8/FyfnKqQg3v1hla4Ww4u4VPTn9F/pLRiyJsN7bz8oV8KGY7C98i4r9HxNBsCEOj7x4L3+YuCq18WFwUxYD5hy9Uk+fM6XZjnFVbMcFZ+DgrllvMH61wvgPdJV69+TBWRa/MWNLMGt5Rbn0pu0cqtWaBNih2u0lTTqfYVcNomXVMU7pxpXuzS2eBdUsixphBHW4dUhbQk279EqgRexoiSsvkxYCoiThhwWzB1naDCwCngMMJh8jrfl+rdnUxuaQejoqZSCfWABq5hNK7/yzjAiF3CHFzb51fINY1fnp4ZOIm5Gd9am43d8lpuWOfkrp1zevSZe+DMpXGHkHuUtI/H8A9IW7aeldzBLzvY8ZCsit6D0fafmZHf/+AEizxWLpcozOZJiKKEN4Pz+4qtqyHSQpeBuc2wvtr05odnIrJkN8m9qjt3MfccFKgan2GWATVefu6zgt01JrtRqhbLpZrjRY6VrXcY7vnjxp8rI6xq9aDcpkxUCRFtNU80W38VmeGFkOVEw0Ygw2AqS26dLPXIma7oWaOogKNXmyGnouPDhBNhaMKilJoTmAcRrAoQdhxaycZBrd2FN+y1JNOqzQrUzq7r5i2lux2c8y80kboKqxUezUm+s6a7ZoHfcdIDXi5rXNw7YwqasybX1eF55qVQr9X5JVNDYemrewZIsftxrQvBbVDalaEKtYgrZ1opGNBJe++WQonsJST0lYikQpqk6Gn1zJ8CwAKtbSCbsQcZCnto+9Eg6CphFgLSWHomJrFV5eYYEXT3sxTniTP3lp5Z3GNSmCYtWOMM0/PCvd3jNhuXihBoa8zoMzbOTtS2fkO3neEVepu4yQIXNz3IjKIYTpxMS2jaYOgjk/WmSckToF4CWi1vgmv9SSLmgpDsVGFvDDJ/OD0voYLCkncljw4noSGzgE8lMYSTZzwfjfdWCtdRIWInJ0tUc9TjSjdK5ZsNwRaO4xYj2O8y8iaP51bvMRvjmKS0FnyfK3CiOF8a4W1w/btqWLd/YS1vKeUyTNOxiizBhLE7J203VjM5Kqq2N5lbD5VJEtMBkrxqZGx3KOGUm1HR+4wT2w4Bc+KFZf7pHc2Vr4uL3E/eA5kopjcvm5QMoKBHeFWenTPErCAOvcx9YFk9kvmX5Lwtud3fVrpsa+F+723B7XTSGnE/i5LvIvkoPIB8D/i+c8Anr0/V5Do4q8AT1M2pdJp2WVlLpAzuKZp4Cl2vZj/ARrXpP4XcPwOjb8G9tvNj3D/E7D/Bp4rpCtfwN4KYfLVELRCoy5rS7NiS8t2oxYUqDxXPah9SVGFVRbN/iab/YI7KVT54WumMJeLsrA2dfrYObVpjmwDh1gtiQUVfUhbmz+rWVSbt7DmBwMmx9C5PDz4vDYm+YhYzlJo6iu4H5WyKl/NGjj+TTGNeaVF6Rdgn8ez76qgJKqQl9OsYf93MP8PKJeFlRaxILffA4u7x7MbfzXtyNUTayhNJFXHufKA/T0rAFq717sTtwvrCMBQzVF7X+3CqjIfSgjYqv144OuValdJvtMM4X4Wot6ryhR7YFVmohOVUs7dCViu1ONLyrVAJwc2Hkty+6Bu1oBm4OXsQgyePFphx6+0CB7ytWqubU+qUH4zTD/oTW0gzGoNxgvUkjp3SZrNSnOd64g4Avubcqr1azffnnNZprfprBlH+bndALK1hwCZMXSYPhqaAETcyURuaUrbU4pfQSkHcn43RiRQomKn1q30jPZ4GARhkUzCiUWfRilaI7TdnHNiKu1ZfLowzHFK0lvwJey7kqcNNOtgXpJc0rZ4w6FEtbJcALpGzAeUq7UiGF+BTlvPifY4/kgU4DPToTHdeX1Q9QSbSbgiRPHJUGjiHYKl2fAUOqB4njjyQyEgcnFLSVqehlATZLzfbvrdoH8hLVdu5mhgNiSF8l4Au2aZmtn0fU+dMkRgbUCWSgXhZ2RrvXTegZS58D57bUJPe2ZmYN1rGigL/8LYsNLFjU6aCbCkdhQqO/pxjxFxaK8zvLTySoiX0qlgeQV4NUL3VjXL5LIMNHGxg6hfAMoMLnvEB33xcvTtkjynKqKLNipIlxVPHdHad20+2ddH0ODKQ88hcbXkCoKHxmVFX0gj73WEkEIdzwz/Se1qxcdV/kipkmunhL6TT+7D1eLiqk+6QFYQTrhhMcr1GlCx0iEpFcEnhkJi90zIPEIYFxaIE6A8z0AWOe6jXLyE0mrUoVPHxBVT6430COPKTVF1vmCL53Dbdya1kpgLuPClGyyqOt+BYErD5TgTXka55QWWz7iZnVQziQo6Apwuh08BHrnFSeHPlb9cfhFIlxcf6/DvTPmIx7zNgz2uYz9lymL6q0zZIF7A8JKJ3OyrL0gJEWn5J1ham/GXgek8c1/55rx8wBJ/vIeI8c6gV/j7C4dWQHX9fHHodyAtOPCbrPh/ck1IEi0VH9fcdvP9ouN4itLWBiSolwaTyuuYo+6PWzsvdmwio+uY5/0d2+Fow/tY49wuqtlVp/B8SxZ9jU72cwsjIew0q1hncP1zuedt6vKEPJHpcHFzvlF1Q0rQk6M6sG/sCyuvagx88NgNefrT5QRxhr0ChNAGOeQTR+4o424+MjulzhjOSzyplgGtK3felbvFKBlO++TSx3O+rpMhwQgGNRHFPNH3K1u5a2s9+eECMm1D33OI5QZGKVK82GuVC4yWbz+wBFlk0YnJQIJWwIEYaYUfP1Fc53LK73491YN6xdLaK7abCVHAK32dIv7WYiPpywvAFDulifC2cCUKdru+N4ErJWMeoYu33oFWVuMtpc4Tin+379ejYNSFcttuwMtld08djDUD9ThL7Lon3ULKfLap6zszNVBupUxndy6d9aKKOq1eb7sOXwbU67vpjs/ELK4Vu7a1CRY0nc58S/2jNju/A6r9AajnmXqB7vM70VnZ1leq814BHCWiM3myw+HsDbQ/PM+diitcOoG+pTagf9GGS0sCpulS4Cg8GKDhe1Q6pt55ja6L+2ee3QRbt/qHcUOfBEHQejNj8DArgHNM4O7Bx/MV14dz6T69ybnH+aDxUwlrvG6aWR02V3b9lbMH9NPsIYOc3dTIa68jwGB7ws1MA5Yi3aPvcpJo2HJsWiMhOl6ugnQqxXyceRDsVCkm+ik4ZQq53TxxQnT2g2oTMuWcNIUdR74p9s8rgiu26FG6cl8rqrBM3gMj30Tr6/r79SjOU9yR5x5KLA5c0u71u7Kwn6oqk2roqTZ+FQkRhkIAxOlOvcLhWMfBFV90gJ9yzke9m/eALU8FnPPOOUcty4bo6MIo8/4S8h+gCnx/AgG+PYt8fzB5fxh+f7l+vWX++KL9P86SZG4=",
+									"type": "text"
+								},
+								{
+									"key": "TransactionID",
+									"value": "kilAhUX8knzdM18SlvN0",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "https://qa.interswitchng.com/collections/api/v1/pay/cardinalCallBack",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"collections",
+								"api",
+								"v1",
+								"pay",
+								"cardinalCallBack"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "OTP Validation Request (VISA)",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"function guid() {",
+									"function s4() {",
+									"return Math.floor((1 + Math.random()) * 0x10000)",
+									".toString(16)",
+									".substring(1);",
+									"}",
+									"return s4() + s4() + s4() + s4() + ",
+									"s4() + s4() + s4() + s4();",
+									"}",
+									"",
+									"function timestamp(){",
+									"return Date.now()/1000 | 0;",
+									"}",
+									"'use strict';",
+									"var Sha1 = {};",
+									"",
+									"/**",
+									"* Generates SHA-1 hash of string.",
+									"*",
+									"* @param {string} msg - (Unicode) string to be hashed.",
+									"* @returns {string} Hash of msg as hex character string.",
+									"*/",
+									"Sha1.hash = function(msg) {",
+									"// convert string to UTF-8, as SHA only deals with byte-streams",
+									"msg = msg.utf8Encode();",
+									"// constants [§4.2.1]",
+									"var K = [ 0x5a827999, 0x6ed9eba1, 0x8f1bbcdc, 0xca62c1d6 ];",
+									"// PREPROCESSING",
+									"msg += String.fromCharCode(0x80); // add trailing '1' bit (+ 0's padding) to string [§5.1.1]",
+									"// convert string msg into 512-bit/16-integer blocks arrays of ints [§5.2.1]",
+									"var l = msg.length/4 + 2; // length (in 32-bit integers) of msg + ‘1’ + appended length",
+									"var N = Math.ceil(l/16); // number of 16-integer-blocks required to hold 'l' ints",
+									"var M = new Array(N);",
+									"for (var i=0; i<N; i++) {",
+									"M[i] = new Array(16);",
+									"for (var j=0; j<16; j++) { // encode 4 chars per integer, big-endian encoding",
+									"M[i][j] = (msg.charCodeAt(i*64+j*4)<<24) | (msg.charCodeAt(i*64+j*4+1)<<16) |",
+									"(msg.charCodeAt(i*64+j*4+2)<<8) | (msg.charCodeAt(i*64+j*4+3));",
+									"} // note running off the end of msg is ok 'cos bitwise ops on NaN return 0",
+									"}",
+									"// add length (in bits) into final pair of 32-bit integers (big-endian) [§5.1.1]",
+									"// note: most significant word would be (len-1)*8 >>> 32, but since JS converts",
+									"// bitwise-op args to 32 bits, we need to simulate this by arithmetic operators",
+									"M[N-1][14] = ((msg.length-1)*8) / Math.pow(2, 32); M[N-1][14] = Math.floor(M[N-1][14]);",
+									"M[N-1][15] = ((msg.length-1)*8) & 0xffffffff;",
+									"// set initial hash value [§5.3.1]",
+									"var H0 = 0x67452301;",
+									"var H1 = 0xefcdab89;",
+									"var H2 = 0x98badcfe;",
+									"var H3 = 0x10325476;",
+									"var H4 = 0xc3d2e1f0;",
+									"// HASH COMPUTATION [§6.1.2]",
+									"var W = new Array(80); var a, b, c, d, e;",
+									"for (var i=0; i<N; i++) {",
+									"// 1 - prepare message schedule 'W'",
+									"for (var t=0; t<16; t++) W[t] = M[i][t];",
+									"for (var t=16; t<80; t++) W[t] = Sha1.ROTL(W[t-3] ^ W[t-8] ^ W[t-14] ^ W[t-16], 1);",
+									"// 2 - initialise five working variables a, b, c, d, e with previous hash value",
+									"a = H0; b = H1; c = H2; d = H3; e = H4;",
+									"// 3 - main loop",
+									"for (var t=0; t<80; t++) {",
+									"var s = Math.floor(t/20); // seq for blocks of 'f' functions and 'K' constants",
+									"var T = (Sha1.ROTL(a,5) + Sha1.f(s,b,c,d) + e + K[s] + W[t]) & 0xffffffff;",
+									"e = d;",
+									"d = c;",
+									"c = Sha1.ROTL(b, 30);",
+									"b = a;",
+									"a = T;",
+									"}",
+									"// 4 - compute the new intermediate hash value (note 'addition modulo 2^32')",
+									"H0 = (H0+a) & 0xffffffff;",
+									"H1 = (H1+b) & 0xffffffff;",
+									"H2 = (H2+c) & 0xffffffff;",
+									"H3 = (H3+d) & 0xffffffff;",
+									"H4 = (H4+e) & 0xffffffff;",
+									"}",
+									"return Sha1.toHexStr(H0) + Sha1.toHexStr(H1) + Sha1.toHexStr(H2) +",
+									"Sha1.toHexStr(H3) + Sha1.toHexStr(H4);",
+									"};",
+									"",
+									"/**",
+									"* Function 'f' [§4.1.1].",
+									"* @private",
+									"*/",
+									"Sha1.f = function(s, x, y, z) {",
+									"switch (s) {",
+									"case 0: return (x & y) ^ (~x & z); // Ch()",
+									"case 1: return x ^ y ^ z; // Parity()",
+									"case 2: return (x & y) ^ (x & z) ^ (y & z); // Maj()",
+									"case 3: return x ^ y ^ z; // Parity()",
+									"}",
+									"};",
+									"/**",
+									"* Rotates left (circular left shift) value x by n positions [§3.2.5].",
+									"* @private",
+									"*/",
+									"Sha1.ROTL = function(x, n) {",
+									"return (x<<n) | (x>>>(32-n));",
+									"};",
+									"",
+									"/**",
+									"* Hexadecimal representation of a number.",
+									"* @private",
+									"*/",
+									"Sha1.toHexStr = function(n) {",
+									"// note can't use toString(16) as it is implementation-dependant,",
+									"// and in IE returns signed numbers when used on full words",
+									"var s='', v;",
+									"for (var i=7; i>=0; i--) { v = (n>>>(i*4)) & 0xf; s += v.toString(16); }",
+									"return s;",
+									"};",
+									"",
+									"/ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - /",
+									"",
+									"/** Extend String object with method to encode multi-byte string to utf8",
+									" - monsur.hossa.in/2012/07/20/utf-8-in-javascript.html **/",
+									"if (typeof String.prototype.utf8Encode == 'undefined') {",
+									"String.prototype.utf8Encode = function() {",
+									"return unescape( encodeURIComponent( this ) );",
+									"};",
+									"}",
+									"/** Extend String object with method to decode utf8 string to multi-byte **/",
+									"if (typeof String.prototype.utf8Decode == 'undefined') {",
+									"String.prototype.utf8Decode = function() {",
+									"try {",
+									"return decodeURIComponent( escape( this ) );",
+									"} catch (e) {",
+									"return this; // invalid UTF-8? return as-is",
+									"}",
+									"};",
+									"}",
+									"",
+									"/ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - /",
+									"if (typeof module != 'undefined' && module.exports) module.exports = Sha1; // CommonJs export",
+									"function hexToBase64(str) {",
+									"return btoa(String.fromCharCode.apply(null,",
+									"str.replace(/\\r|\\n/g, \"\").replace(/([\\da-fA-F]{2}) ?/g, \"0x$1 \").replace(/ +$/, \"\").split(\" \"))",
+									");",
+									"}",
+									"function b64EncodeUnicode(str) {",
+									"return btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, function(match, p1) {",
+									"return String.fromCharCode('0x' + p1);",
+									"}));",
+									"}",
+									"var httpMethod = request.method;",
+									"var host = postman.getEnvironmentVariable(\"host\");",
+									"var url = request.url;",
+									"// url = url.replace(\"http://\", \"https://\");",
+									"url = url.replace(\"{{host}}\",host);",
+									"url = encodeURIComponent(url);",
+									"var timestamp =timestamp();",
+									"var nonce = guid();",
+									"var clientId = postman.getEnvironmentVariable(\"clientId\");",
+									"var authorization = \"InterswitchAuth\" + \" \"+b64EncodeUnicode(clientId);",
+									"var clientSecret = postman.getEnvironmentVariable(\"secretKey\");",
+									"",
+									"postman.setEnvironmentVariable(\"Timestamp\", timestamp);",
+									"var signatureCipher = httpMethod + \"&\"+ url + \"&\" +timestamp + \"&\" + nonce + \"&\" + clientId + \"&\" + clientSecret;",
+									" ",
+									"postman.setEnvironmentVariable(\"Signature\",hexToBase64(Sha1.hash(signatureCipher)));",
+									"",
+									"postman.setEnvironmentVariable(\"Nonce\", nonce);",
+									"",
+									"postman.setEnvironmentVariable(\"base\", signatureCipher);",
+									" ",
+									"//postman.setEnvironmentVariable(\"Authorization\", authorization);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{Access_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"paymentId\":\"474550465\",\r\n  \"transactionId\": \"eXhIbc5nniIxXxIdnhZ0\",\r\n  \"eciFlag\":\"07\"               \r\n}"
+						},
+						"url": {
+							"raw": "https://qa.interswitchng.com/api/v3/purchases/otps/auths",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"api",
+								"v3",
+								"purchases",
+								"otps",
+								"auths"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Report- capture",
+			"item": [
+				{
+					"name": "Requery",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Retrieved Reference Number from response\", function () {\r",
+									"    pm.response.to.be.json;\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData).to.have.a.property('transactionRef');\r",
+									"    pm.expect(jsonData.transactionRef).to.be.not.empty;\r",
+									"    pm.environment.set(\"TransRef\", jsonData.transactionRef);\r",
+									"});\r",
+									" \r",
+									"\r",
+									"pm.test(\"Success message is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Approved by Financial Institution\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"transactionIdentifier is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"transactionIdentifier\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"const moment = require('moment');",
+									"",
+									"pm.environment.set(\"TransRef\", \"Ref\" + moment().format(\"MMDDhhmmss\"));",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"connection": true
+						}
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{Access_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://qa.interswitchng.com/collections/api/v2/gettransaction.json?transactionReference=AVAh123ew",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"collections",
+								"api",
+								"v2",
+								"gettransaction.json"
+							],
+							"query": [
+								{
+									"key": null,
+									"value": "",
+									"disabled": true
+								},
+								{
+									"key": "transactionReference",
+									"value": "AVAh123ew"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Bulk Requery",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Retrieved Reference Number from response\", function () {\r",
+									"    pm.response.to.be.json;\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData).to.have.a.property('transactionRef');\r",
+									"    pm.expect(jsonData.transactionRef).to.be.not.empty;\r",
+									"    pm.environment.set(\"TransRef\", jsonData.transactionRef);\r",
+									"});\r",
+									" \r",
+									"\r",
+									"pm.test(\"Success message is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Approved by Financial Institution\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"transactionIdentifier is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"transactionIdentifier\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"const moment = require('moment');",
+									"",
+									"pm.environment.set(\"TransRef\", \"Ref\" + moment().format(\"MMDDhhmmss\"));",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {}
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{Access_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://qa.interswitchng.com/paymengateway/api/v1/transactions?merchantCode=MX6072&pageNum=0&pageSize=0&startDate=15/06/2023&endDate=19/06/2023&count=8&payableId=8",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"paymengateway",
+								"api",
+								"v1",
+								"transactions"
+							],
+							"query": [
+								{
+									"key": "merchantCode",
+									"value": "MX6072"
+								},
+								{
+									"key": "pageNum",
+									"value": "0"
+								},
+								{
+									"key": "pageSize",
+									"value": "0"
+								},
+								{
+									"key": "startDate",
+									"value": "15/06/2023"
+								},
+								{
+									"key": "endDate",
+									"value": "19/06/2023"
+								},
+								{
+									"key": "count",
+									"value": "8"
+								},
+								{
+									"key": "payableId",
+									"value": "8"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Bulk Requery Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Retrieved Reference Number from response\", function () {\r",
+									"    pm.response.to.be.json;\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData).to.have.a.property('transactionRef');\r",
+									"    pm.expect(jsonData.transactionRef).to.be.not.empty;\r",
+									"    pm.environment.set(\"TransRef\", jsonData.transactionRef);\r",
+									"});\r",
+									" \r",
+									"\r",
+									"pm.test(\"Success message is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Approved by Financial Institution\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"transactionIdentifier is present\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"transactionIdentifier\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"const moment = require('moment');",
+									"",
+									"pm.environment.set(\"TransRef\", \"Ref\" + moment().format(\"MMDDhhmmss\"));",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{Access_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://qa.interswitchng.com/paymengateway/api/v1/transactions?merchantCode=VNA&startDate=15/06/2023&endDate=19/06/2023&count=8&payableId=8",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"paymengateway",
+								"api",
+								"v1",
+								"transactions"
+							],
+							"query": [
+								{
+									"key": "merchantCode",
+									"value": "VNA"
+								},
+								{
+									"key": null,
+									"value": "",
+									"disabled": true
+								},
+								{
+									"key": "pageNum",
+									"value": "0",
+									"disabled": true
+								},
+								{
+									"key": "pageSize",
+									"value": "0",
+									"disabled": true
+								},
+								{
+									"key": "startDate",
+									"value": "15/06/2023"
+								},
+								{
+									"key": "endDate",
+									"value": "19/06/2023"
+								},
+								{
+									"key": "count",
+									"value": "8"
+								},
+								{
+									"key": "payableId",
+									"value": "8"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Recurring Payments",
+			"item": [
+				{
+					"name": "Passport Request",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);\r",
+									"postman.setEnvironmentVariable(\"Access_token\", \"Bearer \" + jsonData.access_token);"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"if (typeof module != 'undefined' && module.exports) module.exports = Sha1; // CommonJs export",
+									"function hexToBase64(str) {",
+									"return btoa(String.fromCharCode.apply(null,",
+									"str.replace(/\\r|\\n/g, \"\").replace(/([\\da-fA-F]{2}) ?/g, \"0x$1 \").replace(/ +$/, \"\").split(\" \"))",
+									");",
+									"}",
+									"function b64EncodeUnicode(str) {",
+									"return btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, function(match, p1) {",
+									"return String.fromCharCode('0x' + p1);",
+									"}));",
+									"}",
+									"",
+									"// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - /",
+									"",
+									"var clientId = postman.getEnvironmentVariable(\"clientId\");",
+									"var clientSecret = postman.getEnvironmentVariable(\"secretKey\");",
+									"",
+									"//Calculate Authorisation",
+									"var authorization = \"Basic\" + \" \" + b64EncodeUnicode(clientId + \":\" + clientSecret);",
+									"",
+									"//Set Environment Variable",
+									"postman.setEnvironmentVariable(\"Authorization\", authorization);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "IKIAB23A4E2756605C1ABC33CE3C287E27267F660D61",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "secret",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/x-www-form-urlencoded",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{Authorization}}"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "grant_type",
+									"value": "client_credentials",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "https://passport.k8.isw.la/passport/oauth/token",
+							"protocol": "https",
+							"host": [
+								"passport",
+								"k8",
+								"isw",
+								"la"
+							],
+							"path": [
+								"passport",
+								"oauth",
+								"token"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Tokenize Card",
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"connection": true
+						}
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{Access_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\r\n    \"transactionRef\":\"{{$randomBankAccountIban}}\",\r\n    \"authData\":\"irMDZ6V4yrmSZww0fXn+a634P+TKHA/jba++4sOZzIQ+5M8foItELi8m/3SXrhcbSbQ4v31a4lO25SeKCPtGUHo9LIVBL/KLy4UMNEqfv34BrVyiUpsfGNukQtCngQkKyngEBXO+JTiOLwNX3rL+o1V0BSAjeFnpfCrrRoNcwesxOiPvV2x6oMA7FAVvH5+V7GeOTnpNkQzzEj6NpHaywKVi7BlrTkzLKqFYYwu6G/VrjAtHZQsU/rcK5zkYBMWBeGFrPWn88Jfpz9Z5UZ5VWHhkI2rBwsqNumwZPoQ4L70w1VG6jGGm6qwMFjCs7TTOMK6QnZCVkV+3A+SN5UuHpQ==\"\r\n\r\n}\r\n\r\n\r\n// Uk4wiexIGkIQtjIXOuO4O7kE+3VTP5fxBY+O1YeQI5uuDFDbdojwahSNeNG/ta0tZW4zuJvynZQIqeaDU/jOMEDEhRsf/++EYK8ApWlg0MHWO1tE6wURnPvrGMU4Mpf7lg8UB7mWbkmssO/tpM95KUAwQ5MVSxOBB3O7rFGYGoqgPK/wHLqMSUuYNYpLbKJsWdvIMO5fiDoUoMqf+FVIzpL18tWvmEw6E2gev6o46CwBEdUBXS52W8e8GqoBdxaa/KSSLeYge88Um8d88VVJH62fYycdWDj6Gubg0uUWNRm0xl8GyMcU9RpGv1She8t53c8VDcUFnEg19/WH1CN+1w==",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://qa.interswitchng.com/api/v3/purchases/validations/recurrents",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"api",
+								"v3",
+								"purchases",
+								"validations",
+								"recurrents"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Purchase [Recurrents]",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJSUzI1NiJ9.eyJtZXJjaGFudF9jb2RlIjoiTVg2MDcyIiwicmVxdWVzdG9yX2lkIjoiMTIzODA4NTk1MDMiLCJpbmNvZ25pdG9fcmVxdWVzdG9yX2lkIjoiMTIzODA4NTk1MDMiLCJwYXlhYmxlX2lkIjoiMzM1OTciLCJjbGllbnRfZGVzY3JpcHRpb24iOm51bGwsImNsaWVudF9pZCI6IklLSUFCMjNBNEUyNzU2NjA1QzFBQkMzM0NFM0MyODdFMjcyNjdGNjYwRDYxIiwiYXVkIjpbImFwaS1nYXRld2F5IiwiYXJiaXRlciIsImNhZXNhciIsImhpbXMtcG9ydGxldCIsImluY29nbml0byIsImlzdy1jb2xsZWN0aW9ucyIsImlzdy1jb3JlIiwiaXN3LWluc3RpdHV0aW9uIiwiaXN3LWxlbmRpbmctc2VydmljZSIsImlzdy1wYXBlIiwiaXN3LXBhcHJzIiwiaXN3LXBhcHNzIiwiaXN3LXBheW1lbnRnYXRld2F5IiwiaXN3LXBvc3Qtb2ZmaWNlIiwia3ljLXNlcnZpY2UiLCJwYXNzcG9ydCIsInBvc3RpbGlvbi1hcGkiLCJwcm9qZWN0LXgtY29uc3VtZXIiLCJwcm9qZWN0LXgtbWVyY2hhbnQiLCJxdC1zZXJ2aWNlIiwicXVpY2t0ZWxsZXItZXRsci1yZXF1ZXJ5IiwicmVjdXJyZW50LWJpbGxpbmctYXBpIiwidHJhbnNmZXItc2VydmljZS1hZG1pbiIsInRyYW5zZmVyLXNlcnZpY2UtY29yZSIsInZhdWx0Iiwidm91Y2hlci1hcGkiLCJ3YWxsZXQiLCJ3ZWJwYXktcG9ydGxldCJdLCJjbGllbnRfYXV0aG9yaXphdGlvbl9kb21haW4iOiJNWDYwNzIiLCJzY29wZSI6WyJjbGllbnRzIiwicHJvZmlsZSJdLCJhcGlfcmVzb3VyY2VzIjpbInJpZC1QT1NUL2FwaS92MS9wdXJjaGFzZXMiLCJyaWQtUE9TVC9hcGkvdjEvcHVyY2hhc2VzLyoqIiwicmlkLVBVVC9hcGkvdjEvcHVyY2hhc2VzIiwicmlkLVBVVC9hcGkvdjEvcHVyY2hhc2VzLyoqIiwicmlkLUdFVC9hcGkvdjEvcHVyY2hhc2VzIiwicmlkLUdFVC9hcGkvdjEvcHVyY2hhc2VzLyoqIiwicmlkLURFTEVURS9hcGkvdjEvcHVyY2hhc2VzIiwicmlkLURFTEVURS9hcGkvdjEvcHVyY2hhc2VzLyoqIiwicmlkLVBPU1QvYXBpL3YyL3B1cmNoYXNlcyIsInJpZC1QT1NUL2FwaS92Mi9wdXJjaGFzZXMvKioiLCJyaWQtUFVUL2FwaS92Mi9wdXJjaGFzZXMiLCJyaWQtUFVUL2FwaS92Mi9wdXJjaGFzZXMvKioiLCJyaWQtR0VUL2FwaS92Mi9wdXJjaGFzZXMiLCJyaWQtR0VUL2FwaS92Mi9wdXJjaGFzZXMvKioiLCJyaWQtREVMRVRFL2FwaS92Mi9wdXJjaGFzZXMiLCJyaWQtREVMRVRFL2FwaS92Mi9wdXJjaGFzZXMvKioiLCJyaWQtUE9TVC9hcGkvdjMvcHVyY2hhc2VzIiwicmlkLVBPU1QvYXBpL3YzL3B1cmNoYXNlcy8qKiIsInJpZC1QVVQvYXBpL3YzL3B1cmNoYXNlcyIsInJpZC1QVVQvYXBpL3YzL3B1cmNoYXNlcy8qKiIsInJpZC1HRVQvYXBpL3YzL3B1cmNoYXNlcyIsInJpZC1HRVQvYXBpL3YzL3B1cmNoYXNlcy8qKiIsInJpZC1ERUxFVEUvYXBpL3YzL3B1cmNoYXNlcyIsInJpZC1ERUxFVEUvYXBpL3YzL3B1cmNoYXNlcy8qKiJdLCJleHAiOjMyNzA3MTkxMzQsImNsaWVudF9uYW1lIjoiUjdqSmhyRWd5TCIsImNsaWVudF9sb2dvIjpudWxsLCJqdGkiOiI5NGVmZjQ1NS05OWE5LTQ0MmQtYWU5My1mZTBjOGYzZWE5NzcifQ.ZonJNzaYZa5j341N1brPHHDGZOsv4W9ourW480TcH3NNZpJgnB70_yNHVZ2XGI_SmBEH8Y4nwGKDG8svRtSnOG3q6TBGfcn-hjLtDV62j3WzUsWGzzPFzR883AZ6zbIzldDmZqulhPDqK9kEKfyzibWogxbpapu9hF3xnydRw_nbPWQxmQDyEGvEvqJh8jjdSiEFZwgqE-JP2guSjmtQp1JVJeqhokS0w_BaBc0nEgDhX7Wjat_om59E79SlSpMjY5S_4N-rQuJHKMv3_7HX_vFMxOZTLY44DjfMJ7xkS0M0_EMp9VK-5TwF0f2Py2lq7Isc2lWDnEoQNLmE78GNCA",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"customerId\": \"CustadID-dfew\",\r\n    \"amount\": \"90\",\r\n    \"currency\": \"NGN\",\r\n    \"token\": \"512341105007817082\",\r\n    \"tokenExpiryDate\": \"5003\",\r\n    \"transactionRef\": \"AIRTEL_t10943iuugj33996ratxelbunspd8z2\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://qa.interswitchng.com/api/v3/purchases/recurrents",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"api",
+								"v3",
+								"purchases",
+								"recurrents"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Bills Payment",
+			"item": [
+				{
+					"name": "passport payment",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{secretKey}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{clientId}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/x-www-form-urlencoded",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "grant_type",
+									"value": "client_credentials",
+									"type": "text"
+								},
+								{
+									"key": "scope",
+									"value": "profile",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "https://apps.qa.interswitchng.com/passport/oauth/token",
+							"protocol": "https",
+							"host": [
+								"apps",
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"passport",
+								"oauth",
+								"token"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Billers",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJSUzI1NiJ9.eyJtZXRhZGF0YSI6eyJpbnN0aXR1dGlvbkNvZGUiOiJRVFMifSwibWVyY2hhbnRfY29kZSI6IlFURUxMIiwicmVxdWVzdG9yX2lkIjoiMDAxMTA5MTk1NTEiLCJ0ZXJtaW5hbElkIjoiM1BCTCIsImVudiI6IlRFU1QiLCJwYXlhYmxlX2lkIjoiMTAzIiwiY2xpZW50X2Rlc2NyaXB0aW9uIjpudWxsLCJjbGllbnRfaWQiOiJJS0lBNzJDNjVEMDA1RjkzRjMwRTU3M0VGRUFDMDRGQTZERDlFNEQzNDRCMSIsImluc3RpdHV0aW9uX2lkIjoiMTI4OTkiLCJhdWQiOlsiYXBpLWdhdGV3YXkiLCJhcmJpdGVyIiwiY2Flc2FyIiwiaGltcy1wb3J0bGV0IiwiaXN3LWNvbGxlY3Rpb25zIiwiaXN3LWNvcmUiLCJpc3ctaW5zdGl0dXRpb24iLCJpc3ctbGVuZGluZy1zZXJ2aWNlIiwiaXN3LXBhcGUiLCJpc3ctcGFwcnMiLCJpc3ctcGFwc3MiLCJpc3ctcGF5bWVudGdhdGV3YXkiLCJpc3ctcG9zdC1vZmZpY2UiLCJreWMtc2VydmljZSIsIm5hbWUtZW5xdWlyeS1zZXJ2aWNlIiwicGFzc3BvcnQiLCJwb3N0aWxpb24tYXBpIiwicHJvamVjdC14LWNvbnN1bWVyIiwicHJvamVjdC14LW1lcmNoYW50IiwicXQtc2VydmljZSIsInF1aWNrdGVsbGVyLWV0bHItcmVxdWVyeSIsInJlY3VycmVudC1iaWxsaW5nLWFwaSIsInRyYW5zZmVyLXNlcnZpY2UtYWRtaW4iLCJ0cmFuc2Zlci1zZXJ2aWNlLWNvcmUiLCJ2YXVsdCIsInZvdWNoZXItYXBpIiwid2FsbGV0Iiwid2VicGF5LXBvcnRsZXQiXSwiY29yZV9pZCI6IjExNTE3Iiwic2NvcGUiOlsicHJvZmlsZSJdLCJhcGlfcmVzb3VyY2VzIjpbInJpZC1HRVQvY29ubmVjdC9jdXN0b21lcnJlZmVycmFsLyoqIiwicmlkLVBPU1QvY29ubmVjdC9jdXN0b21lcnJlZmVycmFsLyoqIiwicmlkLUdFVC9jb25uZWN0L2N1c3RvbWVycy8qKiIsInJpZC1QT1NUL2Nvbm5lY3QvY3VzdG9tZXJzLyoqIiwicmlkLVBPU1QvYXBpL3YxL2NhbXBhaWducy8qKiIsInJpZC1HRVQvYXBpL3YxL2N1c3RvbWVyLWJhbmstYWNjb3VudHMvKioiLCJyaWQtUE9TVC9hcGkvdjEvY3VzdG9tZXItYmFuay1hY2NvdW50cy8qKioiLCJyaWQtR0VUL2FwaS92MS9kYXNoYm9hcmQvKioiLCJyaWQtR0VUL2FwaS92MS9maXhlZC12YWx1ZXMvKioiLCJyaWQtR0VUL2FwaS92MS9zYXZpbmdzLXBsYW5zLyoqIiwicmlkLVBPU1QvYXBpL3YxL3BheW1lbnQtdHJhbnNhY3Rpb25zLyoqIiwicmlkLUdFVC9hcGkvdjEvY3VzdG9tZXItdHJhbnNhY3Rpb25zLyoqIiwicmlkLVBPU1QvYXBpL3YxL2ZpeGVkLWRlcG9zaXRzLyoqIiwicmlkLUdFVC9hcGkvdjEvZml4ZWQtZGVwb3NpdHMvKioiLCJyaWQtR0VUL2FwaS92MS9wcm92aWRlci1kZXRhaWxzLyIsInJpZC1QT1NUL2FwaS92MS9wcm92aWRlci1kZXRhaWxzLyIsInJpZC1QT1NUL2FwaS92MS9pZmlzLyoqIiwicmlkLUdFVC9hcGkvdjEvaWZpcy8qKiIsInJpZC1QT1NUL2lmaXMtc2VydmljZS8qKiIsInJpZC1HRVQvaWZpcy1zZXJ2aWNlLyoqIiwicmlkLVBPU1QvcXVpY2t0ZWxsZXItd2VhbHRoaHViL2FwaS92MS8qKiIsInJpZC1HRVQvcXVpY2t0ZWxsZXItd2VhbHRoaHViL2FwaS92MS8qKiIsInJpZC1QT1NUL3F1aWNrdGVsbGVyc2VydmljZS9hcGkvdjMvKioiLCJyaWQtR0VUL3F1aWNrdGVsbGVyc2VydmljZS9hcGkvdjMvKioiLCJyaWQtUE9TVC9wb3N0b2ZmaWNlIiwicmlkLVBPU1QvcG9zdG9mZmljZS8iLCJyaWQtUE9TVC9xdWlja3RlbGxlcnNlcnZpY2UvYXBpL3Y1LyoqIiwicmlkLUdFVC9xdWlja3RlbGxlcnNlcnZpY2UvYXBpL3Y1LyoqIl0sImV4cCI6MTcwODY4NzEzNSwiY2xpZW50X25hbWUiOiJxdWlja3RlbGxlci13ZWJzaXRlLVVhdCIsImNsaWVudF9sb2dvIjpudWxsLCJqdGkiOiJmNmVmNTczNi1mMjIzLTRhYTctOWU4OS00MTM4YTk1ODM3MjIiLCJwYXltZW50X2NvZGUiOiIwNTE0NTU5MTI1NTUwIiwiY2xpZW50X2NvZGUiOiJQQkwifQ.I37VXOZWeGVqJjw7Wfr1hvmyxNfqoqQS-msr4ziHq4Abs9B-vGDIUgZ6PLqVmhmp8cgJFgmh1VUXl8dBFJSGypp5xyrVHb-8MdYQetCWkUq_BMuIM-5bT_gLyYmKm1ZzXnj6_YnNF9wz82WWytSQNXbdCp5hgG4ofulupj5GTBT1wAMds79WxsyaZxptk7qWbJVw2nkrPxvvt13aVglmf8foWBRiKp6Sd5F1NBDAqKiFJY37ov2UdponPeyBWXI_7bSbGi15hS5biXqipKXwljEtk0HYH7WYMN2sQhK-79I7TgsaJPOQ41Efe4yuRYd_bMsHkcuj5u65zCdklqv2cQ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Terminalid",
+								"value": "3PBL",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://qa.interswitchng.com/quicktellerservice/api/v5/services",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"quicktellerservice",
+								"api",
+								"v5",
+								"services"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Billers By Category",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJSUzI1NiJ9.eyJtZXRhZGF0YSI6eyJpbnN0aXR1dGlvbkNvZGUiOiJRVFMifSwibWVyY2hhbnRfY29kZSI6IlFURUxMIiwicmVxdWVzdG9yX2lkIjoiMDAxMTA5MTk1NTEiLCJ0ZXJtaW5hbElkIjoiM1BCTCIsImVudiI6IlRFU1QiLCJwYXlhYmxlX2lkIjoiMTAzIiwiY2xpZW50X2Rlc2NyaXB0aW9uIjpudWxsLCJjbGllbnRfaWQiOiJJS0lBNzJDNjVEMDA1RjkzRjMwRTU3M0VGRUFDMDRGQTZERDlFNEQzNDRCMSIsImluc3RpdHV0aW9uX2lkIjoiMTI4OTkiLCJhdWQiOlsiYXBpLWdhdGV3YXkiLCJhcmJpdGVyIiwiY2Flc2FyIiwiaGltcy1wb3J0bGV0IiwiaXN3LWNvbGxlY3Rpb25zIiwiaXN3LWNvcmUiLCJpc3ctaW5zdGl0dXRpb24iLCJpc3ctbGVuZGluZy1zZXJ2aWNlIiwiaXN3LXBhcGUiLCJpc3ctcGFwcnMiLCJpc3ctcGFwc3MiLCJpc3ctcGF5bWVudGdhdGV3YXkiLCJpc3ctcG9zdC1vZmZpY2UiLCJreWMtc2VydmljZSIsIm5hbWUtZW5xdWlyeS1zZXJ2aWNlIiwicGFzc3BvcnQiLCJwb3N0aWxpb24tYXBpIiwicHJvamVjdC14LWNvbnN1bWVyIiwicHJvamVjdC14LW1lcmNoYW50IiwicXQtc2VydmljZSIsInF1aWNrdGVsbGVyLWV0bHItcmVxdWVyeSIsInJlY3VycmVudC1iaWxsaW5nLWFwaSIsInRyYW5zZmVyLXNlcnZpY2UtYWRtaW4iLCJ0cmFuc2Zlci1zZXJ2aWNlLWNvcmUiLCJ2YXVsdCIsInZvdWNoZXItYXBpIiwid2FsbGV0Iiwid2VicGF5LXBvcnRsZXQiXSwiY29yZV9pZCI6IjExNTE3Iiwic2NvcGUiOlsicHJvZmlsZSJdLCJhcGlfcmVzb3VyY2VzIjpbInJpZC1HRVQvY29ubmVjdC9jdXN0b21lcnJlZmVycmFsLyoqIiwicmlkLVBPU1QvY29ubmVjdC9jdXN0b21lcnJlZmVycmFsLyoqIiwicmlkLUdFVC9jb25uZWN0L2N1c3RvbWVycy8qKiIsInJpZC1QT1NUL2Nvbm5lY3QvY3VzdG9tZXJzLyoqIiwicmlkLVBPU1QvYXBpL3YxL2NhbXBhaWducy8qKiIsInJpZC1HRVQvYXBpL3YxL2N1c3RvbWVyLWJhbmstYWNjb3VudHMvKioiLCJyaWQtUE9TVC9hcGkvdjEvY3VzdG9tZXItYmFuay1hY2NvdW50cy8qKioiLCJyaWQtR0VUL2FwaS92MS9kYXNoYm9hcmQvKioiLCJyaWQtR0VUL2FwaS92MS9maXhlZC12YWx1ZXMvKioiLCJyaWQtR0VUL2FwaS92MS9zYXZpbmdzLXBsYW5zLyoqIiwicmlkLVBPU1QvYXBpL3YxL3BheW1lbnQtdHJhbnNhY3Rpb25zLyoqIiwicmlkLUdFVC9hcGkvdjEvY3VzdG9tZXItdHJhbnNhY3Rpb25zLyoqIiwicmlkLVBPU1QvYXBpL3YxL2ZpeGVkLWRlcG9zaXRzLyoqIiwicmlkLUdFVC9hcGkvdjEvZml4ZWQtZGVwb3NpdHMvKioiLCJyaWQtR0VUL2FwaS92MS9wcm92aWRlci1kZXRhaWxzLyIsInJpZC1QT1NUL2FwaS92MS9wcm92aWRlci1kZXRhaWxzLyIsInJpZC1QT1NUL2FwaS92MS9pZmlzLyoqIiwicmlkLUdFVC9hcGkvdjEvaWZpcy8qKiIsInJpZC1QT1NUL2lmaXMtc2VydmljZS8qKiIsInJpZC1HRVQvaWZpcy1zZXJ2aWNlLyoqIiwicmlkLVBPU1QvcXVpY2t0ZWxsZXItd2VhbHRoaHViL2FwaS92MS8qKiIsInJpZC1HRVQvcXVpY2t0ZWxsZXItd2VhbHRoaHViL2FwaS92MS8qKiIsInJpZC1QT1NUL3F1aWNrdGVsbGVyc2VydmljZS9hcGkvdjMvKioiLCJyaWQtR0VUL3F1aWNrdGVsbGVyc2VydmljZS9hcGkvdjMvKioiLCJyaWQtUE9TVC9wb3N0b2ZmaWNlIiwicmlkLVBPU1QvcG9zdG9mZmljZS8iLCJyaWQtUE9TVC9xdWlja3RlbGxlcnNlcnZpY2UvYXBpL3Y1LyoqIiwicmlkLUdFVC9xdWlja3RlbGxlcnNlcnZpY2UvYXBpL3Y1LyoqIl0sImV4cCI6MTcwODY4NzEzNSwiY2xpZW50X25hbWUiOiJxdWlja3RlbGxlci13ZWJzaXRlLVVhdCIsImNsaWVudF9sb2dvIjpudWxsLCJqdGkiOiJmNmVmNTczNi1mMjIzLTRhYTctOWU4OS00MTM4YTk1ODM3MjIiLCJwYXltZW50X2NvZGUiOiIwNTE0NTU5MTI1NTUwIiwiY2xpZW50X2NvZGUiOiJQQkwifQ.I37VXOZWeGVqJjw7Wfr1hvmyxNfqoqQS-msr4ziHq4Abs9B-vGDIUgZ6PLqVmhmp8cgJFgmh1VUXl8dBFJSGypp5xyrVHb-8MdYQetCWkUq_BMuIM-5bT_gLyYmKm1ZzXnj6_YnNF9wz82WWytSQNXbdCp5hgG4ofulupj5GTBT1wAMds79WxsyaZxptk7qWbJVw2nkrPxvvt13aVglmf8foWBRiKp6Sd5F1NBDAqKiFJY37ov2UdponPeyBWXI_7bSbGi15hS5biXqipKXwljEtk0HYH7WYMN2sQhK-79I7TgsaJPOQ41Efe4yuRYd_bMsHkcuj5u65zCdklqv2cQ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "TeminalID",
+								"value": "3PDL",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://qa.interswitchng.com/api/v2/quickteller/categorys/1/billers",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"api",
+								"v2",
+								"quickteller",
+								"categorys",
+								"1",
+								"billers"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Billers Payment Item",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJSUzI1NiJ9.eyJtZXRhZGF0YSI6eyJpbnN0aXR1dGlvbkNvZGUiOiJRVFMifSwibWVyY2hhbnRfY29kZSI6IlFURUxMIiwicmVxdWVzdG9yX2lkIjoiMDAxMTA5MTk1NTEiLCJ0ZXJtaW5hbElkIjoiM1BCTCIsImVudiI6IlRFU1QiLCJwYXlhYmxlX2lkIjoiMTAzIiwiY2xpZW50X2Rlc2NyaXB0aW9uIjpudWxsLCJjbGllbnRfaWQiOiJJS0lBNzJDNjVEMDA1RjkzRjMwRTU3M0VGRUFDMDRGQTZERDlFNEQzNDRCMSIsImluc3RpdHV0aW9uX2lkIjoiMTI4OTkiLCJhdWQiOlsiYXBpLWdhdGV3YXkiLCJhcmJpdGVyIiwiY2Flc2FyIiwiaGltcy1wb3J0bGV0IiwiaXN3LWNvbGxlY3Rpb25zIiwiaXN3LWNvcmUiLCJpc3ctaW5zdGl0dXRpb24iLCJpc3ctbGVuZGluZy1zZXJ2aWNlIiwiaXN3LXBhcGUiLCJpc3ctcGFwcnMiLCJpc3ctcGFwc3MiLCJpc3ctcGF5bWVudGdhdGV3YXkiLCJpc3ctcG9zdC1vZmZpY2UiLCJreWMtc2VydmljZSIsIm5hbWUtZW5xdWlyeS1zZXJ2aWNlIiwicGFzc3BvcnQiLCJwb3N0aWxpb24tYXBpIiwicHJvamVjdC14LWNvbnN1bWVyIiwicHJvamVjdC14LW1lcmNoYW50IiwicXQtc2VydmljZSIsInF1aWNrdGVsbGVyLWV0bHItcmVxdWVyeSIsInJlY3VycmVudC1iaWxsaW5nLWFwaSIsInRyYW5zZmVyLXNlcnZpY2UtYWRtaW4iLCJ0cmFuc2Zlci1zZXJ2aWNlLWNvcmUiLCJ2YXVsdCIsInZvdWNoZXItYXBpIiwid2FsbGV0Iiwid2VicGF5LXBvcnRsZXQiXSwiY29yZV9pZCI6IjExNTE3Iiwic2NvcGUiOlsicHJvZmlsZSJdLCJhcGlfcmVzb3VyY2VzIjpbInJpZC1HRVQvY29ubmVjdC9jdXN0b21lcnJlZmVycmFsLyoqIiwicmlkLVBPU1QvY29ubmVjdC9jdXN0b21lcnJlZmVycmFsLyoqIiwicmlkLUdFVC9jb25uZWN0L2N1c3RvbWVycy8qKiIsInJpZC1QT1NUL2Nvbm5lY3QvY3VzdG9tZXJzLyoqIiwicmlkLVBPU1QvYXBpL3YxL2NhbXBhaWducy8qKiIsInJpZC1HRVQvYXBpL3YxL2N1c3RvbWVyLWJhbmstYWNjb3VudHMvKioiLCJyaWQtUE9TVC9hcGkvdjEvY3VzdG9tZXItYmFuay1hY2NvdW50cy8qKioiLCJyaWQtR0VUL2FwaS92MS9kYXNoYm9hcmQvKioiLCJyaWQtR0VUL2FwaS92MS9maXhlZC12YWx1ZXMvKioiLCJyaWQtR0VUL2FwaS92MS9zYXZpbmdzLXBsYW5zLyoqIiwicmlkLVBPU1QvYXBpL3YxL3BheW1lbnQtdHJhbnNhY3Rpb25zLyoqIiwicmlkLUdFVC9hcGkvdjEvY3VzdG9tZXItdHJhbnNhY3Rpb25zLyoqIiwicmlkLVBPU1QvYXBpL3YxL2ZpeGVkLWRlcG9zaXRzLyoqIiwicmlkLUdFVC9hcGkvdjEvZml4ZWQtZGVwb3NpdHMvKioiLCJyaWQtR0VUL2FwaS92MS9wcm92aWRlci1kZXRhaWxzLyIsInJpZC1QT1NUL2FwaS92MS9wcm92aWRlci1kZXRhaWxzLyIsInJpZC1QT1NUL2FwaS92MS9pZmlzLyoqIiwicmlkLUdFVC9hcGkvdjEvaWZpcy8qKiIsInJpZC1QT1NUL2lmaXMtc2VydmljZS8qKiIsInJpZC1HRVQvaWZpcy1zZXJ2aWNlLyoqIiwicmlkLVBPU1QvcXVpY2t0ZWxsZXItd2VhbHRoaHViL2FwaS92MS8qKiIsInJpZC1HRVQvcXVpY2t0ZWxsZXItd2VhbHRoaHViL2FwaS92MS8qKiIsInJpZC1QT1NUL3F1aWNrdGVsbGVyc2VydmljZS9hcGkvdjMvKioiLCJyaWQtR0VUL3F1aWNrdGVsbGVyc2VydmljZS9hcGkvdjMvKioiLCJyaWQtUE9TVC9wb3N0b2ZmaWNlIiwicmlkLVBPU1QvcG9zdG9mZmljZS8iLCJyaWQtUE9TVC9xdWlja3RlbGxlcnNlcnZpY2UvYXBpL3Y1LyoqIiwicmlkLUdFVC9xdWlja3RlbGxlcnNlcnZpY2UvYXBpL3Y1LyoqIl0sImV4cCI6MTcwODY4NzEzNSwiY2xpZW50X25hbWUiOiJxdWlja3RlbGxlci13ZWJzaXRlLVVhdCIsImNsaWVudF9sb2dvIjpudWxsLCJqdGkiOiJmNmVmNTczNi1mMjIzLTRhYTctOWU4OS00MTM4YTk1ODM3MjIiLCJwYXltZW50X2NvZGUiOiIwNTE0NTU5MTI1NTUwIiwiY2xpZW50X2NvZGUiOiJQQkwifQ.I37VXOZWeGVqJjw7Wfr1hvmyxNfqoqQS-msr4ziHq4Abs9B-vGDIUgZ6PLqVmhmp8cgJFgmh1VUXl8dBFJSGypp5xyrVHb-8MdYQetCWkUq_BMuIM-5bT_gLyYmKm1ZzXnj6_YnNF9wz82WWytSQNXbdCp5hgG4ofulupj5GTBT1wAMds79WxsyaZxptk7qWbJVw2nkrPxvvt13aVglmf8foWBRiKp6Sd5F1NBDAqKiFJY37ov2UdponPeyBWXI_7bSbGi15hS5biXqipKXwljEtk0HYH7WYMN2sQhK-79I7TgsaJPOQ41Efe4yuRYd_bMsHkcuj5u65zCdklqv2cQ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://qa.interswitchng.com/quicktellerservice/api/v5/services/options?serviceid=17592",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"quicktellerservice",
+								"api",
+								"v5",
+								"services",
+								"options"
+							],
+							"query": [
+								{
+									"key": "serviceid",
+									"value": "17592"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Billers Category",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJSUzI1NiJ9.eyJtZXRhZGF0YSI6eyJpbnN0aXR1dGlvbkNvZGUiOiJRVFMifSwibWVyY2hhbnRfY29kZSI6IlFURUxMIiwicmVxdWVzdG9yX2lkIjoiMDAxMTA5MTk1NTEiLCJ0ZXJtaW5hbElkIjoiM1BCTCIsImVudiI6IlRFU1QiLCJwYXlhYmxlX2lkIjoiMTAzIiwiY2xpZW50X2Rlc2NyaXB0aW9uIjpudWxsLCJjbGllbnRfaWQiOiJJS0lBNzJDNjVEMDA1RjkzRjMwRTU3M0VGRUFDMDRGQTZERDlFNEQzNDRCMSIsImluc3RpdHV0aW9uX2lkIjoiMTI4OTkiLCJhdWQiOlsiYXBpLWdhdGV3YXkiLCJhcmJpdGVyIiwiY2Flc2FyIiwiaGltcy1wb3J0bGV0IiwiaXN3LWNvbGxlY3Rpb25zIiwiaXN3LWNvcmUiLCJpc3ctaW5zdGl0dXRpb24iLCJpc3ctbGVuZGluZy1zZXJ2aWNlIiwiaXN3LXBhcGUiLCJpc3ctcGFwcnMiLCJpc3ctcGFwc3MiLCJpc3ctcGF5bWVudGdhdGV3YXkiLCJpc3ctcG9zdC1vZmZpY2UiLCJreWMtc2VydmljZSIsIm5hbWUtZW5xdWlyeS1zZXJ2aWNlIiwicGFzc3BvcnQiLCJwb3N0aWxpb24tYXBpIiwicHJvamVjdC14LWNvbnN1bWVyIiwicHJvamVjdC14LW1lcmNoYW50IiwicXQtc2VydmljZSIsInF1aWNrdGVsbGVyLWV0bHItcmVxdWVyeSIsInJlY3VycmVudC1iaWxsaW5nLWFwaSIsInRyYW5zZmVyLXNlcnZpY2UtYWRtaW4iLCJ0cmFuc2Zlci1zZXJ2aWNlLWNvcmUiLCJ2YXVsdCIsInZvdWNoZXItYXBpIiwid2FsbGV0Iiwid2VicGF5LXBvcnRsZXQiXSwiY29yZV9pZCI6IjExNTE3Iiwic2NvcGUiOlsicHJvZmlsZSJdLCJhcGlfcmVzb3VyY2VzIjpbInJpZC1HRVQvY29ubmVjdC9jdXN0b21lcnJlZmVycmFsLyoqIiwicmlkLVBPU1QvY29ubmVjdC9jdXN0b21lcnJlZmVycmFsLyoqIiwicmlkLUdFVC9jb25uZWN0L2N1c3RvbWVycy8qKiIsInJpZC1QT1NUL2Nvbm5lY3QvY3VzdG9tZXJzLyoqIiwicmlkLVBPU1QvYXBpL3YxL2NhbXBhaWducy8qKiIsInJpZC1HRVQvYXBpL3YxL2N1c3RvbWVyLWJhbmstYWNjb3VudHMvKioiLCJyaWQtUE9TVC9hcGkvdjEvY3VzdG9tZXItYmFuay1hY2NvdW50cy8qKioiLCJyaWQtR0VUL2FwaS92MS9kYXNoYm9hcmQvKioiLCJyaWQtR0VUL2FwaS92MS9maXhlZC12YWx1ZXMvKioiLCJyaWQtR0VUL2FwaS92MS9zYXZpbmdzLXBsYW5zLyoqIiwicmlkLVBPU1QvYXBpL3YxL3BheW1lbnQtdHJhbnNhY3Rpb25zLyoqIiwicmlkLUdFVC9hcGkvdjEvY3VzdG9tZXItdHJhbnNhY3Rpb25zLyoqIiwicmlkLVBPU1QvYXBpL3YxL2ZpeGVkLWRlcG9zaXRzLyoqIiwicmlkLUdFVC9hcGkvdjEvZml4ZWQtZGVwb3NpdHMvKioiLCJyaWQtR0VUL2FwaS92MS9wcm92aWRlci1kZXRhaWxzLyIsInJpZC1QT1NUL2FwaS92MS9wcm92aWRlci1kZXRhaWxzLyIsInJpZC1QT1NUL2FwaS92MS9pZmlzLyoqIiwicmlkLUdFVC9hcGkvdjEvaWZpcy8qKiIsInJpZC1QT1NUL2lmaXMtc2VydmljZS8qKiIsInJpZC1HRVQvaWZpcy1zZXJ2aWNlLyoqIiwicmlkLVBPU1QvcXVpY2t0ZWxsZXItd2VhbHRoaHViL2FwaS92MS8qKiIsInJpZC1HRVQvcXVpY2t0ZWxsZXItd2VhbHRoaHViL2FwaS92MS8qKiIsInJpZC1QT1NUL3F1aWNrdGVsbGVyc2VydmljZS9hcGkvdjMvKioiLCJyaWQtR0VUL3F1aWNrdGVsbGVyc2VydmljZS9hcGkvdjMvKioiLCJyaWQtUE9TVC9wb3N0b2ZmaWNlIiwicmlkLVBPU1QvcG9zdG9mZmljZS8iLCJyaWQtUE9TVC9xdWlja3RlbGxlcnNlcnZpY2UvYXBpL3Y1LyoqIiwicmlkLUdFVC9xdWlja3RlbGxlcnNlcnZpY2UvYXBpL3Y1LyoqIl0sImV4cCI6MTcwOTI4MzI1OCwiY2xpZW50X25hbWUiOiJxdWlja3RlbGxlci13ZWJzaXRlLVVhdCIsImNsaWVudF9sb2dvIjpudWxsLCJqdGkiOiJiZjZiZGZiYy03YTJmLTQ1ZmItOTc0ZC02ZTZkOWE2NTRlN2MiLCJwYXltZW50X2NvZGUiOiIwNTE0NTU5MTI1NTUwIiwiY2xpZW50X2NvZGUiOiJQQkwifQ.WWd4jfP-V1Lm_1OfbZhj8R5m26hoyg2553aX_SvnWvFPpNBUa6hK689xHR6HfMA7T7VyybIJi_-V_ejhhIGjHxDlsn5IlrFVSeamVlDXxg4YkbIXLqu8Hk-Amohy_ndlIaDU73uJmYZfvlTvVFfnDX5x3pLhmcaX8S8ZnLHPS79_6a6DHqwn6AzBg2Gm1T4B5YDaY7dX6SKFst9BK-0WM5kHBEnekQjX0y-qQ2OcWm9tjI2lTnnEfrgNDcptehcSYa39TtvTY22Jm9SjWmJmbqYyfV0MKQdAgA5ymTRaw7RziG-6AuembfyUXYi2fL9teNmnfXbgD6-uJ7nHmWLJMw",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "TerminalId",
+								"value": "3PBL",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "https://qa.interswitchng.com/quicktellerservice/api/v5/services/categories",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"quicktellerservice",
+								"api",
+								"v5",
+								"services",
+								"categories"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Bill",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJSUzI1NiJ9.eyJtZXRhZGF0YSI6eyJpbnN0aXR1dGlvbkNvZGUiOiJRVFMifSwibWVyY2hhbnRfY29kZSI6IlFURUxMIiwicmVxdWVzdG9yX2lkIjoiMDAxMTA5MTk1NTEiLCJ0ZXJtaW5hbElkIjoiM1BCTCIsImVudiI6IlRFU1QiLCJwYXlhYmxlX2lkIjoiMTAzIiwiY2xpZW50X2Rlc2NyaXB0aW9uIjpudWxsLCJjbGllbnRfaWQiOiJJS0lBNzJDNjVEMDA1RjkzRjMwRTU3M0VGRUFDMDRGQTZERDlFNEQzNDRCMSIsImluc3RpdHV0aW9uX2lkIjoiMTI4OTkiLCJhdWQiOlsiYXBpLWdhdGV3YXkiLCJhcmJpdGVyIiwiY2Flc2FyIiwiaGltcy1wb3J0bGV0IiwiaXN3LWNvbGxlY3Rpb25zIiwiaXN3LWNvcmUiLCJpc3ctaW5zdGl0dXRpb24iLCJpc3ctbGVuZGluZy1zZXJ2aWNlIiwiaXN3LXBhcGUiLCJpc3ctcGFwcnMiLCJpc3ctcGFwc3MiLCJpc3ctcGF5bWVudGdhdGV3YXkiLCJpc3ctcG9zdC1vZmZpY2UiLCJreWMtc2VydmljZSIsIm5hbWUtZW5xdWlyeS1zZXJ2aWNlIiwicGFzc3BvcnQiLCJwb3N0aWxpb24tYXBpIiwicHJvamVjdC14LWNvbnN1bWVyIiwicHJvamVjdC14LW1lcmNoYW50IiwicXQtc2VydmljZSIsInF1aWNrdGVsbGVyLWV0bHItcmVxdWVyeSIsInJlY3VycmVudC1iaWxsaW5nLWFwaSIsInRyYW5zZmVyLXNlcnZpY2UtYWRtaW4iLCJ0cmFuc2Zlci1zZXJ2aWNlLWNvcmUiLCJ2YXVsdCIsInZvdWNoZXItYXBpIiwid2FsbGV0Iiwid2VicGF5LXBvcnRsZXQiXSwiY29yZV9pZCI6IjExNTE3Iiwic2NvcGUiOlsicHJvZmlsZSJdLCJhcGlfcmVzb3VyY2VzIjpbInJpZC1HRVQvY29ubmVjdC9jdXN0b21lcnJlZmVycmFsLyoqIiwicmlkLVBPU1QvY29ubmVjdC9jdXN0b21lcnJlZmVycmFsLyoqIiwicmlkLUdFVC9jb25uZWN0L2N1c3RvbWVycy8qKiIsInJpZC1QT1NUL2Nvbm5lY3QvY3VzdG9tZXJzLyoqIiwicmlkLVBPU1QvYXBpL3YxL2NhbXBhaWducy8qKiIsInJpZC1HRVQvYXBpL3YxL2N1c3RvbWVyLWJhbmstYWNjb3VudHMvKioiLCJyaWQtUE9TVC9hcGkvdjEvY3VzdG9tZXItYmFuay1hY2NvdW50cy8qKioiLCJyaWQtR0VUL2FwaS92MS9kYXNoYm9hcmQvKioiLCJyaWQtR0VUL2FwaS92MS9maXhlZC12YWx1ZXMvKioiLCJyaWQtR0VUL2FwaS92MS9zYXZpbmdzLXBsYW5zLyoqIiwicmlkLVBPU1QvYXBpL3YxL3BheW1lbnQtdHJhbnNhY3Rpb25zLyoqIiwicmlkLUdFVC9hcGkvdjEvY3VzdG9tZXItdHJhbnNhY3Rpb25zLyoqIiwicmlkLVBPU1QvYXBpL3YxL2ZpeGVkLWRlcG9zaXRzLyoqIiwicmlkLUdFVC9hcGkvdjEvZml4ZWQtZGVwb3NpdHMvKioiLCJyaWQtR0VUL2FwaS92MS9wcm92aWRlci1kZXRhaWxzLyIsInJpZC1QT1NUL2FwaS92MS9wcm92aWRlci1kZXRhaWxzLyIsInJpZC1QT1NUL2FwaS92MS9pZmlzLyoqIiwicmlkLUdFVC9hcGkvdjEvaWZpcy8qKiIsInJpZC1QT1NUL2lmaXMtc2VydmljZS8qKiIsInJpZC1HRVQvaWZpcy1zZXJ2aWNlLyoqIiwicmlkLVBPU1QvcXVpY2t0ZWxsZXItd2VhbHRoaHViL2FwaS92MS8qKiIsInJpZC1HRVQvcXVpY2t0ZWxsZXItd2VhbHRoaHViL2FwaS92MS8qKiIsInJpZC1QT1NUL3F1aWNrdGVsbGVyc2VydmljZS9hcGkvdjMvKioiLCJyaWQtR0VUL3F1aWNrdGVsbGVyc2VydmljZS9hcGkvdjMvKioiLCJyaWQtUE9TVC9wb3N0b2ZmaWNlIiwicmlkLVBPU1QvcG9zdG9mZmljZS8iLCJyaWQtUE9TVC9xdWlja3RlbGxlcnNlcnZpY2UvYXBpL3Y1LyoqIiwicmlkLUdFVC9xdWlja3RlbGxlcnNlcnZpY2UvYXBpL3Y1LyoqIl0sImV4cCI6MTcwOTQ2Nzg4MiwiY2xpZW50X25hbWUiOiJxdWlja3RlbGxlci13ZWJzaXRlLVVhdCIsImNsaWVudF9sb2dvIjpudWxsLCJqdGkiOiIyNjE5NWUzOC02MDlkLTQ0NDUtYWFmNi01M2VkOTIxN2YwMTciLCJwYXltZW50X2NvZGUiOiIwNTE0NTU5MTI1NTUwIiwiY2xpZW50X2NvZGUiOiJQQkwifQ.Q5X48FJKiYShSHD2xzyOHDAogfi-rtHkthnIjr2XaV3sv1psRxDN7vzByqK2ARbMpGa7tqXkibELBN9M_2CxvkluFNR10DTOqwIpyoRNihPyMIi_UVh5HR70ThKUJA1NAAz8SzMNZHxVKZNi_Np_8bTF9U3DB96ti87U8rWl9LXsuXjk7eB7eiFvlBRABF1dfltARqk_bNCnLyCk-xyUBWzROsknGdHZJYtC220YgfzZqEo4rTWkFgJHBLJMYtCW3CqLJm8xAYiLVrFVI4-WQvm_IKYX_7P4MwW48K5nid8PNIIZOzNkj3F6XQUAS78Y8D9qUP1LlOQlzKV3ULGMRg",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"merchantCode\": \"MX6072\",\r\n  \"payableCode\": \"9405967\",\r\n  \"amount\": \"5000\",\r\n  \"redirectUrl\": \"https://webpay-ui.k8.isw.la/demo-response\",\r\n  \"customerId\": \"johndoe@gmail.com\",\r\n  \"currencyCode\": \"566\",\r\n  \"customerEmail\": \"johndoe@gmail.com\"\r\n}"
+						},
+						"url": {
+							"raw": "https://qa.interswitchng.com/paymentgateway/api/v1/paybill",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"paymentgateway",
+								"api",
+								"v1",
+								"paybill"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Bill Advice",
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"content-type": true
+						}
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJSUzI1NiJ9.eyJtZXRhZGF0YSI6eyJpbnN0aXR1dGlvbkNvZGUiOiJRVFMifSwibWVyY2hhbnRfY29kZSI6IlFURUxMIiwicmVxdWVzdG9yX2lkIjoiMDAxMTA5MTk1NTEiLCJ0ZXJtaW5hbElkIjoiM1BCTCIsImVudiI6IlRFU1QiLCJwYXlhYmxlX2lkIjoiMTAzIiwiY2xpZW50X2Rlc2NyaXB0aW9uIjpudWxsLCJjbGllbnRfaWQiOiJJS0lBNzJDNjVEMDA1RjkzRjMwRTU3M0VGRUFDMDRGQTZERDlFNEQzNDRCMSIsImluc3RpdHV0aW9uX2lkIjoiMTI4OTkiLCJhdWQiOlsiYXBpLWdhdGV3YXkiLCJhcmJpdGVyIiwiY2Flc2FyIiwiaGltcy1wb3J0bGV0IiwiaXN3LWNvbGxlY3Rpb25zIiwiaXN3LWNvcmUiLCJpc3ctaW5zdGl0dXRpb24iLCJpc3ctbGVuZGluZy1zZXJ2aWNlIiwiaXN3LXBhcGUiLCJpc3ctcGFwcnMiLCJpc3ctcGFwc3MiLCJpc3ctcGF5bWVudGdhdGV3YXkiLCJpc3ctcG9zdC1vZmZpY2UiLCJreWMtc2VydmljZSIsIm5hbWUtZW5xdWlyeS1zZXJ2aWNlIiwicGFzc3BvcnQiLCJwb3N0aWxpb24tYXBpIiwicHJvamVjdC14LWNvbnN1bWVyIiwicHJvamVjdC14LW1lcmNoYW50IiwicXQtc2VydmljZSIsInF1aWNrdGVsbGVyLWV0bHItcmVxdWVyeSIsInJlY3VycmVudC1iaWxsaW5nLWFwaSIsInRyYW5zZmVyLXNlcnZpY2UtYWRtaW4iLCJ0cmFuc2Zlci1zZXJ2aWNlLWNvcmUiLCJ2YXVsdCIsInZvdWNoZXItYXBpIiwid2FsbGV0Iiwid2VicGF5LXBvcnRsZXQiXSwiY29yZV9pZCI6IjExNTE3Iiwic2NvcGUiOlsicHJvZmlsZSJdLCJhcGlfcmVzb3VyY2VzIjpbInJpZC1HRVQvY29ubmVjdC9jdXN0b21lcnJlZmVycmFsLyoqIiwicmlkLVBPU1QvY29ubmVjdC9jdXN0b21lcnJlZmVycmFsLyoqIiwicmlkLUdFVC9jb25uZWN0L2N1c3RvbWVycy8qKiIsInJpZC1QT1NUL2Nvbm5lY3QvY3VzdG9tZXJzLyoqIiwicmlkLVBPU1QvYXBpL3YxL2NhbXBhaWducy8qKiIsInJpZC1HRVQvYXBpL3YxL2N1c3RvbWVyLWJhbmstYWNjb3VudHMvKioiLCJyaWQtUE9TVC9hcGkvdjEvY3VzdG9tZXItYmFuay1hY2NvdW50cy8qKioiLCJyaWQtR0VUL2FwaS92MS9kYXNoYm9hcmQvKioiLCJyaWQtR0VUL2FwaS92MS9maXhlZC12YWx1ZXMvKioiLCJyaWQtR0VUL2FwaS92MS9zYXZpbmdzLXBsYW5zLyoqIiwicmlkLVBPU1QvYXBpL3YxL3BheW1lbnQtdHJhbnNhY3Rpb25zLyoqIiwicmlkLUdFVC9hcGkvdjEvY3VzdG9tZXItdHJhbnNhY3Rpb25zLyoqIiwicmlkLVBPU1QvYXBpL3YxL2ZpeGVkLWRlcG9zaXRzLyoqIiwicmlkLUdFVC9hcGkvdjEvZml4ZWQtZGVwb3NpdHMvKioiLCJyaWQtR0VUL2FwaS92MS9wcm92aWRlci1kZXRhaWxzLyIsInJpZC1QT1NUL2FwaS92MS9wcm92aWRlci1kZXRhaWxzLyIsInJpZC1QT1NUL2FwaS92MS9pZmlzLyoqIiwicmlkLUdFVC9hcGkvdjEvaWZpcy8qKiIsInJpZC1QT1NUL2lmaXMtc2VydmljZS8qKiIsInJpZC1HRVQvaWZpcy1zZXJ2aWNlLyoqIiwicmlkLVBPU1QvcXVpY2t0ZWxsZXItd2VhbHRoaHViL2FwaS92MS8qKiIsInJpZC1HRVQvcXVpY2t0ZWxsZXItd2VhbHRoaHViL2FwaS92MS8qKiIsInJpZC1QT1NUL3F1aWNrdGVsbGVyc2VydmljZS9hcGkvdjMvKioiLCJyaWQtR0VUL3F1aWNrdGVsbGVyc2VydmljZS9hcGkvdjMvKioiLCJyaWQtUE9TVC9wb3N0b2ZmaWNlIiwicmlkLVBPU1QvcG9zdG9mZmljZS8iLCJyaWQtUE9TVC9xdWlja3RlbGxlcnNlcnZpY2UvYXBpL3Y1LyoqIiwicmlkLUdFVC9xdWlja3RlbGxlcnNlcnZpY2UvYXBpL3Y1LyoqIl0sImV4cCI6MTcwOTQ2Nzg4MiwiY2xpZW50X25hbWUiOiJxdWlja3RlbGxlci13ZWJzaXRlLVVhdCIsImNsaWVudF9sb2dvIjpudWxsLCJqdGkiOiIyNjE5NWUzOC02MDlkLTQ0NDUtYWFmNi01M2VkOTIxN2YwMTciLCJwYXltZW50X2NvZGUiOiIwNTE0NTU5MTI1NTUwIiwiY2xpZW50X2NvZGUiOiJQQkwifQ.Q5X48FJKiYShSHD2xzyOHDAogfi-rtHkthnIjr2XaV3sv1psRxDN7vzByqK2ARbMpGa7tqXkibELBN9M_2CxvkluFNR10DTOqwIpyoRNihPyMIi_UVh5HR70ThKUJA1NAAz8SzMNZHxVKZNi_Np_8bTF9U3DB96ti87U8rWl9LXsuXjk7eB7eiFvlBRABF1dfltARqk_bNCnLyCk-xyUBWzROsknGdHZJYtC220YgfzZqEo4rTWkFgJHBLJMYtCW3CqLJm8xAYiLVrFVI4-WQvm_IKYX_7P4MwW48K5nid8PNIIZOzNkj3F6XQUAS78Y8D9qUP1LlOQlzKV3ULGMRg",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "TerminalId",
+								"value": "3PBL",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"TerminalId\":\"3PBL\",\r\n\"paymentCode\":\"0488051528\",\r\n\"customerId\":\"2348124888436\",\r\n\"customerMobile\":\"2348124888436\",\r\n\"customerEmail\":\"johndoe@gmail.com\",\r\n\"amount\":\"10000\",\r\n\"requestReference\":\"122200898163\"\r\n}\r\n"
+						},
+						"url": {
+							"raw": "https://qa.interswitchng.com/quicktellerservice/api/v5/Transactions",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"quicktellerservice",
+								"api",
+								"v5",
+								"Transactions"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "QueryTransactions",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": ""
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Virtual Accounts",
+			"item": [
+				{
+					"name": "transfer",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJSUzI1NiJ9.eyJhdWQiOlsiYXBpLWdhdGV3YXkiLCJhcmJpdGVyIiwiY2Flc2FyIiwiaGltcy1wb3J0bGV0IiwiaXN3LWNvbGxlY3Rpb25zIiwiaXN3LWNvcmUiLCJpc3ctaW5zdGl0dXRpb24iLCJpc3ctbGVuZGluZy1zZXJ2aWNlIiwiaXN3LXBhcGUiLCJpc3ctcGFwcnMiLCJpc3ctcGFwc3MiLCJpc3ctcGF5bWVudGdhdGV3YXkiLCJpc3ctcG9zdC1vZmZpY2UiLCJreWMtc2VydmljZSIsInBhc3Nwb3J0IiwicG9zdGlsaW9uLWFwaSIsInByb2plY3QteC1jb25zdW1lciIsInByb2plY3QteC1tZXJjaGFudCIsInF0LXNlcnZpY2UiLCJxdWlja3RlbGxlci1ldGxyLXJlcXVlcnkiLCJyZWN1cnJlbnQtYmlsbGluZy1hcGkiLCJ0cmFuc2Zlci1zZXJ2aWNlLWFkbWluIiwidHJhbnNmZXItc2VydmljZS1jb3JlIiwidmF1bHQiLCJ2b3VjaGVyLWFwaSIsIndhbGxldCIsIndlYnBheS1wb3J0bGV0Il0sIm1lcmNoYW50X2NvZGUiOiJNWDIxNjk2Iiwic2NvcGUiOlsiY2xpZW50cyIsInByb2ZpbGUiXSwiZXhwIjoxNjkyNjQyNTA2LCJjbGllbnRfbmFtZSI6IjFsbEpBV3NManNGOXZWR00wV21oODVnNiszMktEZnJaR0h0bVBlQ1g3bDg9X01YMjE2OTYiLCJqdGkiOiJlZWNiYzM0ZC1mZTc3LTRjYzEtOTdkMi0zZGRmNzhiZTk1NDEiLCJwYXlhYmxlX2lkIjoiMzg0MDMiLCJjbGllbnRfaWQiOiJJS0lBM0I4Mjc5NTFFQTNFQzJFMTkzQzUxREExRDIyOTg4RjA1NUZEMjdERSJ9.WRHjjJENcYZNhNtc-eZBjIWilxK2-Y2Hq7WFtdoerdypKLaR2rd-eUH9melReamO3MdtPqaMN0Q0wpbjya9UwYhusXUIlNeEp1KfRrF_dmRYtiedz4n_GP9o_wFwAC7pEjzABpd7OCw_RWiF2oV4f263WyY60chBe9wJEUnZ_2hyO51IvI1aPMZh9H36Ubh4YpWzvdebHNEOsmepL1zompvnQbtTYWhv-2vCCMrbNBmUO-nI1t-YP7GJ75GA9cRIDa3Xy30CxfqUUE8lZyyBXRsqKEhVVecp7gQpccLk-hWmlBFWeFt3m6-IRrSkD8G9YgndtFGuE_HKRXOwpVmTww",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n     \"accountName\": \"Test Account\",\r\n  \t \"merchantCode\": \"MX6072\"\r\n}"
+						},
+						"url": {
+							"raw": "https://qa.interswitchng.com/paymentgateway/api/v1/payable/virtualaccount",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"paymentgateway",
+								"api",
+								"v1",
+								"payable",
+								"virtualaccount"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Refunds",
+			"item": [
+				{
+					"name": "UAT - Create Refund Request",
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"connection": true
+						}
+					},
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{Access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"parentTransactionReference\": \"AVAh84sf23e0w\",\n  \"refundType\": \"Full\"\n }"
+						},
+						"url": {
+							"raw": "https://qa.interswitchng.com/paymentgateway/api/v1/refunds",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"paymentgateway",
+								"api",
+								"v1",
+								"refunds"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "UAT - Get Refunds by Merchant Code",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{Access_token}}"
+							}
+						],
+						"url": {
+							"raw": "https://qa.interswitchng.com/paymentgateway/api/v1/refunds?merchantCode=VNA&pageNum=1&pageSize=10&startDate=11/05/2023&endDate=16/05/2023",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"paymentgateway",
+								"api",
+								"v1",
+								"refunds"
+							],
+							"query": [
+								{
+									"key": "merchantCode",
+									"value": "VNA"
+								},
+								{
+									"key": "pageNum",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "10"
+								},
+								{
+									"key": "startDate",
+									"value": "11/05/2023"
+								},
+								{
+									"key": "endDate",
+									"value": "16/05/2023"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "UAT - Get Refunds by Reference and Merchant Code",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{Access_token}}"
+							}
+						],
+						"url": {
+							"raw": "https://qa.interswitchng.com/paymentgateway/api/v1/refunds?merchantCode=VNA&refundReference=e0124d28009f0ec5f31c6fa5889fbed5",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"paymentgateway",
+								"api",
+								"v1",
+								"refunds"
+							],
+							"query": [
+								{
+									"key": "merchantCode",
+									"value": "VNA"
+								},
+								{
+									"key": "refundReference",
+									"value": "e0124d28009f0ec5f31c6fa5889fbed5"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "UAT - Create Refund Request by amount",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"function timestamp(){\r",
+									"return Date.now()/1000 | 0;\r",
+									"}\r",
+									"var timestamp = timestamp();\r",
+									"postman.setEnvironmentVariable(\"timeStamp\", timestamp);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{Access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"parentTransactionReference\": \"sample_t9p022\",\n  \"refundType\": \"PARTIAL\",\n  \"refundAmount\": \"10\"\n}"
+						},
+						"url": {
+							"raw": "https://qa.interswitchng.com/paymentgateway/api/v1/refunds",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"paymentgateway",
+								"api",
+								"v1",
+								"refunds"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Customer Validation",
+			"item": [
+				{
+					"name": "validate",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJSUzI1NiJ9.eyJtZXRhZGF0YSI6eyJpbnN0aXR1dGlvbkNvZGUiOiJRVFMifSwibWVyY2hhbnRfY29kZSI6IlFURUxMIiwicmVxdWVzdG9yX2lkIjoiMDAxMTA5MTk1NTEiLCJ0ZXJtaW5hbElkIjoiM1BCTCIsImVudiI6IlRFU1QiLCJwYXlhYmxlX2lkIjoiMTAzIiwiY2xpZW50X2Rlc2NyaXB0aW9uIjpudWxsLCJjbGllbnRfaWQiOiJJS0lBNzJDNjVEMDA1RjkzRjMwRTU3M0VGRUFDMDRGQTZERDlFNEQzNDRCMSIsImluc3RpdHV0aW9uX2lkIjoiMTI4OTkiLCJhdWQiOlsiYXBpLWdhdGV3YXkiLCJhcmJpdGVyIiwiY2Flc2FyIiwiaGltcy1wb3J0bGV0IiwiaXN3LWNvbGxlY3Rpb25zIiwiaXN3LWNvcmUiLCJpc3ctaW5zdGl0dXRpb24iLCJpc3ctbGVuZGluZy1zZXJ2aWNlIiwiaXN3LXBhcGUiLCJpc3ctcGFwcnMiLCJpc3ctcGFwc3MiLCJpc3ctcGF5bWVudGdhdGV3YXkiLCJpc3ctcG9zdC1vZmZpY2UiLCJreWMtc2VydmljZSIsIm5hbWUtZW5xdWlyeS1zZXJ2aWNlIiwicGFzc3BvcnQiLCJwb3N0aWxpb24tYXBpIiwicHJvamVjdC14LWNvbnN1bWVyIiwicHJvamVjdC14LW1lcmNoYW50IiwicXQtc2VydmljZSIsInF1aWNrdGVsbGVyLWV0bHItcmVxdWVyeSIsInJlY3VycmVudC1iaWxsaW5nLWFwaSIsInRyYW5zZmVyLXNlcnZpY2UtYWRtaW4iLCJ0cmFuc2Zlci1zZXJ2aWNlLWNvcmUiLCJ2YXVsdCIsInZvdWNoZXItYXBpIiwid2FsbGV0Iiwid2VicGF5LXBvcnRsZXQiXSwiY29yZV9pZCI6IjExNTE3Iiwic2NvcGUiOlsicHJvZmlsZSJdLCJhcGlfcmVzb3VyY2VzIjpbInJpZC1HRVQvY29ubmVjdC9jdXN0b21lcnJlZmVycmFsLyoqIiwicmlkLVBPU1QvY29ubmVjdC9jdXN0b21lcnJlZmVycmFsLyoqIiwicmlkLUdFVC9jb25uZWN0L2N1c3RvbWVycy8qKiIsInJpZC1QT1NUL2Nvbm5lY3QvY3VzdG9tZXJzLyoqIiwicmlkLVBPU1QvYXBpL3YxL2NhbXBhaWducy8qKiIsInJpZC1HRVQvYXBpL3YxL2N1c3RvbWVyLWJhbmstYWNjb3VudHMvKioiLCJyaWQtUE9TVC9hcGkvdjEvY3VzdG9tZXItYmFuay1hY2NvdW50cy8qKioiLCJyaWQtR0VUL2FwaS92MS9kYXNoYm9hcmQvKioiLCJyaWQtR0VUL2FwaS92MS9maXhlZC12YWx1ZXMvKioiLCJyaWQtR0VUL2FwaS92MS9zYXZpbmdzLXBsYW5zLyoqIiwicmlkLVBPU1QvYXBpL3YxL3BheW1lbnQtdHJhbnNhY3Rpb25zLyoqIiwicmlkLUdFVC9hcGkvdjEvY3VzdG9tZXItdHJhbnNhY3Rpb25zLyoqIiwicmlkLVBPU1QvYXBpL3YxL2ZpeGVkLWRlcG9zaXRzLyoqIiwicmlkLUdFVC9hcGkvdjEvZml4ZWQtZGVwb3NpdHMvKioiLCJyaWQtR0VUL2FwaS92MS9wcm92aWRlci1kZXRhaWxzLyIsInJpZC1QT1NUL2FwaS92MS9wcm92aWRlci1kZXRhaWxzLyIsInJpZC1QT1NUL2FwaS92MS9pZmlzLyoqIiwicmlkLUdFVC9hcGkvdjEvaWZpcy8qKiIsInJpZC1QT1NUL2lmaXMtc2VydmljZS8qKiIsInJpZC1HRVQvaWZpcy1zZXJ2aWNlLyoqIiwicmlkLVBPU1QvcXVpY2t0ZWxsZXItd2VhbHRoaHViL2FwaS92MS8qKiIsInJpZC1HRVQvcXVpY2t0ZWxsZXItd2VhbHRoaHViL2FwaS92MS8qKiIsInJpZC1QT1NUL3F1aWNrdGVsbGVyc2VydmljZS9hcGkvdjMvKioiLCJyaWQtR0VUL3F1aWNrdGVsbGVyc2VydmljZS9hcGkvdjMvKioiLCJyaWQtUE9TVC9wb3N0b2ZmaWNlIiwicmlkLVBPU1QvcG9zdG9mZmljZS8iLCJyaWQtUE9TVC9xdWlja3RlbGxlcnNlcnZpY2UvYXBpL3Y1LyoqIiwicmlkLUdFVC9xdWlja3RlbGxlcnNlcnZpY2UvYXBpL3Y1LyoqIl0sImV4cCI6MTcwOTQ3ODUyMywiY2xpZW50X25hbWUiOiJxdWlja3RlbGxlci13ZWJzaXRlLVVhdCIsImNsaWVudF9sb2dvIjpudWxsLCJqdGkiOiI4NWRlMTM4NC0wNWM3LTQzYzItYmFkOS1iNzZiMjEzODA4OTEiLCJwYXltZW50X2NvZGUiOiIwNTE0NTU5MTI1NTUwIiwiY2xpZW50X2NvZGUiOiJQQkwifQ.CO9YJn_pXd0EnxH6g0D9Fhd57YMYSmTeVSOxyn88o4VelT5IO0_7yz7LFa8a10ZUhlCpGCB_eBG7FtHZfjECzWmK-DZSH16hSduWhcjn-MMmlJdXla0ZMiPGTW-bQ9vTWL-D2zpTTY-yQuGuv7dDzDNFoT2-VUv5Uji3MK38b9uCDU6o8M0q47nF2Cor66Rd11ZVoGNR8gkhrqss3L-R4kJjsom2FtjsaeGRZi5Sh2tHLEv5rkrw3ecH8EG4j6gMDNW8jKmNGi7jW8Y86swS6mStrITuiS45GG5tf01UCZLXtyWIhKn9DmobcB9_Kv3rfykt-YnTA8_3_nRj3BZQCA",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "TerminalId",
+								"value": "3PBL",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n                \"customers\": [\r\n                {\r\n            \"PaymentCode\": \"15701\",\r\n            \"CustomerId\": \"08124888436\"\r\n            }\r\n                ],\r\n            \"TerminalId\": \"3PBL\"\r\n            }"
+						},
+						"url": {
+							"raw": "https://qa.interswitchng.com/quicktellerservice/api/v5/Transactions/validatecustomers",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"quicktellerservice",
+								"api",
+								"v5",
+								"Transactions",
+								"validatecustomers"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Generate QR",
+			"item": [
+				{
+					"name": "Generate QR",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"amount\": \"100\",\r\n  \"surcharge\": \"10\",\r\n  \"currencyCode\": \"566\",\r\n  \"merchantTransactionReference\": \"2222aaa1123h\"\r\n}"
+						},
+						"url": {
+							"raw": "https://qa.interswitchng.com/collections/api/v1/sdk/qr/generate",
+							"protocol": "https",
+							"host": [
+								"qa",
+								"interswitchng",
+								"com"
+							],
+							"path": [
+								"collections",
+								"api",
+								"v1",
+								"sdk",
+								"qr",
+								"generate"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Get all bank code",
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {
+					"connection": true
+				}
+			},
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{Access_token}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://qa.interswitchng.com/collections/api/v1/ussd/issuers/NG/",
+					"protocol": "https",
+					"host": [
+						"qa",
+						"interswitchng",
+						"com"
+					],
+					"path": [
+						"collections",
+						"api",
+						"v1",
+						"ussd",
+						"issuers",
+						"NG",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Test BVN",
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {
+					"connection": true
+				}
+			},
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{Access_token}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://qa.interswitchng.com/api/v1/inquiry/bvn/11111111111",
+					"protocol": "https",
+					"host": [
+						"qa",
+						"interswitchng",
+						"com"
+					],
+					"path": [
+						"api",
+						"v1",
+						"inquiry",
+						"bvn",
+						"11111111111"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

@@ -1,0 +1,178 @@
+{
+	"info": {
+		"_postman_id": "a3f2af97-93d1-42a1-bfb5-fd2363fef760",
+		"name": "KAGIS-Interswitch",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "2622099"
+	},
+	"item": [
+		{
+			"name": "CreateBooking",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/soap+xml; charset=utf-8",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "<CreateBookingRequest>\r\n    <MerchantId>6033</MerchantId>\r\n    <ReferenceNumber>60331234787296210</ReferenceNumber>\r\n    <ResponseDescription>Booking Successful</ResponseDescription>\r\n    <ServiceNumber>67890</ServiceNumber>\r\n    <Description>Hotel Reservation</Description>\r\n    <Amount>200</Amount>\r\n    <FirstName>John</FirstName>\r\n    <LastName>Doe</LastName>\r\n    <Email>john.doe@example.com</Email>\r\n    <ItemCode>01</ItemCode>\r\n</CreateBookingRequest>",
+					"options": {
+						"raw": {
+							"language": "xml"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://knmlpponline.kangis.gov.ng/sync/api/interswitch/bookonhold/create_booking",
+					"protocol": "https",
+					"host": [
+						"knmlpponline",
+						"kangis",
+						"gov",
+						"ng"
+					],
+					"path": [
+						"sync",
+						"api",
+						"interswitch",
+						"bookonhold",
+						"create_booking"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "fetchBookingDetails",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/soap+xml; charset=utf-8",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "<Booking>\r\n    <ReferenceNumber>60331234787296210</ReferenceNumber>\r\n    <ServiceNumber>67890</ServiceNumber>\r\n</Booking>",
+					"options": {
+						"raw": {
+							"language": "xml"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://knmlpponline.kangis.gov.ng/sync/api/interswitch/bookonhold/fetch_booking_details",
+					"protocol": "https",
+					"host": [
+						"knmlpponline",
+						"kangis",
+						"gov",
+						"ng"
+					],
+					"path": [
+						"sync",
+						"api",
+						"interswitch",
+						"bookonhold",
+						"fetch_booking_details"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PaymentNotifications",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "text/xml",
+						"type": "text"
+					},
+					{
+						"key": "x-forwarded-for",
+						"value": "203.0.113.195",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": " <PaymentNotificationRequest>\r\n    <ServiceUrl>https://knmlpponline.kangis.gov.ng/sync/api/interswitch/payment_notification</ServiceUrl>\r\n    <ServiceUsername/>\r\n    <ServicePassword/>\r\n    <FtpUrl/>\r\n    <FtpUsername/>\r\n    <FtpPassword/>\r\n    <Payments>\r\n        <Payment>\r\n            <IsRepeated>False</IsRepeated>\r\n            <ProductGroupCode>HTTPGENERICv31</ProductGroupCode>\r\n            <PaymentLogId>6416218</PaymentLogId>\r\n            <CustReference>6408702016316113518</CustReference>\r\n            <AlternateCustReference>--N/A--</AlternateCustReference>\r\n            <Amount>1000.00</Amount>\r\n            <PaymentStatus>0</PaymentStatus>\r\n            <PaymentMethod>Cash</PaymentMethod>\r\n            <PaymentReference>FBN|BRH|ABSA|17-03-2016|091483</PaymentReference>\r\n            <TerminalId/>\r\n            <ChannelName>Bank Branc</ChannelName>\r\n            <Location>ABAJI</Location>\r\n            <IsReversal>False</IsReversal>\r\n            <PaymentDate>03/17/2016 08:55:05</PaymentDate>\r\n            <SettlementDate>03/18/2016 00:00:01</SettlementDate>\r\n            <InstitutionId>ABSA</InstitutionId>\r\n            <InstitutionName>Abia State Autoreg</InstitutionName>\r\n            <BranchName>ABAJI</BranchName>\r\n            <BankName>First Bank of Nigeria Plc</BankName>\r\n            <FeeName/>\r\n            <CustomerName/>\r\n            <OtherCustomerInfo>|</OtherCustomerInfo>\r\n            <ReceiptNo>1607749469</ReceiptNo>\r\n            <CollectionsAccount>12232345690</CollectionsAccount>\r\n            <ThirdPartyCode/>\r\n            <PaymentItems>\r\n                <PaymentItem>\r\n                    <ItemName>Payment</ItemName>\r\n                    <ItemCode>ABS001</ItemCode>\r\n                    <ItemAmount>1000.00</ItemAmount>\r\n                    <LeadBankCode>FBN</LeadBankCode>\r\n                    <LeadBankCbnCode>011</LeadBankCbnCode>\r\n                    <LeadBankName>First Bank of Nigeria Plc</LeadBankName>\r\n                    <CategoryCode/>\r\n                    <CategoryName/>\r\n                    <ItemQuantity>1</ItemQuantity>\r\n                </PaymentItem>\r\n            </PaymentItems>\r\n            <BankCode>FBN</BankCode>\r\n            <CustomerAddress/>\r\n            <CustomerPhoneNumber/>\r\n            <DepositorName/>\r\n            <DepositSlipNumber>1212343</DepositSlipNumber>\r\n            <PaymentCurrency>566</PaymentCurrency>\r\n            <OriginalPaymentLogId/>\r\n            <OriginalPaymentReference/>\r\n            <Teller>ABAJI13 ABAJI13</Teller>\r\n        </Payment>\r\n    </Payments>\r\n</PaymentNotificationRequest>",
+					"options": {
+						"raw": {
+							"language": "xml"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://knmlpponline.kangis.gov.ng/sync/api/interswitch/payment_notification",
+					"protocol": "https",
+					"host": [
+						"knmlpponline",
+						"kangis",
+						"gov",
+						"ng"
+					],
+					"path": [
+						"sync",
+						"api",
+						"interswitch",
+						"payment_notification"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PaymentNotificationsReverse",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "text/xml",
+						"type": "text"
+					},
+					{
+						"key": "x-forwarded-for",
+						"value": "203.0.113.195",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": " <PaymentNotificationRequest>\r\n    <ServiceUrl>https://knmlpponline.kangis.gov.ng/sync/api/interswitch/payment_notification</ServiceUrl>\r\n    <ServiceUsername/>\r\n    <ServicePassword/>\r\n    <FtpUrl/>\r\n    <FtpUsername/>\r\n    <FtpPassword/>\r\n    <Payments>\r\n        <Payment>\r\n            <IsRepeated>False</IsRepeated>\r\n            <ProductGroupCode>HTTPGENERICv31</ProductGroupCode>\r\n            <PaymentLogId>6416219</PaymentLogId>\r\n            <CustReference>6408702016316113518</CustReference>\r\n            <AlternateCustReference>--N/A--</AlternateCustReference>\r\n            <Amount>-1000.00</Amount>\r\n            <PaymentStatus>0</PaymentStatus>\r\n            <PaymentMethod>Cash</PaymentMethod>\r\n            <PaymentReference>FBN|BRH|ABSA|17-03-2016|091484</PaymentReference>\r\n            <TerminalId/>\r\n            <ChannelName>Bank Branc</ChannelName>\r\n            <Location>ABAJI</Location>\r\n            <IsReversal>True</IsReversal>\r\n            <PaymentDate>03/17/2016 08:55:45</PaymentDate>\r\n            <SettlementDate>03/18/2016 00:00:01</SettlementDate>\r\n            <InstitutionId>ABSA</InstitutionId>\r\n            <InstitutionName>Abia State Autoreg</InstitutionName>\r\n            <BranchName>ABAJI</BranchName>\r\n            <BankName>First Bank of Nigeria Plc</BankName>\r\n            <FeeName/>\r\n            <CustomerName>(FBN|BRH|ABSA|17-03-2016|091483 - Reversal)</CustomerName>\r\n            <OtherCustomerInfo>|</OtherCustomerInfo>\r\n            <ReceiptNo>1607749469</ReceiptNo>\r\n            <CollectionsAccount>12232345690</CollectionsAccount>\r\n            <ThirdPartyCode/>\r\n            <PaymentItems>\r\n                <PaymentItem>\r\n                    <ItemName>Payment</ItemName>\r\n                    <ItemCode>ABS001</ItemCode>\r\n                    <ItemAmount>-1000.00</ItemAmount>\r\n                    <LeadBankCode>FBN</LeadBankCode>\r\n                    <LeadBankCbnCode>011</LeadBankCbnCode>\r\n                    <LeadBankName>First Bank of Nigeria Plc</LeadBankName>\r\n                    <CategoryCode/>\r\n                    <CategoryName/>\r\n                    <ItemQuantity>0</ItemQuantity>\r\n                </PaymentItem>\r\n            </PaymentItems>\r\n            <BankCode>FBN</BankCode>\r\n            <CustomerAddress/>\r\n            <CustomerPhoneNumber/>\r\n            <DepositorName/>\r\n            <DepositSlipNumber>1212343</DepositSlipNumber>\r\n            <PaymentCurrency>566</PaymentCurrency>\r\n            <OriginalPaymentLogId>6416218</OriginalPaymentLogId>\r\n            <OriginalPaymentReference>FBN|BRH|ABSA|17-03-2016|091483</OriginalPaymentReference>\r\n            <Teller>ABAJI13 ABAJI13</Teller>\r\n        </Payment>\r\n    </Payments>\r\n</PaymentNotificationRequest>",
+					"options": {
+						"raw": {
+							"language": "xml"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://knmlpponline.kangis.gov.ng/sync/api/interswitch/payment_notification",
+					"protocol": "https",
+					"host": [
+						"knmlpponline",
+						"kangis",
+						"gov",
+						"ng"
+					],
+					"path": [
+						"sync",
+						"api",
+						"interswitch",
+						"payment_notification"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

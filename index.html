@@ -1,0 +1,72 @@
+<html>
+<body>
+  <form action="https://webpay.interswitchng.com/collections/wibmosecure" method="POST" target="iframe">
+    <input name="JWT"
+      value="eyJ0aHJlZURTU2VydmVyVHJhbnNJRCI6IjBmNGI3NDI0LTJjZGYtNDczZS05NDk3LWJiNTU4NDI4ZmMwZiIsInRocmVlRFNNZXRob2ROb3RpZmljYXRpb25VUkwiOiJodHRwczovL3NlY3VyZS0zZHNzLWIxLWluZGJsci1ibHJ0ZGMud2libW8uY29tL3dyYXBwZXJhcGkvYWVyaW9uLzNkc3MvZW12Y28vcEFycS8zZjUxMmI4OC01ZGRhLTQ5Y2YtYjMxZi0xYjRhOWYzY2U5MmEiLCJhY3NNZXRob2RVUkwiOiJodHRwczovL2dlb2lzc3Vlci5jYXJkaW5hbGNvbW1lcmNlLmNvbS9EZXZpY2VGaW5nZXJwcmludFdlYi9WMi9Ccm93c2VyL1JlbmRlck1ldGhvZFVSTD9pZD02MTMxMmUyNzJmMjZjMDJjY2JmYzU4ZDkifQ==">
+    <input name="MD" value="2170867599">
+    <input type="submit" value="Click To Pay">
+  </form>
+</body>
+
+
+
+
+<body>
+  <form method='post' action='https://newwebpay.qa.interswitchng.com/collections/w/pay'>
+    <input name='merchant_code' value='MX152296' />
+    <input name='pay_item_id' value='9405967' />
+    <input name='site_redirect_url' value='www.ikennaandsons.com' />
+    <input name='txn_ref' value='1559290858392' />
+    <input name='amount' value='40000' />
+    <input name='currency' value='566' />
+    <input type='submit' value='Make Payment' />
+  </form>
+  <form method='post' action='https://newwebpay.qa.interswitchng.com/collections/w/pay'>
+    <input name='merchant_code' value='MX19329' />
+    <input name='pay_item_id' value='Default_Payable_MX19329' />
+    <input name='site_redirect_url' value='www.ikennaandsons.com' />
+    <input name='txn_ref' value='sample_txn_ref_123weehjejedj7484484' />
+    <input name='amount' value='600000' />
+    <input name='currency' value='566' />
+    <input type='submit' value='Make Payment' />
+  </form>
+
+
+  <form x-init="$el.submit()" id="payment-form" method="POST"
+    action="https://newwebpay.qa.interswitchng.com/collections/w/pay">
+    <input type="hidden" name="merchant_code" value="VNA">
+    <input type="hidden" name="pay_item_id" value="103">
+    <input type="hidden" name="site_redirect_url" value="https://portal.test/applicants/pay">
+    <input type="hidden" name="txn_ref" value="APPL-5Sk4O0tE44949485955Fzpe">
+    <input type="hidden" name="amount" value="3230000">
+    <input type="hidden" name="currency" value="566">
+    <input type="hidden" name="cust_name" value="Fehintoluwa Oluwafemi">
+    <input type="hidden" name="cust_id" value="FKdvJtj01ZHmU">
+    <input type="hidden" name="cust_id_desc" value="Fehintoluwa Oluwafemi">
+    <input type="hidden" name="cust_name_desc" value="">
+    <input type="hidden" name="pay_item_name" value="application">
+    <input type="hidden" name="split_account"
+      value='"split_accounts":[{"alias":"Merchant Account","amount":"3000000","description":"tuition","isPrimary":"true"},{"alias":"mine","amount":"230000","description":"Commission"}]' />
+    <noscript>
+      <button type="submit">Proceed to Payment</button>
+    </noscript>
+  </form>
+</body>
+<form method='post' action='https://sandbox.interswitchng.com/collections/w/pay'>
+  <input name='site_redirect_url' value='www.happysana.com/redirect/' />
+  <input name='pay_item_id' value='2674246' />
+  <input name='txn_ref' value='1559290858392' />
+  <input name='amount' value='10000' />
+  <input name='currency' value='566' />
+  <input name='cust_name' value='happysana' />
+  <input name='cust_id' value='0000000001' />
+  <input name='pay_item_name' value='happysanaPAY' />
+  <input name='display_mode' value='PAGE' />
+  <input name='merchant_code' value='WEBDEMO' />
+  <input name='split_account'
+    value='[{"alias":"WEB_SPLIT_1","percentage":"60","description":"tuition","isPrimary":"true"},
+{"alias":"WEB_SPLIT_2","percentage":"30","description":"housing"},{"alias":"WEB_SPLIT_3","percentage":"10","description":"transport"}]' />
+  <input type='submit' value='Submit Form' />
+</form>
+
+</html>
