@@ -1,0 +1,19 @@
+Here are the required details for your integration,
+Paydirect Integration Details
+Documentation
+Overview: https://sandbox.interswitchng.com/docbase/docs/paydirect/overview/
+Customer Validation (REST Service API): https://sandbox.interswitchng.com/docbase/docs/paydirect/rest-service-api/customer-data-validation/
+Payment Notification (REST Service API): https://sandbox.interswitchng.com/docbase/docs/paydirect/rest-service-api/payment-notification/
+Test Plan: https://sandbox.interswitchng.com/docbase/docs/paydirect/test-plan/
+Credentials
+Password: Password1$
+Resources
+Postman Paydirect Environment: https://drive.google.com/file/d/1U4jshb3ugpSC3DR7ZHn01YMV4XJOKF-y/view?usp=sharing
+Postman Paydirect Collection: https://drive.google.com/file/d/1QCxGXBUPCL1zKCEZfgf5K5J6sDnSxsUA/view?usp=sharing
+The Postman collection and environment are configured for straightforward testing: simply populate the environment variables and execute the collection requests. You should not encounter any issues provided your server accepts the payload and its response aligns with the structure detailed in the documentation.
+Please send the completed environment file back to us so we can also test on our end.
+UAT/Test Script: ( https://docs.google.com/spreadsheets/d/1hmMwQzdi5O1rXAa4_S4ctC6UIbs5Qxyg/edit?usp=sharing&ouid=101793237113944808303&rtpof=true&sd=true)
+Your Responsibilities & Next Steps
+To be clear, you're responsible for creating the endpoints on your end; we'll then call them.
+Please follow the instructions in the provided documentation to set up the server logic. Once this is complete, use the test cases outlined in the test script to ensure your requests and responses meet all specified requirements.
+After you've finished and are familiar with navigating our API, complete the test script by providing the required contact details and sample requests and responses
